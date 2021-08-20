@@ -21,6 +21,7 @@ public class EmailServiceImpl implements EmailService {
     @Override
     public boolean sendMimeMail(String email, HttpSession session) {
         try {
+            System.out.println("1");
             System.out.println(session.getId());
             SimpleMailMessage mailMessage = new SimpleMailMessage();
 

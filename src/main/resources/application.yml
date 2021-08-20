@@ -1,11 +1,9 @@
 server:
   port: 8080
-  servlet:
-    context-path: /
 spring:
   datasource:
     username: root
-    password: 0922937904fate
+    password: zty20010423
     url: jdbc:mysql://localhost:3306/semester?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8
     driver-class-name: com.mysql.cj.jdbc.Driver
   mail:
@@ -21,3 +19,7 @@ spring:
     jackson:
       date-format: yyyy-MM-dd HH:mm:ss
       time-zone: Asia/Shanghai
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.demo.Entity
+#zty-path: C:\Program Files\MySQL\MySQL Server 8.0\bin

@@ -37,6 +37,7 @@ public class UserServiceImpl implements UserService {
     public boolean registerNewUser(UserVo userVo, HttpSession session) {
         if (emailService.compareVerificationCode(userVo.getVerificationCode(), userVo.getEmail(), session)) {
             User user = UserVo.ToUser(userVo);
+            System.out.println(user.getUserName());
             userDao.registerNewUser(user);
             return true;
         } else {
