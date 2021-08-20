@@ -1,0 +1,18 @@
+package com.example.demo.Entity;
+
+import lombok.Data;
+
+import javax.persistence.Entity;
+import javax.persistence.Id;
+
+@Entity
+@Data
+public class Score {
+    @Id
+    private int questionID;
+    private int questionType;
+    private int point;
+    private int highScore;
+    private int lowScore;
+    private String stem;
+}

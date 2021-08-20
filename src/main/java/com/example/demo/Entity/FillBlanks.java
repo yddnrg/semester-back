@@ -1,0 +1,16 @@
+package com.example.demo.Entity;
+
+import lombok.Data;
+
+import javax.persistence.Entity;
+import javax.persistence.Id;
+
+@Entity
+@Data
+public class FillBlanks {
+    @Id
+    private int questionID;
+    private int questionType;
+    private String stem;
+    private String answer;
+}
