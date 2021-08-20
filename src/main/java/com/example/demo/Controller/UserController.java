@@ -1,6 +1,7 @@
 package com.example.demo.Controller;
 
 import com.example.demo.Entity.User;
+import com.example.demo.Service.EmailService;
 import com.example.demo.Service.UserService;
 import com.example.demo.Util.UserUtil;
 import com.example.demo.Vo.Response;
@@ -16,6 +17,8 @@ import java.util.Map;
 public class UserController {
     @Autowired
     private UserService userService;
+    @Autowired
+    private EmailService emailService;
 
     @PostMapping("/api/register")
     public Response newUserRegister(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
@@ -79,6 +82,20 @@ public class UserController {
             } else {
                 response = Response.createByErrorMessage("用户不存在，请先注册");
             }
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/send_email")
+    public Response sendEmail(@RequestBody Map<String, String> reMap, HttpServletRequest request) {
+        Response response;
+        String email = reMap.get("email");
+        try {
+            emailService.sendMimeMail(email, request.getSession());
+            response = Response.createBySuccessMessage("验证码发送成功");
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

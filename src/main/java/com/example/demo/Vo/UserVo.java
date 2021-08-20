@@ -34,7 +34,7 @@ public class UserVo {
         user.setUserID(userVo.uid);
         user.setEmail(userVo.email);
         user.setUserPassword(userVo.password);
-        user.setUsername("用户" + String.format("%09d", (int) (Math.random() * 100000000)));
+        user.setUserName("用户" + String.format("%09d", (int) (Math.random() * 100000000)));
         return user;
     }
 
