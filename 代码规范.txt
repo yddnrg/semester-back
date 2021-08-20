@@ -1,0 +1,24 @@
+一.数据库
+	1. 数据库表的建立，表名首单词小写，其余单词首字母大写，如：book bookList;
+	2. 表项命名规范与表名相同，对于ID， 需要全大写，如userID, orderID等;
+	3. 将数据库的建表语句存放在本目录下的SQL文件夹内，便于修改测试;
+二.类
+	1.类名中单词均首字母大写，如BookController, ShopUserDao等;
+	2.各个方法,变量均采用首单词小写，其余单词首字母大写;
+	3.方法的返回返回Response类，如：
+	@GetMapping("/api/get_message")
+    	public Response getMessage(HttpServletRequest request ) {
+       		Response response = null;
+       		String userId = (String) request.getSession().getAttribute("uid");
+       		Map<String, ArrayList<UserMessage>> map = new HashMap<>();
+        		try{
+            			ArrayList<UserMessage> messageList = userMessageService.getMessage(userId);
+            			map.put("messageList", messageList);
+            			response = Response.createBySuccess("成功查询消息列表", map);
+        		} catch (Exception e) {
+            			e.printStackTrace();
+            			response = Response.createByError();
+       		}
+        		return response;
+    	}
+	
