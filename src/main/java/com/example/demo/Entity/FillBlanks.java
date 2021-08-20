@@ -7,7 +7,7 @@ import javax.persistence.Id;
 
 @Entity
 @Data
-public class FillBlanks {
+public class FillBlanks extends Question{
     @Id
     private int questionID;
     private int questionType;
