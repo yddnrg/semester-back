@@ -5,6 +5,19 @@ server:
 spring:
   datasource:
     username: root
-    password: zty20010423
+    password: 0922937904fate
     url: jdbc:mysql://localhost:3306/semester?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8
     driver-class-name: com.mysql.cj.jdbc.Driver
+  mail:
+    default-encoding: UTF-8
+    host: smtp.qq.com
+    password: oxdgjdafubnmbfac
+    properties:
+      mail:
+        smtp:
+          ssl:
+            enable: true
+    username: 904213270@qq.com
+    jackson:
+      date-format: yyyy-MM-dd HH:mm:ss
+      time-zone: Asia/Shanghai
