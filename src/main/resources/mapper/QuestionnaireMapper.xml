@@ -3,6 +3,6 @@
 <mapper namespace="com.example.demo.Dao.QuestionnaireDao">
 
 <insert id="createQuestionnaire" parameterType="Questionnaire">
-    insert into questionnaire values(#{questionnaireID},#{questionnaireType},#{title}, #{creationTime},#{description})
+    insert into questionnaire (questionnaireID,questionnaireType,title, creationTime,description)values(#{questionnaireID},#{questionnaireType},#{title}, #{creationTime},#{description})
 </insert>
 </mapper>
