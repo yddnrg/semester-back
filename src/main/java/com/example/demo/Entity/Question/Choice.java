@@ -1,13 +1,9 @@
-package com.example.demo.Entity;
+package com.example.demo.Entity.Question;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
-import org.aspectj.weaver.patterns.TypePatternQuestions;
 
 import javax.persistence.Entity;
 import javax.persistence.Id;
-import java.awt.geom.QuadCurve2D;
-import java.util.Date;
 
 @Entity
 @Data

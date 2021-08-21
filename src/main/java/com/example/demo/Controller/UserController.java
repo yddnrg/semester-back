@@ -80,7 +80,10 @@ public class UserController {
                     if (session.getAttribute("uid") != null && session.getAttribute("uid").toString().equals(user.getUserID())) {
                         response = Response.createBySuccessMessage("用户已登录！");
                     } else {
+                        session.setAttribute("uid", user.getUserID());
                         response = Response.createBySuccessMessage("登陆成功");
+                        if(session.getAttribute("uid")==null)
+                            System.out.println("1");
                     }
                 } else {
                     response = Response.createByErrorMessage("密码错误");
