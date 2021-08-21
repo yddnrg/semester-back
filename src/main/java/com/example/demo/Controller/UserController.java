@@ -66,6 +66,7 @@ public class UserController {
         String password = reMap.get("password");
         try {
             User user;
+
             if (UserUtil.checkUserID(key)) {
                 user = userService.selectUserByUserID(key);
             } else if (UserUtil.checkUserEmail(key)) {
@@ -78,6 +79,8 @@ public class UserController {
                     HttpSession session = request.getSession();
                     if (session.getAttribute("uid") != null && session.getAttribute("uid").toString().equals(user.getUserID())) {
                         response = Response.createBySuccessMessage("用户已登录！");
+                    } else {
+                        response = Response.createBySuccessMessage("登陆成功");
                     }
                 } else {
                     response = Response.createByErrorMessage("密码错误");
