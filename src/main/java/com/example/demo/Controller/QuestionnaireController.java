@@ -23,7 +23,6 @@ public class QuestionnaireController {
     @Autowired
     private QuestionnaireService questionnaireService;
 
-    private int questionnaireID=0;
 
     @PostMapping("/api/createQuestionnaire")
     public Response createQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
@@ -39,7 +38,6 @@ public class QuestionnaireController {
                 response = Response.createByErrorMessage("未设置标题");
             }
             else{
-                    questionnaire.setQuestionnaireID(++questionnaireID);
                     questionnaire.setQuestionnaireType(QuestionnaireType);
                     questionnaire.setTitle(Title);
                     questionnaire.setDescription(Description);

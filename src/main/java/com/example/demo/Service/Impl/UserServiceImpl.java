@@ -78,5 +78,10 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    @Override
+    public void changeNameByUserID(String uid, String name) {
+        userDao.changeNameByUserID(uid, name);
+    }
+
 
 }

@@ -1,5 +1,5 @@
 CREATE TABLE `semester`.`questionnaire` (
-                                            `questionnaireID` INT NOT NULL,
+                                            `questionnaireID` INT NOT NULL AUTO_INCREMENT,
                                             `questionnaireType` INT NOT NULL,
                                             `title` VARCHAR(45) NOT NULL,
                                             `creationTime` DATE NOT NULL,

@@ -7,12 +7,14 @@ import com.example.demo.Util.UserUtil;
 import com.example.demo.Vo.Response;
 import com.example.demo.Vo.UserVo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
+import java.util.HashMap;
 import java.util.Map;
 
 
@@ -105,6 +107,39 @@ public class UserController {
         try {
             emailService.sendMimeMail(email, request.getSession());
             response = Response.createBySuccessMessage("验证码发送成功");
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @GetMapping("/api/my_info")
+    public Response userInfo(HttpServletRequest request) {
+        Response response = null;
+        Map<String, User> map = new HashMap<String, User>();
+        try {
+            String uid = (String) request.getSession().getAttribute("uid");
+            User user = userService.selectUserByUserID(uid);
+            map.put("user", user);
+            response = Response.createBySuccess("成功获取用户信息", map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/change_name")
+    public Response changeUserInfo(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
+        Response response = null;
+        String name = reMap.get("name");
+
+        try {
+            String uid = (String) request.getSession().getAttribute("uid");
+            System.out.println(uid);
+            userService.changeNameByUserID(uid, name);
+            response = Response.createBySuccessMessage("修改成功");
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

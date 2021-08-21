@@ -14,6 +14,8 @@ public interface UserService {
 
     public Response checkUserVar(UserVo userVo);
 
+    public void changeNameByUserID(String uid, String name);
+
     public boolean registerNewUser(UserVo userVo, HttpSession session);
 
     public void changePasswordByUserID(String uid, String password);

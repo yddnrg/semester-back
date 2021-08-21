@@ -16,4 +16,7 @@ public interface UserDao {
 
     public void changePasswordByUserID(@Param("uid") String uid, @Param("password") String password);
 
+    public void changeNameByUserID(@Param("uid") String uid, @Param("name") String name);
+
+
 }

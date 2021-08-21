@@ -13,4 +13,7 @@
     <update id="changePasswordByUserID">
         update user set userPassword=#{password} where userID=#{uid}
     </update>
+    <update id="changeNameByUserID">
+        update user set userName=#{name} where userID=#{uid}
+    </update>
 </mapper>
