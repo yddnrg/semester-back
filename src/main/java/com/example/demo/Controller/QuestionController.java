@@ -13,6 +13,7 @@ import org.springframework.data.relational.core.sql.In;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
 import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -25,78 +26,91 @@ public class QuestionController {
     QuestionService questionService;
 
     SortUtil sortUtil = new SortUtil();
+
     @PostMapping("/api/questionnaire/create_question")
     public Response createNewQuestion(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;                                       //* not null
         Question question = new Question();
+        System.out.println("0");
         Map<String, Question> map = new HashMap<>();
-        String questionType = (String) reMap.get("questionType");       //*类型
-        String stem = (String) reMap.get("stem");                       //*题干
+        String questionType = (String) reMap.get("type");       //*类型
+        System.out.println(reMap);
+        String stem = "stem";                       //*题干
         String questionOption = (String) reMap.get("questionOption");   //选择题
         String answer = (String) reMap.get("answer");                   //选择题
         String optionNumber = (String) reMap.get("optionNumber");       //选择题
         String highScore = (String) reMap.get("highScore");             //打分题
         String lowScore = (String) reMap.get("lowScore");               //打分题
         String fillBlankAnswer = (String) reMap.get("fillBlankAnswer"); //填空题
-        String formItemId = (String) reMap.get("formItemId");
+        int formItemId = (int) reMap.get("formItemId");
         String label = (String) reMap.get("label");
         String defaultValue = (String) reMap.get("defaultValue");
-        String required = (String) reMap.get("required");
+        boolean required = (boolean) reMap.get("required");
         String placeholder = (String) reMap.get("placeholder");
-        String regList = (String) reMap.get("regList");
-        String showLabel = (String) reMap.get("showLabel");
-        String span = (String) reMap.get("span");
+        String regList = (String) reMap.get("reList");
+        boolean showLabel = (boolean) reMap.get("showLabel");
+        int span = (int) reMap.get("span");
         String displayType = (String) reMap.get("displayType");
         String projectKey = (String) reMap.get("projectKey");
-//        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
         String expand = (String) reMap.get("expand");
+//        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
         try {
-            if(QuestionUtil.check(questionType,stem)==false) {
-                    response = Response.createByErrorMessage("未设置必要的信息,如题目类型或者题干");
-                    return response;
-            }
-            else if(questionType.equals("1")) {  //选择题
-                if(QuestionUtil.check(questionOption, answer, optionNumber)==false) {
-                    response = Response.createByErrorMessage("未设置必要的信息,如选项数量，选项，答案");
-                    return response;
-                }
-                question.setQuestionOption(questionOption);
-                question.setAnswer(answer);
-                question.setOptionNumber(Integer.parseInt(optionNumber));
-            }
-            else if(questionType.equals("2")) {
-                if(QuestionUtil.check(highScore, lowScore)==false) {
-                    response = Response.createByErrorMessage("未设置必要的信息,如最高分，最低分");
-                    return response;
-                }
-                question.setHighScore(Integer.parseInt(highScore));
-                question.setLowScore(Integer.parseInt(lowScore));
-            }
-            else if(questionType.equals("3")) {
-                if(QuestionUtil.check(fillBlankAnswer)==false) {
-                    response = Response.createByErrorMessage("未设置必要的信息,如填空题参考答案");
-                    return response;
-                }
-                question.setFillBlankAnswer(fillBlankAnswer);
-            }
-            question.setQuestionType(Integer.parseInt(questionType));
+            System.out.println("1");
+//            if (QuestionUtil.check(questionType, stem) == false) {
+//                System.out.println("2");
+//                response = Response.createByErrorMessage("未设置必要的信息,如题目类型或者题干");
+//                return response;
+//            } else if (questionType.equals("1")) {  //选择题
+//                if (QuestionUtil.check(questionOption, answer, optionNumber) == false) {
+//                    System.out.println("3");
+//                    response = Response.createByErrorMessage("未设置必要的信息,如选项数量，选项，答案");
+//                    return response;
+//                }
+//                System.out.println("4");
+//                question.setQuestionOption(questionOption);
+//                question.setAnswer(answer);
+//                question.setOptionNumber(Integer.parseInt(optionNumber));
+//            } else if (questionType.equals("2")) {
+//                if (QuestionUtil.check(highScore, lowScore) == false) {
+//                    System.out.println("5");
+//                    response = Response.createByErrorMessage("未设置必要的信息,如最高分，最低分");
+//                    return response;
+//                }
+//                System.out.println("6");
+//                question.setHighScore(Integer.parseInt(highScore));
+//                question.setLowScore(Integer.parseInt(lowScore));
+//            } else if (questionType.equals("3")) {
+//                if (QuestionUtil.check(fillBlankAnswer) == false) {
+//                    System.out.println("7");
+//                    response = Response.createByErrorMessage("未设置必要的信息,如填空题参考答案");
+//                    return response;
+//                }
+//                System.out.println("8");
+//                question.setFillBlankAnswer(fillBlankAnswer);
+//            }
+            System.out.println("9");
+            question.setQuestionType(questionType);
             question.setStem(stem);
-            question.setFormItemId(Integer.parseInt(formItemId));
+            question.setFormItemId(formItemId);
             question.setLabel(label);
             question.setDefaultValue(defaultValue);
-            question.setRequired(Boolean.parseBoolean(required));
+            question.setRequired(required);
             question.setPlaceholder(placeholder);
             question.setRegList(regList);
-            question.setShowLabel(Boolean.parseBoolean(showLabel));
-            question.setSpan(Integer.parseInt(span));
+            question.setShowLabel(showLabel);
+            question.setSpan(span);
             question.setDisplayType(Boolean.parseBoolean(displayType));
             question.setProjectKey(projectKey);
-            if(questionService.countQuestionByProjectKey(projectKey)==0) {
+            System.out.println("10");
+            if (questionService.countQuestionByProjectKey(projectKey) == 0) {
+                System.out.println("11");
                 question.setQuestionSort(sortUtil.getInitialSortPosition());
             } else {
-                int  biggestSort = questionService.selectBiggestSortByProjectKey(projectKey);
-                question.setQuestionSort(sortUtil.calcSortPosition(biggestSort,0));
+                System.out.println("12");
+                int biggestSort = questionService.selectBiggestSortByProjectKey(projectKey);
+                question.setQuestionSort(sortUtil.calcSortPosition(biggestSort, 0));
             }
+            System.out.println("13");
             question.setExpand(expand);
             questionService.createNewQuestion(question);
             map.put("question", question);
@@ -105,19 +119,18 @@ public class QuestionController {
             response = Response.createByError();
             return response;
         }
-        response = Response.createBySuccess("成功创建题目",map);
+        response = Response.createBySuccess("成功创建题目", map);
         return response;
     }
 
     @PostMapping("/api/questionnaire/delete_question")
     public Response deleteQuestion(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
-        int questionID =  Integer.parseInt(reMap.get("questionID"));
-        try{
-            if(questionService.deleteQuestion(questionID)==false) {
+        int questionID = Integer.parseInt(reMap.get("questionID"));
+        try {
+            if (questionService.deleteQuestion(questionID) == false) {
                 response = Response.createByErrorMessage("执行失败");
-            }
-            else {
+            } else {
                 response = Response.createBySuccessMessage("执行完成");
             }
         } catch (Exception e) {
@@ -126,6 +139,7 @@ public class QuestionController {
         }
         return response;
     }
+
     @PostMapping("/api/questionnaire/sort")
     public Response sortQuestion(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
@@ -133,9 +147,9 @@ public class QuestionController {
         int questionID = Integer.parseInt(reMap.get("questionID"));
         int beforePosition = Integer.parseInt(reMap.get("beforePosition"));
         int afterPosition = Integer.parseInt(reMap.get("afterPosition"));
-        try{
-            int finalPosition = sortUtil.calcSortPosition(beforePosition,afterPosition);
-            questionService.updateQuestionSort(questionID,finalPosition);
+        try {
+            int finalPosition = sortUtil.calcSortPosition(beforePosition, afterPosition);
+            questionService.updateQuestionSort(questionID, finalPosition);
             response = Response.createBySuccessMessage("序列修改成功");
         } catch (Exception e) {
             e.printStackTrace();
@@ -148,35 +162,35 @@ public class QuestionController {
     public Response updateQuestionInformation(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
         String questionType = (String) reMap.get("questionType");       //*类型
-        String stem = (String) reMap.get("stem");                       //*题干
+        String stem = "stem";                       //*题干
         String questionOption = (String) reMap.get("questionOption");   //选择题
         String answer = (String) reMap.get("answer");                   //选择题
         String optionNumber = (String) reMap.get("optionNumber");       //选择题
         String highScore = (String) reMap.get("highScore");             //打分题
         String lowScore = (String) reMap.get("lowScore");               //打分题
         String fillBlankAnswer = (String) reMap.get("fillBlankAnswer"); //填空题
-        String formItemId = (String) reMap.get("formItemId");
+        int formItemId = (int) reMap.get("formItemId");
         String label = (String) reMap.get("label");
         String defaultValue = (String) reMap.get("defaultValue");
-        String required = (String) reMap.get("required");
+        boolean required = (boolean) reMap.get("required");
         String placeholder = (String) reMap.get("placeholder");
         String regList = (String) reMap.get("regList");
-        String showLabel = (String) reMap.get("showLabel");
-        String span = (String) reMap.get("span");
+        boolean showLabel = (boolean) reMap.get("showLabel");
+        int span = (int) reMap.get("span");
         String displayType = (String) reMap.get("displayType");
         String projectKey = (String) reMap.get("projectKey");
 //        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
         String expand = (String) reMap.get("expand");
-        String questionSort = (String) reMap.get("questionSort");
+        String questionSort = (String) reMap.get("sort");
         try {
-            if(optionNumber==null) optionNumber = "0";
-            if(highScore==null) highScore="0";
-            if(lowScore==null) lowScore="0";
+            if (optionNumber == null) optionNumber = "0";
+            if (highScore == null) highScore = "0";
+            if (lowScore == null) lowScore = "0";
             questionService.updateQuestionInformation(answer, fillBlankAnswer, Integer.parseInt(highScore),
-                    Integer.parseInt(lowScore),Integer.parseInt(optionNumber), questionOption,
-                    Integer.parseInt(questionType), stem, Integer.parseInt(formItemId), label,
-                    defaultValue, Boolean.parseBoolean(required), placeholder, regList,
-                    Boolean.parseBoolean(showLabel), Integer.parseInt(span),
+                    Integer.parseInt(lowScore), Integer.parseInt(optionNumber), questionOption,
+                    Integer.parseInt(questionType), stem, formItemId, label,
+                    defaultValue, required, placeholder, regList,
+                    showLabel, span,
                     Boolean.parseBoolean(displayType), projectKey, Integer.parseInt(questionSort), expand);
             response = Response.createBySuccessMessage("题目修改成功");
         } catch (Exception e) {
@@ -191,11 +205,12 @@ public class QuestionController {
         Response response = null;
         String projectKey = (String) reMap.get("projectKey");
         Map<String, Object> map = new HashMap<>();
-        try{
+        try {
             List<Question> questionList = new ArrayList<>();
+
             questionList = questionService.selectQuestionByProjectKey(projectKey);
-            map.put("题目列表",questionList);
-            response = Response.createBySuccess("题目列表",map);
+            map.put("questionList", questionList);
+            response = Response.createBySuccess("题目列表", map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

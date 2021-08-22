@@ -13,10 +13,10 @@ import java.util.Map;
 public class Question {
     @Id
     private int questionID;
-    private int questionType;
+    private String questionType;
     private int highScore;
     private int lowScore;
-    private String stem;
+    private String stem="stem";
     private String answer;
     private String fillBlankAnswer;
     private int optionNumber;
