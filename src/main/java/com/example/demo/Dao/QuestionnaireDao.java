@@ -24,4 +24,7 @@ public interface QuestionnaireDao{
     public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword);
 
     public ArrayList<Questionnaire> sortQuestionnaireByRecycled();
+
+    @Options(useGeneratedKeys = false, keyProperty = "questionnaireID", keyColumn = "questionnaireID")
+    public boolean copyQuestionnaire(int qid);
 }

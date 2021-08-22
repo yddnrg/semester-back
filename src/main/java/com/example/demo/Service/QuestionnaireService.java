@@ -20,4 +20,6 @@ public interface QuestionnaireService {
      public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword);
 
      public ArrayList<Questionnaire> sortQuestionnaireByRecycled();
+
+     public boolean copyQuestionnaire(int qid);
 }
