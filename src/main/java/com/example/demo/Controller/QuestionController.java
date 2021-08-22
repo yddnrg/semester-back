@@ -92,7 +92,8 @@ public class QuestionController {
             if(questionService.countQuestionByProjectKey(projectKey)==0) {
                 question.setQuestionSort(sortUtil.getInitialSortPosition());
             } else {
-                question.setQuestionSort(sortUtil.calcSortPosition(questionService.selectBiggestSortByProjectKey(projectKey),0));
+                int  biggestSort = questionService.selectBiggestSortByProjectKey(projectKey);
+                question.setQuestionSort(sortUtil.calcSortPosition(biggestSort,0));
             }
             question.setExpand(expand);
             questionService.createNewQuestion(question);
@@ -126,7 +127,6 @@ public class QuestionController {
     @PostMapping("/api/questionnaire/sort")
     public Response sortQuestion(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
-        System.out.println("1");
         String projectKey = reMap.get("projectKey");
         int questionID = Integer.parseInt(reMap.get("questionID"));
         int beforePosition = Integer.parseInt(reMap.get("beforePosition"));
@@ -134,7 +134,7 @@ public class QuestionController {
         try{
             int finalPosition = sortUtil.calcSortPosition(beforePosition,afterPosition);
             questionService.updateQuestionSort(questionID,finalPosition);
-            response = Response.createBySuccessMessage("序列修改成功s");
+            response = Response.createBySuccessMessage("序列修改成功");
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
@@ -142,4 +142,45 @@ public class QuestionController {
         return response;
     }
 
+    @PostMapping("/api/questionnaire/update_question")
+    public Response updateQuestionInformation(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        String questionType = (String) reMap.get("questionType");       //*类型
+        String stem = (String) reMap.get("stem");                       //*题干
+        String questionOption = (String) reMap.get("questionOption");   //选择题
+        String answer = (String) reMap.get("answer");                   //选择题
+        String optionNumber = (String) reMap.get("optionNumber");       //选择题
+        String highScore = (String) reMap.get("highScore");             //打分题
+        String lowScore = (String) reMap.get("lowScore");               //打分题
+        String fillBlankAnswer = (String) reMap.get("fillBlankAnswer"); //填空题
+        String formItemId = (String) reMap.get("formItemId");
+        String label = (String) reMap.get("label");
+        String defaultValue = (String) reMap.get("defaultValue");
+        String required = (String) reMap.get("required");
+        String placeholder = (String) reMap.get("placeholder");
+        String regList = (String) reMap.get("regList");
+        String showLabel = (String) reMap.get("showLabel");
+        String span = (String) reMap.get("span");
+        String displayType = (String) reMap.get("displayType");
+        String projectKey = (String) reMap.get("projectKey");
+//        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
+        String expand = (String) reMap.get("expand");
+        String questionSort = (String) reMap.get("questionSort");
+        try {
+            if(optionNumber==null) optionNumber = "0";
+            if(highScore==null) highScore="0";
+            if(lowScore==null) lowScore="0";
+            questionService.updateQuestionInformation(answer, fillBlankAnswer, Integer.parseInt(highScore),
+                    Integer.parseInt(lowScore),Integer.parseInt(optionNumber), questionOption,
+                    Integer.parseInt(questionType), stem, Integer.parseInt(formItemId), label,
+                    defaultValue, Boolean.parseBoolean(required), placeholder, regList,
+                    Boolean.parseBoolean(showLabel), Integer.parseInt(span),
+                    Boolean.parseBoolean(displayType), projectKey, Integer.parseInt(questionSort), expand);
+            response = Response.createBySuccessMessage("题目修改成功");
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
 }

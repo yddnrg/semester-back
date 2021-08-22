@@ -31,4 +31,14 @@
     <update id="updateQuestionSort">
         update question set questionSort = #{questionSort} where questionID = #{questionID}
     </update>
+
+    <update id="updateQuestionInformation">
+        update question set answer = #{answer}, fillBlankAnswer = #{fillBlankAnswer}, highScore = #{highScore},
+        lowScore = #{lowScore}, optionNumber= #{optionNumber}, questionOption = #{questionOption},
+        questionType = #{questionType}, stem = #{stem}, formItemId = #{formItemId}, label = #{label},
+        defaultValue = #{defaultValue}, required = #{required}, placeholder = #{placeholder}, regList = #{regList},
+        showLabel = #{showLabel}, span = #{span}, displayType = #{displayType},
+        projectKey = #{projectKey}, questionSort = #{questionSort}, expand = #{expand}
+        where projectKey = #{projectKey} and formItemId = #{formItemId}
+    </update>
 </mapper>

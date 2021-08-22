@@ -73,4 +73,20 @@ public class QuestionServiceImpl implements QuestionService {
             e.printStackTrace();
         }
     }
+
+    @Override
+    public void updateQuestionInformation(String answer, String fillBlankAnswer,
+                                          int highScore, int lowScore, int optionNumber, String questionOption, int questionType,
+                                          String stem, int formItemId, String label, String defaultValue, boolean required,
+                                          String placeholder, String regList, boolean showLabel, int span, boolean displayType,
+                                          String projectKey, int questionSort, String expand) {
+        try {
+            questionDao.updateQuestionInformation(answer, fillBlankAnswer, highScore, lowScore,
+                    optionNumber, questionOption, questionType, stem, formItemId, label,
+                    defaultValue, required, placeholder, regList, showLabel, span, displayType,
+                    projectKey, questionSort, expand);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
