@@ -14,7 +14,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import javax.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -177,6 +179,23 @@ public class QuestionController {
                     Boolean.parseBoolean(showLabel), Integer.parseInt(span),
                     Boolean.parseBoolean(displayType), projectKey, Integer.parseInt(questionSort), expand);
             response = Response.createBySuccessMessage("题目修改成功");
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/questionnaire/list_question")
+    public Response showQuestionList(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        String projectKey = (String) reMap.get("projectKey");
+        Map<String, Object> map = new HashMap<>();
+        try{
+            List<Question> questionList = new ArrayList<>();
+            questionList = questionService.selectQuestionByProjectKey(projectKey);
+            map.put("题目列表",questionList);
+            response = Response.createBySuccess("题目列表",map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

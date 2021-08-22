@@ -41,4 +41,8 @@
         projectKey = #{projectKey}, questionSort = #{questionSort}, expand = #{expand}
         where projectKey = #{projectKey} and formItemId = #{formItemId}
     </update>
+
+    <select id="selectQuestionByProjectKey" resultType="question">
+        select * from question where projectKey = #{projectKey} order by questionSort
+    </select>
 </mapper>

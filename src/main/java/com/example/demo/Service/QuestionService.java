@@ -3,6 +3,8 @@ package com.example.demo.Service;
 import com.example.demo.Entity.Question;
 import net.minidev.json.JSONObject;
 
+import java.util.ArrayList;
+
 public interface QuestionService {
     public Question createNewQuestion(Question question);
 
@@ -21,4 +23,6 @@ public interface QuestionService {
                                           int formItemId, String label, String defaultValue,
                                           boolean required, String placeholder, String regList, boolean showLabel,
                                           int span, boolean displayType, String projectKey, int questionSort, String expand);
+
+    public ArrayList<Question> selectQuestionByProjectKey(String projectKey);
 }

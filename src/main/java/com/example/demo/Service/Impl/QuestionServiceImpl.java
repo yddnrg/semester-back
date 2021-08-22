@@ -7,6 +7,8 @@ import net.minidev.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+
 @Service
 public class QuestionServiceImpl implements QuestionService {
 
@@ -87,6 +89,16 @@ public class QuestionServiceImpl implements QuestionService {
                     projectKey, questionSort, expand);
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    @Override
+    public ArrayList<Question> selectQuestionByProjectKey(String projectKey) {
+        try{
+            return questionDao.selectQuestionByProjectKey(projectKey);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

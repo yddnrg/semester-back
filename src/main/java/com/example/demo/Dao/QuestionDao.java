@@ -3,6 +3,9 @@ import com.example.demo.Entity.Question;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 @Mapper
 public interface QuestionDao {
     @Options(useGeneratedKeys = false, keyProperty = "questionID", keyColumn = "questionID")
@@ -23,4 +26,5 @@ public interface QuestionDao {
                                           int formItemId, String label, String defaultValue,
                                           boolean required, String placeholder, String regList, boolean showLabel,
                                           int span, boolean displayType, String projectKey, int questionSort, String expand);
+    public ArrayList<Question> selectQuestionByProjectKey(String projectKey);
 }
