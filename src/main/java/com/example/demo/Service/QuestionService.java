@@ -7,4 +7,8 @@ public interface QuestionService {
     public Question createNewQuestion(Question question);
 
     public boolean deleteQuestion(Integer questionID);
+
+    public int countQuestionByProjectKey(String projectKey);
+
+    public int selectBiggestSortByProjectKey(String projectKey);
 }

@@ -19,6 +19,6 @@ span int not null,
 displayType bit not null,
 projectKey varchar(255) not null,
 expand json not null,
-questionSort varchar(255) not null
+questionSort int not null
 );
 alter table Question AUTO_INCREMENT=1;

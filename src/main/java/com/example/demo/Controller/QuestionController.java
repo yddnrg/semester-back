@@ -5,6 +5,7 @@ import com.example.demo.Dao.QuestionDao;
 import com.example.demo.Entity.Question;
 import com.example.demo.Service.QuestionService;
 import com.example.demo.Util.QuestionUtil;
+import com.example.demo.Util.SortUtil;
 import com.example.demo.Vo.Response;
 import net.minidev.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,8 @@ import java.util.Map;
 public class QuestionController {
     @Autowired
     QuestionService questionService;
+
+    SortUtil sortUtil = new SortUtil();
     @PostMapping("/api/questionnaire/create_question")
     public Response createNewQuestion(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;                                       //* not null
@@ -43,7 +46,6 @@ public class QuestionController {
         String span = (String) reMap.get("span");
         String displayType = (String) reMap.get("displayType");
         String projectKey = (String) reMap.get("projectKey");
-        String questionSort = (String) reMap.get("questionSort");
 //        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
         String expand = (String) reMap.get("expand");
         try {
@@ -87,7 +89,11 @@ public class QuestionController {
             question.setSpan(Integer.parseInt(span));
             question.setDisplayType(Boolean.parseBoolean(displayType));
             question.setProjectKey(projectKey);
-            question.setQuestionSort(questionSort);
+            if(questionService.countQuestionByProjectKey(projectKey)==0) {
+                question.setQuestionSort(sortUtil.getInitialSortPosition());
+            } else {
+                question.setQuestionSort(sortUtil.calcSortPosition(questionService.selectBiggestSortByProjectKey(projectKey),0));
+            }
             question.setExpand(expand);
             questionService.createNewQuestion(question);
             map.put("question", question);

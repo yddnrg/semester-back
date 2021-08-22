@@ -34,4 +34,24 @@ public class QuestionServiceImpl implements QuestionService {
             return false;
         }
     }
+
+    @Override
+    public int countQuestionByProjectKey(String projectKey) {
+        try{
+            return questionDao.countQuestionByProjectKey(projectKey);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
+
+    @Override
+    public int selectBiggestSortByProjectKey(String projectKey) {
+        try{
+            return questionDao.selectBiggestSortByProjectKey(projectKey);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
 }

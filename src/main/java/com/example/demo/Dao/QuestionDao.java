@@ -9,4 +9,8 @@ public interface QuestionDao {
     public void createNewQuestion(Question question);
 
     public void deleteQuestion(Integer questionID);
+
+    public int countQuestionByProjectKey(String projectKey);
+
+    public int selectBiggestSortByProjectKey(String projectKey);
 }

@@ -31,6 +31,6 @@ public class Question {
     private int span;
     private boolean displayType;
     private String projectKey;
-    private String questionSort;
+    private int questionSort;
     private String expand;
 }
