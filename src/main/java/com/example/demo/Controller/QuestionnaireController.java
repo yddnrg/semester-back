@@ -146,4 +146,21 @@ public class QuestionnaireController {
         return response;
     }
 
+    @PostMapping("/api/copyQuestionnaire")
+    public Response copyQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int qid = Integer.parseInt((String)reMap.get("qid"));
+        try {
+            if(questionnaireService.copyQuestionnaire(qid) == false){
+                response = Response.createByErrorMessage("没有对应编号问卷");
+            }
+            else{
+                response = Response.createBySuccessMessage("成功复制ID为"+qid +"的问卷");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
 }

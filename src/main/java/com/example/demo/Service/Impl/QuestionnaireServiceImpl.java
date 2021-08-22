@@ -59,4 +59,15 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
         return questionnaireDao.sortQuestionnaireByRecycled();
     }
 
+    @Override
+    public boolean copyQuestionnaire(int qid) {
+        Questionnaire questionnaire;
+        questionnaire = questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
+        if(questionnaire == null){
+            return false;
+        }
+        questionnaireDao.copyQuestionnaire(qid);
+        return true;
+    }
+
 }
