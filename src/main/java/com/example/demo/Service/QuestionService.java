@@ -1,0 +1,10 @@
+package com.example.demo.Service;
+
+import com.example.demo.Entity.Question;
+import net.minidev.json.JSONObject;
+
+public interface QuestionService {
+    public Question createNewQuestion(Question question);
+
+    public boolean deleteQuestion(Integer questionID);
+}

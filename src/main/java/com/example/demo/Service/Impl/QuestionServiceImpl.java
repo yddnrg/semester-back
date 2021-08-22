@@ -1,0 +1,37 @@
+package com.example.demo.Service.Impl;
+
+import com.example.demo.Dao.QuestionDao;
+import com.example.demo.Entity.Question;
+import com.example.demo.Service.QuestionService;
+import net.minidev.json.JSONObject;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class QuestionServiceImpl implements QuestionService {
+
+    @Autowired
+    QuestionDao questionDao;
+
+    @Override
+    public Question createNewQuestion(Question question) {
+        try {
+            questionDao.createNewQuestion(question);
+            return question;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    @Override
+    public boolean deleteQuestion(Integer questionID) {
+        try {
+            questionDao.deleteQuestion(questionID);
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+}
