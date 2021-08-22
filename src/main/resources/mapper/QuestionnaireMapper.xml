@@ -25,4 +25,8 @@
     <select id="selectQuestionnaireByKeyWord" resultType="Questionnaire">
         select * from questionnaire where title like '%${keyword}%' or description like '%${keyword}%'
     </select>
+
+    <select id="sortQuestionnaireByRecycled" resultType="Questionnaire">
+        select * from questionnaire order by recycled desc
+    </select>
 </mapper>
