@@ -10,4 +10,6 @@ public interface QuestionnaireDao{
 
     @Options(useGeneratedKeys = false, keyProperty = "questionnaireID", keyColumn = "questionnaireID")
     public void createQuestionnaire(Questionnaire questionnaire);
+
+    public Questionnaire selectQuestionnaireByQuestionnaireID(int qid);
 }

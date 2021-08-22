@@ -13,8 +13,6 @@ public class Questionnaire {
     @Id
     private int questionnaireID;
     private int questionnaireType;
-    private int questionID;
-    private int questionNumber;
     private String userName;
     private String title;
     private String status;
