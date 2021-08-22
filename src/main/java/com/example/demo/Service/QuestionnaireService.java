@@ -18,4 +18,6 @@ public interface QuestionnaireService {
      public boolean deleteQuestionnaire(int qid);
 
      public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword);
+
+     public ArrayList<Questionnaire> sortQuestionnaireByRecycled();
 }

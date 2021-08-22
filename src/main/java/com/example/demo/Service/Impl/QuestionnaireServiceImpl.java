@@ -54,4 +54,9 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
         return questionnaireDao.selectQuestionnaireByKeyWord(keyword);
     }
 
+    @Override
+    public ArrayList<Questionnaire> sortQuestionnaireByRecycled() {
+        return questionnaireDao.sortQuestionnaireByRecycled();
+    }
+
 }

@@ -130,21 +130,20 @@ public class QuestionnaireController {
         return response;
     }
 
-    @PostMapping("/api/copyQuestionnaire")
-    public Response copyQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+    @GetMapping("/api/sortQuestionnaireByRecycled")
+    public Response sortQuestionnaireByRecycled(HttpServletRequest request) {
         Response response = null;
-        Map<String, Questionnaire> map = new HashMap<String, Questionnaire>();
-        int qid = Integer.parseInt((String)reMap.get("qid"));
-
+        Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
         try {
-            Questionnaire questionnaire=questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
-            map.put("questionnaire", questionnaire);
-            response = Response.createBySuccess("成功获取问卷信息", map);
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByRecycled();
+
+            map.put("questionnaireList", questionnaireArrayList);
+            response = Response.createBySuccess("排序成功",map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
         }
         return response;
     }
+
 }
