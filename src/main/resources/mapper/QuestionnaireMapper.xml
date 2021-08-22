@@ -17,4 +17,12 @@
     <update id="updateQuestionnaireDescription">
         update questionnaire set description = #{description} where questionnaireID = #{qid}
     </update>
+
+    <delete id="deleteQuestionnaire" parameterType="Questionnaire">
+        delete from questionnaire where questionnaireID = #{qid}
+    </delete>
+
+    <select id="selectQuestionnaireByKeyWord" resultType="Questionnaire">
+        select * from questionnaire where title like '%${keyword}%' or description like '%${keyword}%'
+    </select>
 </mapper>

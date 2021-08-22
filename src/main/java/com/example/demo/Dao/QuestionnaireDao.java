@@ -5,6 +5,8 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.ArrayList;
+
 @Mapper
 public interface QuestionnaireDao{
 
@@ -16,4 +18,8 @@ public interface QuestionnaireDao{
     public boolean updateQuestionnaireTitle(int qid, String title);
 
     public boolean updateQuestionnaireDescription(int qid, String description);
+
+    public boolean deleteQuestionnaire(int qid);
+
+    public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword);
 }

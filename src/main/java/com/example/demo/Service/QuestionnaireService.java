@@ -3,6 +3,8 @@ package com.example.demo.Service;
 import com.example.demo.Entity.Questionnaire;
 import com.example.demo.Entity.User;
 
+import java.util.ArrayList;
+
 public interface QuestionnaireService {
 
      public void createQuestionnaire(Questionnaire questionnaire);
@@ -12,4 +14,8 @@ public interface QuestionnaireService {
      public boolean updateQuestionnaireTitle(int qid, String title);
 
      public boolean updateQuestionnaireDescription(int qid, String description);
+
+     public boolean deleteQuestionnaire(int qid);
+
+     public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword);
 }

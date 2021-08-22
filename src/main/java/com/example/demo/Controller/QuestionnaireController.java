@@ -95,4 +95,56 @@ public class QuestionnaireController {
         return response;
     }
 
+    @PostMapping("/api/deleteQuestionnaire")
+    public Response deleteQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int qid = Integer.parseInt((String)reMap.get("qid"));
+        try {
+            if(questionnaireService.deleteQuestionnaire(qid) == false){
+                response = Response.createByErrorMessage("没有对应编号问卷");
+            }
+            else{
+                response = Response.createBySuccessMessage("成功删除ID为"+qid +"的问卷");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/questionnaireLListByKeyWord")
+    public Response questionnaireListByKeyWord(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
+        Response response = null;
+        Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
+        String keyword = reMap.get("keyWord");
+        try {
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByKeyWord(keyword);
+
+            map.put("questionnaireList", questionnaireArrayList);
+            response = Response.createBySuccess("成功查询问卷列表",map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/copyQuestionnaire")
+    public Response copyQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        Response response = null;
+        Map<String, Questionnaire> map = new HashMap<String, Questionnaire>();
+        int qid = Integer.parseInt((String)reMap.get("qid"));
+
+        try {
+            Questionnaire questionnaire=questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
+            map.put("questionnaire", questionnaire);
+            response = Response.createBySuccess("成功获取问卷信息", map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
 }

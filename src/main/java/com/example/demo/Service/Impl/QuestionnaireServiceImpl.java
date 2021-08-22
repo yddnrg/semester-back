@@ -7,6 +7,7 @@ import com.example.demo.Service.QuestionnaireService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Date;
 
 @Service
@@ -35,6 +36,22 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     public boolean updateQuestionnaireDescription(int qid, String description) {
         questionnaireDao.updateQuestionnaireDescription(qid,description);
         return true;
+    }
+
+    @Override
+    public boolean deleteQuestionnaire(int qid) {
+        Questionnaire questionnaire;
+        questionnaire = questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
+        if(questionnaire == null){
+            return false;
+        }
+        questionnaireDao.deleteQuestionnaire(qid);
+        return true;
+    }
+
+    @Override
+    public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword) {
+        return questionnaireDao.selectQuestionnaireByKeyWord(keyword);
     }
 
 }
