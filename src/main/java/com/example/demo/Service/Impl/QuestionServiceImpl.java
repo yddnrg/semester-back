@@ -1,0 +1,104 @@
+package com.example.demo.Service.Impl;
+
+import com.example.demo.Dao.QuestionDao;
+import com.example.demo.Entity.Question;
+import com.example.demo.Service.QuestionService;
+import net.minidev.json.JSONObject;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+
+@Service
+public class QuestionServiceImpl implements QuestionService {
+
+    @Autowired
+    QuestionDao questionDao;
+
+    @Override
+    public Question createNewQuestion(Question question) {
+        try {
+            questionDao.createNewQuestion(question);
+            return question;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    @Override
+    public boolean deleteQuestion(Integer questionID) {
+        try {
+            questionDao.deleteQuestion(questionID);
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    @Override
+    public int countQuestionByProjectKey(String projectKey) {
+        try{
+            return questionDao.countQuestionByProjectKey(projectKey);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
+
+    @Override
+    public int selectBiggestSortByProjectKey(String projectKey) {
+        try{
+            return questionDao.selectBiggestSortByProjectKey(projectKey);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
+
+    @Override
+    public Question selectQuestionByQuestionID(int questionID) {
+        try{
+            return questionDao.selectQuestionByQuestionID(questionID);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    @Override
+    public void updateQuestionSort(int questionID, int questionSort) {
+        try {
+            questionDao.updateQuestionSort(questionID, questionSort);
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void updateQuestionInformation(String answer, String fillBlankAnswer,
+                                          int highScore, int lowScore, int optionNumber, String questionOption, int questionType,
+                                          String stem, int formItemId, String label, String defaultValue, boolean required,
+                                          String placeholder, String regList, boolean showLabel, int span, boolean displayType,
+                                          String projectKey, int questionSort, String expand) {
+        try {
+            questionDao.updateQuestionInformation(answer, fillBlankAnswer, highScore, lowScore,
+                    optionNumber, questionOption, questionType, stem, formItemId, label,
+                    defaultValue, required, placeholder, regList, showLabel, span, displayType,
+                    projectKey, questionSort, expand);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public ArrayList<Question> selectQuestionByProjectKey(String projectKey) {
+        try{
+            return questionDao.selectQuestionByProjectKey(projectKey);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+}

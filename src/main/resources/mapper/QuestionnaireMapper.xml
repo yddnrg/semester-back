@@ -3,6 +3,34 @@
 <mapper namespace="com.example.demo.Dao.QuestionnaireDao">
 
 <insert id="createQuestionnaire" parameterType="Questionnaire" useGeneratedKeys="false" keyProperty="questionnaireID">
-    insert into questionnaire (questionnaireID,questionnaireType,title, creationTime,description)values(#{questionnaireID},#{questionnaireType},#{title}, #{creationTime},#{description})
+    insert into questionnaire (questionnaireID,questionnaireType,title, userName, status, creationTime,description)values(#{questionnaireID},#{questionnaireType},#{title},  #{userName}, #{status} ,#{creationTime},#{description})
 </insert>
+
+    <select id="selectQuestionnaireByQuestionnaireID" resultType="Questionnaire">
+        select * from questionnaire where questionnaireID = #{qid}
+    </select>
+
+    <update id="updateQuestionnaireTitle">
+        update questionnaire set title = #{title} where questionnaireID = #{qid}
+    </update>
+
+    <update id="updateQuestionnaireDescription">
+        update questionnaire set description = #{description} where questionnaireID = #{qid}
+    </update>
+
+    <delete id="deleteQuestionnaire" parameterType="Questionnaire">
+        delete from questionnaire where questionnaireID = #{qid}
+    </delete>
+
+    <select id="selectQuestionnaireByKeyWord" resultType="Questionnaire">
+        select * from questionnaire where title like '%${keyword}%' or description like '%${keyword}%'
+    </select>
+
+    <select id="sortQuestionnaireByRecycled" resultType="Questionnaire">
+        select * from questionnaire order by recycled desc
+    </select>
+
+    <insert id="copyQuestionnaire" parameterType="Questionnaire" useGeneratedKeys="false" keyProperty="questionnaireID">
+        insert into questionnaire (questionnaireType,title, userName, status, creationTime,description) select questionnaireType,title, userName, status, creationTime,description from questionnaire where questionnaireID = #{qid}
+    </insert>
 </mapper>

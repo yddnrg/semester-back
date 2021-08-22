@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.demo.Dao.QuestionDao">
+    <insert id="createNewQuestion" parameterType="Question" useGeneratedKeys="false" keyProperty="questionID" >
+        insert into question (answer, fillBlankAnswer, highScore, lowScore,
+        optionNumber, questionOption, questionType, stem, formItemId, label,
+        defaultValue, required, placeholder, regList, showLabel, span, displayType,
+        projectKey, questionSort, expand)
+        values(#{answer}, #{fillBlankAnswer}, #{highScore},#{lowScore},
+        #{optionNumber}, #{questionOption}, #{questionType}, #{stem}, #{formItemId}, #{label},
+        #{defaultValue}, #{required}, #{placeholder}, #{regList}, #{showLabel}, #{span},
+        #{displayType}, #{projectKey}, #{questionSort}, #{expand})
+    </insert>
+
+    <delete id="deleteQuestion" parameterType="Integer">
+        delete from question where questionID = #{questionID}
+    </delete>
+
+    <select id="countQuestionByProjectKey" resultType="Integer">
+        select count(*) from question where projectKey= #{projectKey}
+    </select>
+
+    <select id="selectQuestionByQuestionID" resultType="Question">
+        select * from question where questionID = #{questionID}
+    </select>
+
+    <select id="selectBiggestSortByProjectKey" resultType="Integer">
+        select max(questionSort) from question where projectKey= #{projectKey}
+    </select>
+
+    <update id="updateQuestionSort">
+        update question set questionSort = #{questionSort} where questionID = #{questionID}
+    </update>
+
+    <update id="updateQuestionInformation">
+        update question set answer = #{answer}, fillBlankAnswer = #{fillBlankAnswer}, highScore = #{highScore},
+        lowScore = #{lowScore}, optionNumber= #{optionNumber}, questionOption = #{questionOption},
+        questionType = #{questionType}, stem = #{stem}, formItemId = #{formItemId}, label = #{label},
+        defaultValue = #{defaultValue}, required = #{required}, placeholder = #{placeholder}, regList = #{regList},
+        showLabel = #{showLabel}, span = #{span}, displayType = #{displayType},
+        projectKey = #{projectKey}, questionSort = #{questionSort}, expand = #{expand}
+        where projectKey = #{projectKey} and formItemId = #{formItemId}
+    </update>
+
+    <select id="selectQuestionByProjectKey" resultType="question">
+        select * from question where projectKey = #{projectKey} order by questionSort
+    </select>
+</mapper>

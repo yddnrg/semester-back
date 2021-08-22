@@ -2,10 +2,12 @@ package com.example.demo.Service.Impl;
 
 import com.example.demo.Dao.QuestionnaireDao;
 import com.example.demo.Entity.Questionnaire;
+import com.example.demo.Entity.User;
 import com.example.demo.Service.QuestionnaireService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Date;
 
 @Service
@@ -18,4 +20,54 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     public void createQuestionnaire(Questionnaire questionnaire) {
         questionnaireDao.createQuestionnaire(questionnaire);
     }
+
+    @Override
+    public Questionnaire selectQuestionnaireByQuestionnaireID(int qid) {
+        return questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
+    }
+
+    @Override
+    public boolean updateQuestionnaireTitle(int qid, String title) {
+        questionnaireDao.updateQuestionnaireTitle(qid,title);
+        return true;
+    }
+
+    @Override
+    public boolean updateQuestionnaireDescription(int qid, String description) {
+        questionnaireDao.updateQuestionnaireDescription(qid,description);
+        return true;
+    }
+
+    @Override
+    public boolean deleteQuestionnaire(int qid) {
+        Questionnaire questionnaire;
+        questionnaire = questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
+        if(questionnaire == null){
+            return false;
+        }
+        questionnaireDao.deleteQuestionnaire(qid);
+        return true;
+    }
+
+    @Override
+    public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword) {
+        return questionnaireDao.selectQuestionnaireByKeyWord(keyword);
+    }
+
+    @Override
+    public ArrayList<Questionnaire> sortQuestionnaireByRecycled() {
+        return questionnaireDao.sortQuestionnaireByRecycled();
+    }
+
+    @Override
+    public boolean copyQuestionnaire(int qid) {
+        Questionnaire questionnaire;
+        questionnaire = questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
+        if(questionnaire == null){
+            return false;
+        }
+        questionnaireDao.copyQuestionnaire(qid);
+        return true;
+    }
+
 }
