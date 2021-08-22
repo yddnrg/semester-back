@@ -123,5 +123,23 @@ public class QuestionController {
         }
         return response;
     }
+    @PostMapping("/api/questionnaire/sort")
+    public Response sortQuestion(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
+        Response response = null;
+        System.out.println("1");
+        String projectKey = reMap.get("projectKey");
+        int questionID = Integer.parseInt(reMap.get("questionID"));
+        int beforePosition = Integer.parseInt(reMap.get("beforePosition"));
+        int afterPosition = Integer.parseInt(reMap.get("afterPosition"));
+        try{
+            int finalPosition = sortUtil.calcSortPosition(beforePosition,afterPosition);
+            questionService.updateQuestionSort(questionID,finalPosition);
+            response = Response.createBySuccessMessage("序列修改成功s");
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
 
 }

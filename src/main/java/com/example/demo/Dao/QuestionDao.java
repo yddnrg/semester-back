@@ -13,4 +13,8 @@ public interface QuestionDao {
     public int countQuestionByProjectKey(String projectKey);
 
     public int selectBiggestSortByProjectKey(String projectKey);
+
+    public Question selectQuestionByQuestionID(int questionID);
+
+    public void updateQuestionSort(int questionID, int questionSort);
 }

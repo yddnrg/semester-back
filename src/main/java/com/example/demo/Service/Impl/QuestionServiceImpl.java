@@ -54,4 +54,23 @@ public class QuestionServiceImpl implements QuestionService {
             return -1;
         }
     }
+
+    @Override
+    public Question selectQuestionByQuestionID(int questionID) {
+        try{
+            return questionDao.selectQuestionByQuestionID(questionID);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    @Override
+    public void updateQuestionSort(int questionID, int questionSort) {
+        try {
+            questionDao.updateQuestionSort(questionID, questionSort);
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

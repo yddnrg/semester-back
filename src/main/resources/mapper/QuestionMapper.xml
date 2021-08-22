@@ -20,7 +20,15 @@
         select count(*) from question where projectKey= #{projectKey}
     </select>
 
+    <select id="selectQuestionByQuestionID" resultType="Question">
+        select * from question where questionID = #{questionID}
+    </select>
+
     <select id="selectBiggestSortByProjectKey" resultType="Integer">
         select max(questionSort) from question where projectKey= #{projectKey}
     </select>
+
+    <update id="updateQuestionSort">
+        update question set questionSort = #{questionSort} where questionID = #{questionID}
+    </update>
 </mapper>
