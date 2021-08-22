@@ -94,6 +94,7 @@ public class QuestionController {
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
+            return response;
         }
         response = Response.createBySuccess("成功创建题目",map);
         return response;
