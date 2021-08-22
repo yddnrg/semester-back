@@ -78,4 +78,21 @@ public class QuestionnaireController {
         return response;
     }
 
+    @PostMapping("/api/updateQuestionnaire")
+    public Response updateQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int qid = Integer.parseInt((String)reMap.get("qid"));
+        try{
+            String Title = (String) reMap.get("title");
+            String Description = (String) reMap.get("description");
+            questionnaireService.updateQuestionnaireTitle(qid,Title);
+            questionnaireService.updateQuestionnaireDescription(qid,Description);
+            response = Response.createBySuccessMessage("成功修改图书信息");
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
 }

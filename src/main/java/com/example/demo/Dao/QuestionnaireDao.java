@@ -12,4 +12,8 @@ public interface QuestionnaireDao{
     public void createQuestionnaire(Questionnaire questionnaire);
 
     public Questionnaire selectQuestionnaireByQuestionnaireID(int qid);
+
+    public boolean updateQuestionnaireTitle(int qid, String title);
+
+    public boolean updateQuestionnaireDescription(int qid, String description);
 }

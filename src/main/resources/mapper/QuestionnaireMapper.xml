@@ -9,4 +9,12 @@
     <select id="selectQuestionnaireByQuestionnaireID" resultType="Questionnaire">
         select * from questionnaire where questionnaireID = #{qid}
     </select>
+
+    <update id="updateQuestionnaireTitle">
+        update questionnaire set title = #{title} where questionnaireID = #{qid}
+    </update>
+
+    <update id="updateQuestionnaireDescription">
+        update questionnaire set description = #{description} where questionnaireID = #{qid}
+    </update>
 </mapper>

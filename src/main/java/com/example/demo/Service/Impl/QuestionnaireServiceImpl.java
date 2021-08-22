@@ -25,4 +25,16 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
         return questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
     }
 
+    @Override
+    public boolean updateQuestionnaireTitle(int qid, String title) {
+        questionnaireDao.updateQuestionnaireTitle(qid,title);
+        return true;
+    }
+
+    @Override
+    public boolean updateQuestionnaireDescription(int qid, String description) {
+        questionnaireDao.updateQuestionnaireDescription(qid,description);
+        return true;
+    }
+
 }

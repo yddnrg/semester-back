@@ -9,4 +9,7 @@ public interface QuestionnaireService {
 
      public Questionnaire selectQuestionnaireByQuestionnaireID(int qid);
 
+     public boolean updateQuestionnaireTitle(int qid, String title);
+
+     public boolean updateQuestionnaireDescription(int qid, String description);
 }
