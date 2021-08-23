@@ -44,7 +44,7 @@ public class QuestionController {
         String fillBlankAnswer = (String) reMap.get("fillBlankAnswer"); //填空题
         int formItemId = (int) reMap.get("formItemId");
         String label = (String) reMap.get("label");
-        String defaultValue = (String) reMap.get("defaultValue");
+        String defaultValue = null;
         boolean required = (boolean) reMap.get("required");
         String placeholder = (String) reMap.get("placeholder");
         String regList = (String) reMap.get("reList");
@@ -168,10 +168,12 @@ public class QuestionController {
         int formItemId = Integer.parseInt(reMap.get("formItemId"));
         int beforePosition = Integer.parseInt(reMap.get("beforePosition"));
         int afterPosition = Integer.parseInt(reMap.get("afterPosition"));
+        Map<String,Integer> map=new HashMap<>();
         try {
             int finalPosition = sortUtil.calcSortPosition(beforePosition, afterPosition);
             questionService.updateQuestionSort(projectKey, formItemId, finalPosition);
-            response = Response.createBySuccessMessage("序列修改成功");
+            map.put("sort",finalPosition);
+            response = Response.createBySuccess("序列修改成功",map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
@@ -182,7 +184,7 @@ public class QuestionController {
     @PostMapping("/api/questionnaire/update_question")
     public Response updateQuestionInformation(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        String questionType = (String) reMap.get("questionType");       //*类型
+        String questionType = (String) reMap.get("type");       //*类型
         String stem = "stem";                       //*题干
         String questionOption = (String) reMap.get("questionOption");   //选择题
         String answer = (String) reMap.get("answer");                   //选择题
@@ -192,7 +194,7 @@ public class QuestionController {
         String fillBlankAnswer = (String) reMap.get("fillBlankAnswer"); //填空题
         int formItemId = (int) reMap.get("formItemId");
         String label = (String) reMap.get("label");
-        String defaultValue = (String) reMap.get("defaultValue");
+        String defaultValue = null;
         boolean required = (boolean) reMap.get("required");
         String placeholder = (String) reMap.get("placeholder");
         String regList = (String) reMap.get("regList");
@@ -202,17 +204,17 @@ public class QuestionController {
         String projectKey = (String) reMap.get("projectKey");
 //        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
         String expand = (String) reMap.get("expand");
-        String questionSort = (String) reMap.get("sort");
         try {
             if (optionNumber == null) optionNumber = "0";
             if (highScore == null) highScore = "0";
             if (lowScore == null) lowScore = "0";
             questionService.updateQuestionInformation(answer, fillBlankAnswer, Integer.parseInt(highScore),
                     Integer.parseInt(lowScore), Integer.parseInt(optionNumber), questionOption,
-                    Integer.parseInt(questionType), stem, formItemId, label,
+                    questionType, stem, formItemId, label,
                     defaultValue, required, placeholder, regList,
                     showLabel, span,
-                    Boolean.parseBoolean(displayType), projectKey, Integer.parseInt(questionSort), expand);
+                    Boolean.parseBoolean(displayType), projectKey, expand);
+            System.out.println(questionService.selectQuestionByProjectKeyAndFormItemId(projectKey,formItemId));
             response = Response.createBySuccessMessage("题目修改成功");
         } catch (Exception e) {
             e.printStackTrace();

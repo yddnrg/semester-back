@@ -26,10 +26,10 @@ public interface QuestionDao {
     public void updateQuestionSort(String projectKey, int formItemId, int questionSort);
 
     public void updateQuestionInformation(String answer, String fillBlankAnswer, int highScore, int lowScore,
-                                          int optionNumber, String questionOption, int questionType, String stem,
+                                          int optionNumber, String questionOption, String questionType, String stem,
                                           int formItemId, String label, String defaultValue,
                                           boolean required, String placeholder, String regList, boolean showLabel,
-                                          int span, boolean displayType, String projectKey, int questionSort, String expand);
+                                          int span, boolean displayType, String projectKey, String expand);
 
     public ArrayList<Question> selectQuestionByProjectKey(String projectKey);
 
