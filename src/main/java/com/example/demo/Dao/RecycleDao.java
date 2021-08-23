@@ -15,4 +15,6 @@ public interface RecycleDao {
     public ArrayList<Recycle> selectQuestionByQuestionnaireID(int questionnaireID);
 
     public ArrayList<Recycle> selectSinglePersonAnswer(int questionnaireID, String userID);
+
+    public ArrayList<Recycle> selectAnswerExcel(int questionnaireID);
 }

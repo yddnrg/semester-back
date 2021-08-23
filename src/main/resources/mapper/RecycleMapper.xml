@@ -16,4 +16,8 @@
     <select id="selectSinglePersonAnswer" resultType="Recycle">
         select * from recycle where questionnaireID = #{questionnaireID} and userID = #{userID} order by questionPosition
     </select>
+
+    <select id="selectAnswerExcel" resultType="Recycle">
+        select * from recycle where questionnaireID = #{questionnaireID} order by userID, questionPosition
+    </select>
 </mapper>

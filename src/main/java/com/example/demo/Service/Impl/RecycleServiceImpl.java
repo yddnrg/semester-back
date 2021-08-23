@@ -50,4 +50,14 @@ public class RecycleServiceImpl implements RecycleService {
             return null;
         }
     }
+
+    @Override
+    public ArrayList<Recycle> selectAnswerExcel(int questionnaireID) {
+        try {
+            return recycleDao.selectAnswerExcel(questionnaireID);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 }
