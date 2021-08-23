@@ -1,7 +1,9 @@
 package com.example.demo.Dao;
+
 import com.example.demo.Entity.Question;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -11,7 +13,7 @@ public interface QuestionDao {
     @Options(useGeneratedKeys = false, keyProperty = "questionID", keyColumn = "questionID")
     public void createNewQuestion(Question question);
 
-    public void deleteQuestion(Integer questionID);
+    public void deleteQuestion(String projectKey, int formItemId);
 
     public int countQuestionByProjectKey(String projectKey);
 
@@ -19,12 +21,17 @@ public interface QuestionDao {
 
     public Question selectQuestionByQuestionID(int questionID);
 
-    public void updateQuestionSort(int questionID, int questionSort);
+    public Question selectQuestionByProjectKeyAndItemId(@Param("projectKey") String projectKey, @Param("formItemId") int formItemId);
+
+    public void updateQuestionSort(String projectKey, int formItemId, int questionSort);
 
     public void updateQuestionInformation(String answer, String fillBlankAnswer, int highScore, int lowScore,
                                           int optionNumber, String questionOption, int questionType, String stem,
                                           int formItemId, String label, String defaultValue,
                                           boolean required, String placeholder, String regList, boolean showLabel,
                                           int span, boolean displayType, String projectKey, int questionSort, String expand);
+
     public ArrayList<Question> selectQuestionByProjectKey(String projectKey);
+
+    public Integer getMaxFormItemId(String projectKey);
 }

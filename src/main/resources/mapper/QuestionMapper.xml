@@ -12,16 +12,24 @@
         #{displayType}, #{projectKey}, #{questionSort}, #{expand})
     </insert>
 
-    <delete id="deleteQuestion" parameterType="Integer">
-        delete from question where questionID = #{questionID}
+    <delete id="deleteQuestion">
+        delete from question where projectKey= #{projectKey} and formItemId = #{formItemId}
     </delete>
 
     <select id="countQuestionByProjectKey" resultType="Integer">
         select count(*) from question where projectKey= #{projectKey}
     </select>
 
+    <select id="getMaxFormItemId" resultType="Integer">
+        select max(formItemId) from question where projectKey= #{projectKey}
+    </select>
+
     <select id="selectQuestionByQuestionID" resultType="Question">
         select * from question where questionID = #{questionID}
+    </select>
+
+    <select id="selectQuestionByProjectKeyAndItemId" resultType="Question">
+        select * from question where projectKey= #{projectKey} and formItemId = #{formItemId}
     </select>
 
     <select id="selectBiggestSortByProjectKey" resultType="Integer">
@@ -29,7 +37,7 @@
     </select>
 
     <update id="updateQuestionSort">
-        update question set questionSort = #{questionSort} where questionID = #{questionID}
+        update question set questionSort = #{questionSort} where projectKey= #{projectKey} and formItemId = #{formItemId}
     </update>
 
     <update id="updateQuestionInformation">

@@ -27,4 +27,6 @@ public interface QuestionnaireDao{
 
     @Options(useGeneratedKeys = false, keyProperty = "questionnaireID", keyColumn = "questionnaireID")
     public boolean copyQuestionnaire(int qid);
+
+    public Integer getNowQuestionnaireId(String uid);
 }

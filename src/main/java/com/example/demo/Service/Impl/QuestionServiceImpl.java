@@ -27,9 +27,9 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public boolean deleteQuestion(Integer questionID) {
+    public boolean deleteQuestion(String projectKey, int formItemId) {
         try {
-            questionDao.deleteQuestion(questionID);
+            questionDao.deleteQuestion(projectKey, formItemId);
             return true;
         } catch (Exception e) {
             e.printStackTrace();
@@ -39,7 +39,7 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public int countQuestionByProjectKey(String projectKey) {
-        try{
+        try {
             return questionDao.countQuestionByProjectKey(projectKey);
         } catch (Exception e) {
             e.printStackTrace();
@@ -49,7 +49,7 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public int selectBiggestSortByProjectKey(String projectKey) {
-        try{
+        try {
             return questionDao.selectBiggestSortByProjectKey(projectKey);
         } catch (Exception e) {
             e.printStackTrace();
@@ -59,7 +59,7 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public Question selectQuestionByQuestionID(int questionID) {
-        try{
+        try {
             return questionDao.selectQuestionByQuestionID(questionID);
         } catch (Exception e) {
             e.printStackTrace();
@@ -68,10 +68,10 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public void updateQuestionSort(int questionID, int questionSort) {
+    public void updateQuestionSort(String projectKey, int formItemId, int questionSort) {
         try {
-            questionDao.updateQuestionSort(questionID, questionSort);
-        }catch (Exception e) {
+            questionDao.updateQuestionSort(projectKey, formItemId, questionSort);
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
@@ -94,11 +94,16 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public ArrayList<Question> selectQuestionByProjectKey(String projectKey) {
-        try{
+        try {
             return questionDao.selectQuestionByProjectKey(projectKey);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
+    }
+
+    @Override
+    public Integer getMaxFormItemId(String projectKey) {
+        return questionDao.getMaxFormItemId(projectKey);
     }
 }

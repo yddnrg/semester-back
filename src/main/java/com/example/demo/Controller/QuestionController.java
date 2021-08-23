@@ -126,9 +126,12 @@ public class QuestionController {
     @PostMapping("/api/questionnaire/delete_question")
     public Response deleteQuestion(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
-        int questionID = Integer.parseInt(reMap.get("questionID"));
+        String projectKey = reMap.get("projectKey");
+        int formItemId = Integer.parseInt(reMap.get("formItemId"));
+        System.out.println(projectKey);
+        System.out.println(formItemId);
         try {
-            if (questionService.deleteQuestion(questionID) == false) {
+            if (questionService.deleteQuestion(projectKey, formItemId) == false) {
                 response = Response.createByErrorMessage("执行失败");
             } else {
                 response = Response.createBySuccessMessage("执行完成");
@@ -140,16 +143,34 @@ public class QuestionController {
         return response;
     }
 
+    @PostMapping("/api/questionnaire/get_max_formItemId")
+    public Response getMaxFormItemId(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
+        Response response = null;
+        String projectKey = reMap.get("projectKey");
+        Integer formItemId = 0;
+        Map<String, Integer> map = new HashMap<>();
+        System.out.println(projectKey);
+        try {
+            formItemId = questionService.getMaxFormItemId(projectKey);
+            map.put("formItemId", formItemId);
+            response = Response.createBySuccess("查询成功", map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
     @PostMapping("/api/questionnaire/sort")
     public Response sortQuestion(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
         String projectKey = reMap.get("projectKey");
-        int questionID = Integer.parseInt(reMap.get("questionID"));
+        int formItemId = Integer.parseInt(reMap.get("formItemId"));
         int beforePosition = Integer.parseInt(reMap.get("beforePosition"));
         int afterPosition = Integer.parseInt(reMap.get("afterPosition"));
         try {
             int finalPosition = sortUtil.calcSortPosition(beforePosition, afterPosition);
-            questionService.updateQuestionSort(questionID, finalPosition);
+            questionService.updateQuestionSort(projectKey, formItemId, finalPosition);
             response = Response.createBySuccessMessage("序列修改成功");
         } catch (Exception e) {
             e.printStackTrace();
@@ -217,4 +238,5 @@ public class QuestionController {
         }
         return response;
     }
+
 }
