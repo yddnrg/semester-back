@@ -15,6 +15,8 @@ insert into `recycle` values (
 insert into `recycle` values (
 5, 323, 4, 2 , 201, '2001-2-20' ,'选项二'
 );
-
+insert into `recycle` values (
+6, 323, 4, 2 , 202, '2001-2-20' ,'选项二'
+);
 insert  into questionnaire values(
 323, 1, '323323232', 'forTest', 'good', '2002-9-9', '2008,9-8','nothing',0);

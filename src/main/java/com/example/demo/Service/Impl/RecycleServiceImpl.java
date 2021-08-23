@@ -40,4 +40,14 @@ public class RecycleServiceImpl implements RecycleService {
             return null;
         }
     }
+
+    @Override
+    public ArrayList<Recycle> selectSinglePersonAnswer(int questionnaireID, String userID) {
+        try{
+            return recycleDao.selectSinglePersonAnswer(questionnaireID,userID);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 }

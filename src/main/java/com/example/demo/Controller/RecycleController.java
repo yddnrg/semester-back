@@ -14,10 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @RestController
 public class RecycleController {
@@ -104,7 +101,9 @@ public class RecycleController {
             recycleQuestion.setAnswerNumber(answerNumber);
             questionList.add(recycleQuestion);
             map.put("questions",questionList);
-            response = Response.createBySuccess("questionnaire",map);
+            Map<String, Object> returnMap = new HashMap<>();
+            returnMap.put("questionnaire", map);
+            response = Response.createBySuccess("questionnaire",returnMap);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
@@ -124,6 +123,37 @@ public class RecycleController {
                 recycleService.updateTextByQID(tem.getQuestionID(),text);
             }
             response = Response.createBySuccessMessage("成功填写问卷");
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/questionnaire/personal_answer")
+    public Response singlePersonAnswer(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        Map<String, Object> map = new HashMap<>();
+        String userID = (String) reMap.get("userID");
+        try {
+            List<PersonalAnswer> questionList = new ArrayList<>();
+            ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(questionnaireID,userID);
+            Date time = new Date();
+            for(Recycle tem : record) {
+                time = tem.getAnswerTime();
+                PersonalAnswer question = new PersonalAnswer();
+                question.setId(tem.getQuestionPosition());
+                question.setType(questionService.selectQuestionByQuestionID(tem.getQuestionID()).getQuestionType());
+                question.setTopic(questionService.selectQuestionByQuestionID(tem.getQuestionID()).getLabel());
+                question.setText(tem.getText());
+                questionList.add(question);
+            }
+            map.put("qid",questionnaireID);
+            map.put("id",userID);
+            map.put("time",time);                                       //目前是最后一题作答时间
+            map.put("questions",questionList);
+            response = Response.createBySuccess("personal",map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

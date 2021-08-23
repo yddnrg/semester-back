@@ -13,4 +13,6 @@ public interface RecycleDao {
     public void updateTextByQID(int questionID,String text);
 
     public ArrayList<Recycle> selectQuestionByQuestionnaireID(int questionnaireID);
+
+    public ArrayList<Recycle> selectSinglePersonAnswer(int questionnaireID, String userID);
 }
