@@ -19,7 +19,14 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     @Override
     public void createQuestionnaire(Questionnaire questionnaire) {
         questionnaireDao.createQuestionnaire(questionnaire);
+
     }
+
+    @Override
+    public Integer getNowQuestionnaireId(String uid) {
+        return questionnaireDao.getNowQuestionnaireId(uid);
+    }
+
 
     @Override
     public Questionnaire selectQuestionnaireByQuestionnaireID(int qid) {
@@ -28,13 +35,13 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
 
     @Override
     public boolean updateQuestionnaireTitle(int qid, String title) {
-        questionnaireDao.updateQuestionnaireTitle(qid,title);
+        questionnaireDao.updateQuestionnaireTitle(qid, title);
         return true;
     }
 
     @Override
     public boolean updateQuestionnaireDescription(int qid, String description) {
-        questionnaireDao.updateQuestionnaireDescription(qid,description);
+        questionnaireDao.updateQuestionnaireDescription(qid, description);
         return true;
     }
 
@@ -42,7 +49,7 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     public boolean deleteQuestionnaire(int qid) {
         Questionnaire questionnaire;
         questionnaire = questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
-        if(questionnaire == null){
+        if (questionnaire == null) {
             return false;
         }
         questionnaireDao.deleteQuestionnaire(qid);
@@ -63,7 +70,7 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     public boolean copyQuestionnaire(int qid) {
         Questionnaire questionnaire;
         questionnaire = questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
-        if(questionnaire == null){
+        if (questionnaire == null) {
             return false;
         }
         questionnaireDao.copyQuestionnaire(qid);

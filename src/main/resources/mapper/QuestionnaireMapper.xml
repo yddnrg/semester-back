@@ -26,6 +26,10 @@
         select * from questionnaire where title like '%${keyword}%' or description like '%${keyword}%'
     </select>
 
+    <select id="getNowQuestionnaireId" resultType="Integer">
+        select max(questionnaireID) from questionnaire where userName=#{uid}
+    </select>
+
     <select id="sortQuestionnaireByRecycled" resultType="Questionnaire">
         select * from questionnaire order by recycled desc
     </select>

@@ -35,6 +35,7 @@ public class QuestionnaireController {
         String Title = (String) reMap.get("title");
         String Description = (String) reMap.get("description");
         Map<String, Questionnaire> map = new HashMap<>();
+        int qid=0;
         try {
             if (Title.isEmpty()) {
                 response = Response.createByErrorMessage("未设置标题");
@@ -42,11 +43,16 @@ public class QuestionnaireController {
                 String uid = (String) request.getSession().getAttribute("uid");
                 questionnaire.setQuestionnaireType(QuestionnaireType);
                 questionnaire.setTitle(Title);
-                questionnaire.setUserName(userService.selectUserByUserID(uid).getUserName());
+                questionnaire.setUserName(uid);
                 questionnaire.setStatus("未发布");
                 questionnaire.setDescription(Description);
                 questionnaire.setCreationTime(new Date());
+                System.out.println(questionnaire.getQuestionnaireID());
                 questionnaireService.createQuestionnaire(questionnaire);
+
+                System.out.println("id");
+                qid=questionnaireService.getNowQuestionnaireId(uid);
+                questionnaire.setQuestionnaireID(qid);
                 map.put("Questionnaire", questionnaire);
                 response = Response.createBySuccess("成功创建问卷", map);
 
@@ -65,10 +71,11 @@ public class QuestionnaireController {
         Response response = null;
         Map<String, Questionnaire> map = new HashMap<String, Questionnaire>();
         int qid = Integer.parseInt((String) reMap.get("qid"));
-
+        System.out.println(qid);
         try {
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
-            map.put("questionnaire", questionnaire);
+            System.out.println(questionnaire);
+            map.put("Questionnaire", questionnaire);
             response = Response.createBySuccess("成功获取问卷信息", map);
         } catch (Exception e) {
             e.printStackTrace();
@@ -84,9 +91,10 @@ public class QuestionnaireController {
         try {
             String Title = (String) reMap.get("title");
             String Description = (String) reMap.get("description");
+            System.out.println();
             questionnaireService.updateQuestionnaireTitle(qid, Title);
             questionnaireService.updateQuestionnaireDescription(qid, Description);
-            response = Response.createBySuccessMessage("成功修改图书信息");
+            response = Response.createBySuccessMessage("成功修改信息");
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
