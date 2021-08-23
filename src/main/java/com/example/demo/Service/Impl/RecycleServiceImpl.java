@@ -1,7 +1,24 @@
 package com.example.demo.Service.Impl;
 
+import com.example.demo.Dao.RecycleDao;
+import com.example.demo.Entity.Recycle;
+import com.example.demo.Service.RecycleService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+
 @Service
-public class RecycleServiceImpl {
+public class RecycleServiceImpl implements RecycleService {
+    @Autowired
+    RecycleDao recycleDao;
+    @Override
+    public ArrayList<Recycle> selectAnswerByQID(int questionnaireID) {
+        try{
+            return recycleDao.selectAnswerByQID(questionnaireID);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 }
