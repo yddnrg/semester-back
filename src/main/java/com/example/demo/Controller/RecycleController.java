@@ -161,4 +161,59 @@ public class RecycleController {
         }
         return response;
     }
+
+    @PostMapping("/api/questionnaire/trans_excel")
+    public Response transExcel(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        Map<String, Object> map = new HashMap<>();
+        Map<String, Object> returnMap = new HashMap<>();
+        Map<String, String> jsonField = new HashMap<>();
+        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        try {
+            List<Map<String, Object>> jsonData = new ArrayList<>();
+            List<Recycle> recycleList = new ArrayList<>();
+            recycleList = recycleService.selectAnswerByQID(questionnaireID);
+            ArrayList<String> questionSerial = new ArrayList<>();
+            int lastPosition = -1;          //jsonField
+            for(Recycle tem : recycleList) {
+                if(tem.getQuestionPosition()!=lastPosition) {
+                    questionSerial.add(Integer.toString(tem.getQuestionPosition()));
+                    lastPosition = tem.getQuestionPosition();
+                }
+            }
+            jsonField.put("序号","id");
+            jsonField.put("时间","time");
+            for(String tem : questionSerial) {
+                jsonField.put(tem, "q"+tem);
+            }
+            returnMap.put("jsonField", jsonField);
+            ArrayList<Recycle> recycles = recycleService.selectAnswerExcel(questionnaireID);
+            Map<String, Object> personMap = new HashMap<>();
+            String currentID = "";
+            int currentIDCount = 0;
+            for(Recycle tem : recycles) {
+                if(!tem.getUserID().equals(currentID)) {        //下一个人
+                    if(!currentID.equals("")) {
+                        jsonData.add(personMap);
+                    }
+                    currentIDCount +=1;
+                    personMap = new HashMap<>();
+                    personMap.put("id", currentIDCount);
+                    personMap.put("time", tem.getAnswerTime());                 //目前time保存的是第一题的作答时间
+                    currentID = tem.getUserID();
+                }
+                personMap.put("q"+Integer.toString(tem.getQuestionPosition()),tem.getText());
+            }
+            jsonData.add(personMap);
+            returnMap.put("jsonData",jsonData);
+            map.put("jsonExcel", returnMap);
+            response = Response.createBySuccess("jsonExcel", map);
+        }catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+
+
+    }
 }
