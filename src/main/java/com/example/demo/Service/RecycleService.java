@@ -1,0 +1,13 @@
+package com.example.demo.Service;
+
+import com.example.demo.Entity.Recycle;
+
+import java.util.ArrayList;
+
+public interface RecycleService {
+    public ArrayList<Recycle> selectAnswerByQID(int questionnaireID);
+
+    public void updateTextByQID(int questionID,String text);
+
+    public ArrayList<Recycle> selectQuestionByQuestionnaireID(int questionnaireID);
+}
