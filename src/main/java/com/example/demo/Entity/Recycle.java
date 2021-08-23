@@ -4,11 +4,14 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 
 import javax.persistence.Entity;
+import javax.persistence.Id;
 import java.util.Date;
 
 @Entity
 @Data
 public class Recycle {
+    @Id
+    private int recycleID;
     private int questionnaireID;
     private int questionID;
     private String userID;

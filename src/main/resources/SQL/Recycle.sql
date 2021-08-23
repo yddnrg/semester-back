@@ -1,4 +1,5 @@
 create table recycle (
+recycleID int not null,
 questionnaireID int not null,
 questionID int not null,
 questionPosition int not null,
