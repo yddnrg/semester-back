@@ -21,4 +21,23 @@ public class RecycleServiceImpl implements RecycleService {
             return null;
         }
     }
+
+    @Override
+    public void updateTextByQID(int questionID,String text) {
+        try {
+            recycleDao.updateTextByQID(questionID,text);
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public ArrayList<Recycle> selectQuestionByQuestionnaireID(int questionnaireID) {
+        try{
+            return recycleDao.selectQuestionByQuestionnaireID(questionnaireID);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 }

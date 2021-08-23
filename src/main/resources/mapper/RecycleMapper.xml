@@ -4,4 +4,12 @@
     <select id="selectAnswerByQID" resultType="Recycle">
         select * from recycle where questionnaireID = #{questionnaireID} order by questionPosition
     </select>
+
+    <update id="updateTextByQID">
+        update recycle set text = #{text} where questionID = #{questionID}
+    </update>
+
+    <select id="selectQuestionByQuestionnaireID" resultType="Recycle">
+        select * from recycle where questionnaireID = #{questionnaireID}
+    </select>
 </mapper>

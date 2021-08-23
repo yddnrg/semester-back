@@ -111,4 +111,23 @@ public class RecycleController {
         }
         return response;
     }
+
+    @PostMapping("/api/fillQuestionnaire")
+    public Response fillQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        try {
+            List<Recycle> recycleList = new ArrayList<>();
+            recycleList=recycleService.selectQuestionByQuestionnaireID(questionnaireID);
+            for(Recycle tem : recycleList) {
+                String text = (String) reMap.get("text");
+                recycleService.updateTextByQID(tem.getQuestionID(),text);
+            }
+            response = Response.createBySuccessMessage("成功填写问卷");
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
 }
