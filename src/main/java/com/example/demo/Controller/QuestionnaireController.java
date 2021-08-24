@@ -72,7 +72,7 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Map<String, Questionnaire> map = new HashMap<String, Questionnaire>();
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         System.out.println(qid);
         try {
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
@@ -93,7 +93,7 @@ public class QuestionnaireController {
     @PostMapping("/api/updateQuestionnaire")
     public Response updateQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             String Title = (String) reMap.get("title");
             String Description = (String) reMap.get("description");
@@ -111,7 +111,7 @@ public class QuestionnaireController {
     @PostMapping("/api/deleteQuestionnaire")
     public Response deleteQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             if (questionnaireService.deleteQuestionnaire(qid) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
@@ -128,7 +128,6 @@ public class QuestionnaireController {
     @PostMapping("/api/deleteQuestionnaireToBin")
     public Response deleteQuestionnaireToBin(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        System.out.println(reMap.get("qid"));
         int qid = (int) reMap.get("qid");
         try {
             if (questionnaireService.deleteQuestionnaireToBin(qid, false) == false) {
@@ -230,7 +229,7 @@ public class QuestionnaireController {
     @PostMapping("/api/copyQuestionnaire")
     public Response copyQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             if (questionnaireService.copyQuestionnaire(qid) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
