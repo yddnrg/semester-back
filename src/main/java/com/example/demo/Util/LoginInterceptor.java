@@ -1,4 +1,6 @@
 package com.example.demo.Util;
+
+import com.example.demo.Entity.User;
 import org.springframework.stereotype.Component;
 import org.springframework.web.cors.CorsUtils;
 import org.springframework.web.servlet.HandlerInterceptor;

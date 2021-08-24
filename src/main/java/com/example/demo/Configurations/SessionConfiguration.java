@@ -30,13 +30,13 @@ public class SessionConfiguration implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        List<String> login_free_patterns = new ArrayList();
-        login_free_patterns.add("/api/**");
-//        login_free_patterns.add("/api/login");
-//        login_free_patterns.add("/api/send_email");
-//        login_free_patterns.add("/api/find_change_password");
-//        login_free_patterns.add("/api/apply_unlock");
-//        login_free_patterns.add("/api/visiter/**");
+        List<String> login_free_patterns = new ArrayList<>();
+        login_free_patterns.add("/api/register");
+        login_free_patterns.add("/api/login");
+        login_free_patterns.add("/api/send_email");
+        login_free_patterns.add("/api/find_change_password");
+        login_free_patterns.add("/api/apply_unlock");
+        login_free_patterns.add("/api/visiter/**");
 
         registry.addInterceptor(loginInterceptor).addPathPatterns("/api/**").excludePathPatterns(login_free_patterns);
 
