@@ -15,7 +15,7 @@ public class Questionnaire {
     private int questionnaireType;
     private String userName;
     private String title;
-    private String status;
+    private int status;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private Date creationTime;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")

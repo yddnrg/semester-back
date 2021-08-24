@@ -67,8 +67,8 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     }
 
     @Override
-    public ArrayList<Questionnaire> sortQuestionnaireByRecycled() {
-        return questionnaireDao.sortQuestionnaireByRecycled();
+    public ArrayList<Questionnaire> sortQuestionnaireByRecycled(String userID) {
+        return questionnaireDao.sortQuestionnaireByRecycled(userID);
     }
 
     @Override
@@ -91,8 +91,8 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     }
 
     @Override
-    public ArrayList<Questionnaire> sortQuestionnaireByCreationTime() {
-        return questionnaireDao.sortQuestionnaireByCreationTime();
+    public ArrayList<Questionnaire> sortQuestionnaireByCreationTime(String userID) {
+        return questionnaireDao.sortQuestionnaireByCreationTime(userID);
     }
 
     @Override
@@ -103,6 +103,18 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
             return false;
         }
         questionnaireDao.deleteQuestionnaireToBin(qid,isShowed);
+        return true;
+    }
+
+    @Override
+    public boolean emptyBin(String userID, boolean isShowed) {
+        questionnaireDao.emptyBin(userID,isShowed);
+        return true;
+    }
+
+    @Override
+    public boolean updateQuestionnaireStatus(int qid, int status) {
+        questionnaireDao.updateQuestionnaireStatus(qid,status);
         return true;
     }
 

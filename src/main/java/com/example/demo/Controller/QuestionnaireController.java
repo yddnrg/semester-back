@@ -44,7 +44,7 @@ public class QuestionnaireController {
                 questionnaire.setQuestionnaireType(QuestionnaireType);
                 questionnaire.setTitle(Title);
                 questionnaire.setUserName(uid);
-                questionnaire.setStatus("未发布");
+                questionnaire.setStatus(0);
                 questionnaire.setDescription(Description);
                 questionnaire.setCreationTime(new Date());
                 questionnaire.setShowed(true);
@@ -142,6 +142,22 @@ public class QuestionnaireController {
         return response;
     }
 
+    @GetMapping("/api/emptyBin")
+    public Response emptyBin(HttpServletRequest request) {
+        Response response = null;
+        Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
+        try {
+            String userID = (String) request.getSession().getAttribute("uid");
+            if(questionnaireService.emptyBin(userID,false)==true) {
+                response = Response.createBySuccessMessage("成功清空回收站");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
     @PostMapping("/api/questionnaireLListByKeyWord")
     public Response questionnaireListByKeyWord(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
@@ -189,7 +205,8 @@ public class QuestionnaireController {
         Response response = null;
         Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
         try {
-            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByRecycled();
+            String userID = (String) request.getSession().getAttribute("uid");
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByRecycled(userID);
             for(int i=0;i<questionnaireArrayList.size();i++){
                 if(questionnaireArrayList.get(i).isShowed()==false){
                     questionnaireArrayList.remove(i);
@@ -209,7 +226,8 @@ public class QuestionnaireController {
         Response response = null;
         Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
         try {
-            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByCreationTime();
+            String userID = (String) request.getSession().getAttribute("uid");
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByCreationTime(userID);
             for(int i=0;i<questionnaireArrayList.size();i++){
                 if(questionnaireArrayList.get(i).isShowed()==false){
                     questionnaireArrayList.remove(i);
@@ -234,6 +252,34 @@ public class QuestionnaireController {
             } else {
                 response = Response.createBySuccessMessage("成功复制ID为" + qid + "的问卷");
             }
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/startQuestionnaire")
+    public Response startQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int qid = Integer.parseInt((String) reMap.get("qid"));
+        try {
+            questionnaireService.updateQuestionnaireStatus(qid,1);
+            response = Response.createBySuccessMessage("成功发布问卷");
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/closeQuestionnaire")
+    public Response closeQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int qid = Integer.parseInt((String) reMap.get("qid"));
+        try {
+            questionnaireService.updateQuestionnaireStatus(qid,0);
+            response = Response.createBySuccessMessage("成功停止问卷");
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

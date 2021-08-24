@@ -31,7 +31,7 @@
     </select>
 
     <select id="sortQuestionnaireByRecycled" resultType="Questionnaire">
-        select * from questionnaire order by recycled desc
+        select * from questionnaire where userName = #{userID} order by recycled desc
     </select>
 
     <insert id="copyQuestionnaire" parameterType="Questionnaire" useGeneratedKeys="false" keyProperty="questionnaireID">
@@ -43,10 +43,18 @@
     </select>
 
     <select id="sortQuestionnaireByCreationTime" resultType="Questionnaire">
-        select * from questionnaire order by recycled
+        select * from questionnaire where userName = #{userID} order by CreationTime
     </select>
 
     <update id="deleteQuestionnaireToBin">
         update questionnaire set isShowed = #{isShowed} where questionnaireID = #{qid}
+    </update>
+
+    <delete id="emptyBin" parameterType="Questionnaire">
+        delete from questionnaire where userName = #{userID} and isShowed = #{isShowed}
+    </delete>
+
+    <update id="updateQuestionnaireStatus">
+        update questionnaire set status = #{status} where questionnaireID = #{qid}
     </update>
 </mapper>

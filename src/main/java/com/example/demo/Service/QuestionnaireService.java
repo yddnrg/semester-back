@@ -21,13 +21,17 @@ public interface QuestionnaireService {
 
      public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword);
 
-     public ArrayList<Questionnaire> sortQuestionnaireByRecycled();
+     public ArrayList<Questionnaire> sortQuestionnaireByRecycled(String userID);
 
      public boolean copyQuestionnaire(int qid);
 
      public ArrayList<Questionnaire> selectQuestionnaireByUserName(String userName);
 
-     public ArrayList<Questionnaire> sortQuestionnaireByCreationTime();
+     public ArrayList<Questionnaire> sortQuestionnaireByCreationTime(String userID);
 
      public boolean deleteQuestionnaireToBin(int qid, boolean isShowed);
+
+     public boolean emptyBin(String userID, boolean isShowed);
+
+     public boolean updateQuestionnaireStatus(int qid, int status);
 }
