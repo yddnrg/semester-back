@@ -23,7 +23,7 @@ public interface QuestionnaireService {
 
      public ArrayList<Questionnaire> sortQuestionnaireByRecycled();
 
-     public boolean copyQuestionnaire(int qid);
+     public Questionnaire copyQuestionnaire(int qid);
 
      public ArrayList<Questionnaire> selectQuestionnaireByUserName(String userName);
 

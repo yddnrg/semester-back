@@ -72,7 +72,7 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Map<String, Questionnaire> map = new HashMap<String, Questionnaire>();
-        int qid = (int) reMap.get("qid");
+        int qid = Integer.parseInt((String) reMap.get("qid"));
         System.out.println(qid);
         try {
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
@@ -93,7 +93,7 @@ public class QuestionnaireController {
     @PostMapping("/api/updateQuestionnaire")
     public Response updateQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = (int) reMap.get("qid");
+        int qid = Integer.parseInt((String) reMap.get("qid"));
         try {
             String Title = (String) reMap.get("title");
             String Description = (String) reMap.get("description");
@@ -111,7 +111,7 @@ public class QuestionnaireController {
     @PostMapping("/api/deleteQuestionnaire")
     public Response deleteQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = (int) reMap.get("qid");
+        int qid = Integer.parseInt((String) reMap.get("qid"));
         try {
             if (questionnaireService.deleteQuestionnaire(qid) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
@@ -229,12 +229,15 @@ public class QuestionnaireController {
     @PostMapping("/api/copyQuestionnaire")
     public Response copyQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = (int) reMap.get("qid");
+        int qid = Integer.parseInt((String) reMap.get("qid"));
+        Map<String,Object> map=new HashMap<String,Object>();
         try {
-            if (questionnaireService.copyQuestionnaire(qid) == false) {
+            Questionnaire questionnaire=questionnaireService.copyQuestionnaire(qid);
+            if (questionnaire == null) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
             } else {
-                response = Response.createBySuccessMessage("成功复制ID为" + qid + "的问卷");
+                map.put("questionnaire",questionnaire);
+                response = Response.createBySuccess("成功复制ID为" + qid + "的问卷",map);
             }
         } catch (Exception e) {
             e.printStackTrace();
