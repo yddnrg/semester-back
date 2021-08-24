@@ -168,7 +168,7 @@ public class RecycleController {
         Map<String, Object> map = new HashMap<>();
         Map<String, Object> returnMap = new HashMap<>();
         Map<String, String> jsonField = new HashMap<>();
-        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        int questionnaireID = (int) reMap.get("questionnaireID");
         try {
             List<Map<String, Object>> jsonData = new ArrayList<>();
             List<Recycle> recycleList = new ArrayList<>();
