@@ -2,7 +2,6 @@ package com.example.demo.Util;
 
 import com.example.demo.Entity.Question;
 import com.example.demo.Service.QuestionService;
-import com.sun.org.apache.xerces.internal.util.SynchronizedSymbolTable;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;

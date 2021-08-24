@@ -91,8 +91,8 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     }
 
     @Override
-    public ArrayList<Questionnaire> sortQuestionnaireByCreationTime() {
-        return questionnaireDao.sortQuestionnaireByCreationTime();
+    public ArrayList<Questionnaire> sortUserQuestionnaireByCreationTime(String uid) {
+        return questionnaireDao.sortUserQuestionnaireByCreationTime(uid);
     }
 
     @Override

@@ -42,8 +42,8 @@
         select * from questionnaire where userName = #{userName}
     </select>
 
-    <select id="sortQuestionnaireByCreationTime" resultType="Questionnaire">
-        select * from questionnaire order by recycled
+    <select id="sortUserQuestionnaireByCreationTime" resultType="Questionnaire">
+        select * from questionnaire where userName = #{userName} order by recycled
     </select>
 
     <update id="deleteQuestionnaireToBin">

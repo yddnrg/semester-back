@@ -31,11 +31,11 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Questionnaire questionnaire = new Questionnaire();
-        int QuestionnaireType = Integer.parseInt((String)reMap.get("questionnaireType"));
+        int QuestionnaireType = (int) reMap.get("questionnaireType");
         String Title = (String) reMap.get("title");
         String Description = (String) reMap.get("description");
         Map<String, Questionnaire> map = new HashMap<>();
-        int qid=0;
+        int qid = 0;
         try {
             if (Title.isEmpty()) {
                 response = Response.createByErrorMessage("未设置标题");
@@ -52,7 +52,8 @@ public class QuestionnaireController {
                 questionnaireService.createQuestionnaire(questionnaire);
 
                 System.out.println("id");
-                qid=questionnaireService.getNowQuestionnaireId(uid);
+                for (int i = 0; i < 10000; i++) ;
+                qid = questionnaireService.getNowQuestionnaireId(uid);
                 questionnaire.setQuestionnaireID(qid);
                 map.put("Questionnaire", questionnaire);
                 response = Response.createBySuccess("成功创建问卷", map);
@@ -75,9 +76,9 @@ public class QuestionnaireController {
         System.out.println(qid);
         try {
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
-            if(questionnaire.isShowed()==false){
+            if (questionnaire.isShowed() == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
-            }else {
+            } else {
                 System.out.println(questionnaire);
                 map.put("Questionnaire", questionnaire);
                 response = Response.createBySuccess("成功获取问卷信息", map);
@@ -127,9 +128,10 @@ public class QuestionnaireController {
     @PostMapping("/api/deleteQuestionnaireToBin")
     public Response deleteQuestionnaireToBin(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        System.out.println(reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
-            if (questionnaireService.deleteQuestionnaireToBin(qid,false) == false) {
+            if (questionnaireService.deleteQuestionnaireToBin(qid, false) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
             } else {
 
@@ -149,8 +151,8 @@ public class QuestionnaireController {
         String keyword = reMap.get("keyWord");
         try {
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByKeyWord(keyword);
-            for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==false){
+            for (int i = 0; i < questionnaireArrayList.size(); i++) {
+                if (questionnaireArrayList.get(i).isShowed() == false) {
                     questionnaireArrayList.remove(i);
                 }
             }
@@ -167,11 +169,11 @@ public class QuestionnaireController {
     public Response questionnaireListByKeyUserName(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
         Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
-        String userName = reMap.get("userName");
         try {
-            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByUserName(userName);
-            for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==false){
+            String uid = (String) request.getSession().getAttribute("uid");
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByUserName(uid);
+            for (int i = 0; i < questionnaireArrayList.size(); i++) {
+                if (questionnaireArrayList.get(i).isShowed() == false) {
                     questionnaireArrayList.remove(i);
                 }
             }
@@ -190,8 +192,8 @@ public class QuestionnaireController {
         Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
         try {
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByRecycled();
-            for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==false){
+            for (int i = 0; i < questionnaireArrayList.size(); i++) {
+                if (questionnaireArrayList.get(i).isShowed() == false) {
                     questionnaireArrayList.remove(i);
                 }
             }
@@ -209,9 +211,10 @@ public class QuestionnaireController {
         Response response = null;
         Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
         try {
-            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByCreationTime();
-            for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==false){
+            String uid = (String) request.getSession().getAttribute("uid");
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortUserQuestionnaireByCreationTime(uid);
+            for (int i = 0; i < questionnaireArrayList.size(); i++) {
+                if (questionnaireArrayList.get(i).isShowed() == false) {
                     questionnaireArrayList.remove(i);
                 }
             }
