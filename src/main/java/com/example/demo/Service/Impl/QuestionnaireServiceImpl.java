@@ -72,17 +72,31 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     }
 
     @Override
-    public boolean copyQuestionnaire(int qid) {
+    public Questionnaire copyQuestionnaire(int qid) {
         Questionnaire questionnaire;
         questionnaire = questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
         if (questionnaire == null) {
-            return false;
+            return null;
         }
         questionnaireDao.copyQuestionnaire(qid);
-        for(int i=0;i<100;i++);
+        Questionnaire newQuestionnaire = new Questionnaire();
+        newQuestionnaire.setCreationTime(new Date());
+        newQuestionnaire.setDescription(questionnaire.getDescription());
+        newQuestionnaire.setQuestionnaireType(questionnaire.getQuestionnaireType());
+        newQuestionnaire.setRecycled(0);
+        newQuestionnaire.setReleaseTime(questionnaire.getReleaseTime());
+        newQuestionnaire.setShowed(true);
+        newQuestionnaire.setUserName(questionnaire.getUserName());
+        newQuestionnaire.setTitle(questionnaire.getTitle());
+        newQuestionnaire.setStatus("0");
 
-        questionService.copyQuestionnaireItem(qid,getNowQuestionnaireId(questionnaire.getUserName()));
-        return true;
+        createQuestionnaire(newQuestionnaire);
+
+
+        for (int i = 0; i < 10000; i++) ;
+
+        questionService.copyQuestionnaireItem(qid, getNowQuestionnaireId(questionnaire.getUserName()));
+        return newQuestionnaire;
     }
 
     @Override
@@ -91,8 +105,8 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     }
 
     @Override
-    public ArrayList<Questionnaire> sortQuestionnaireByCreationTime() {
-        return questionnaireDao.sortQuestionnaireByCreationTime();
+    public ArrayList<Questionnaire> sortUserQuestionnaireByCreationTime(String uid) {
+        return questionnaireDao.sortUserQuestionnaireByCreationTime(uid);
     }
 
     @Override
@@ -102,7 +116,7 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
         if (questionnaire == null) {
             return false;
         }
-        questionnaireDao.deleteQuestionnaireToBin(qid,isShowed);
+        questionnaireDao.deleteQuestionnaireToBin(qid, isShowed);
         return true;
     }
 

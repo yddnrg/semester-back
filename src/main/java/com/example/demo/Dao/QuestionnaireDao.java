@@ -32,7 +32,7 @@ public interface QuestionnaireDao{
 
     public ArrayList<Questionnaire> selectQuestionnaireByUserName(String userName);
 
-    public ArrayList<Questionnaire> sortQuestionnaireByCreationTime();
+    public ArrayList<Questionnaire> sortUserQuestionnaireByCreationTime(String userName);
 
     public boolean deleteQuestionnaireToBin(int qid, boolean isShowed);
 }
