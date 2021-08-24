@@ -1,13 +1,10 @@
 package com.example.demo.Util;
 
-import com.example.demo.Entity.Question;
 import com.example.demo.Service.QuestionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.ArrayList;
 
 @RequiredArgsConstructor
 @Component
