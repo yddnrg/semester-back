@@ -24,4 +24,10 @@ public interface QuestionnaireService {
      public ArrayList<Questionnaire> sortQuestionnaireByRecycled();
 
      public boolean copyQuestionnaire(int qid);
+
+     public ArrayList<Questionnaire> selectQuestionnaireByUserName(String userName);
+
+     public ArrayList<Questionnaire> sortQuestionnaireByCreationTime();
+
+     public boolean deleteQuestionnaireToBin(int qid, boolean isShowed);
 }

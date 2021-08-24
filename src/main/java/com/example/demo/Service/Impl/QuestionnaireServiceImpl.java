@@ -77,4 +77,25 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
         return true;
     }
 
+    @Override
+    public ArrayList<Questionnaire> selectQuestionnaireByUserName(String userName) {
+        return questionnaireDao.selectQuestionnaireByUserName(userName);
+    }
+
+    @Override
+    public ArrayList<Questionnaire> sortQuestionnaireByCreationTime() {
+        return questionnaireDao.sortQuestionnaireByCreationTime();
+    }
+
+    @Override
+    public boolean deleteQuestionnaireToBin(int qid, boolean isShowed) {
+        Questionnaire questionnaire;
+        questionnaire = questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
+        if (questionnaire == null) {
+            return false;
+        }
+        questionnaireDao.deleteQuestionnaireToBin(qid,isShowed);
+        return true;
+    }
+
 }

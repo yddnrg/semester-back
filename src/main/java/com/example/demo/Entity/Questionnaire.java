@@ -22,4 +22,5 @@ public class Questionnaire {
     private Date releaseTime;
     private String description;
     private int recycled;
+    private boolean isShowed;
 }
