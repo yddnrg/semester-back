@@ -1,3 +1,5 @@
+insert into questionnaire values(323,1,'a questionnaire test','user321321',
+'status','2020-9-23','2020-9-28','its a test', 5, false);
 -- 主键 问卷编号 试题编号, 试题位置, userid, , 时间, 选了啥
 
 --问卷回收需要recycle表和question表的数据
@@ -20,6 +22,8 @@ insert into `recycle` values (
 insert into `recycle` values (
 6, 323, 4, 2 , 202, '2001-2-20' ,'选项二'
 );
+
+
 -- 几个重要属性:qusetionType:题目类型 formItemID:题目位置(目前没有与recycle中的位置关联 后期再改) label:问题内容
 --projectKey:所属问卷编号关联recycle中的questionnaireID expand:包含有问题选项 选项在options中
 --目前测试只要保证recycle表中试题编号对应试题的所属问卷编号与recycle表中的问卷编号对应就行
