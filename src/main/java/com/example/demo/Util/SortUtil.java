@@ -1,10 +1,18 @@
 package com.example.demo.Util;
 
+import com.example.demo.Entity.Question;
+import com.example.demo.Service.QuestionService;
+import com.sun.org.apache.xerces.internal.util.SynchronizedSymbolTable;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
 
 @RequiredArgsConstructor
 @Component
+@RestController
 public class SortUtil {
     /**
      * 排序默认自增因子
@@ -14,7 +22,8 @@ public class SortUtil {
     public int getInitialSortPosition() {
         return 65536;
     }
-
+    @Autowired
+    QuestionService questionService;
 
     /**
      * * 两个前提:位置的信息记录在任务的模型上(pos字段);一般两个任务的pos值相差很大(默认是65536);现在假设有任务 A, B, C.

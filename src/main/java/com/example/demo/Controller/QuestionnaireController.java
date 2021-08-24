@@ -31,7 +31,7 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Questionnaire questionnaire = new Questionnaire();
-        int QuestionnaireType = (int) reMap.get("questionnaireType");
+        int QuestionnaireType = Integer.parseInt((String)reMap.get("questionnaireType"));
         String Title = (String) reMap.get("title");
         String Description = (String) reMap.get("description");
         Map<String, Questionnaire> map = new HashMap<>();
@@ -47,6 +47,7 @@ public class QuestionnaireController {
                 questionnaire.setStatus("未发布");
                 questionnaire.setDescription(Description);
                 questionnaire.setCreationTime(new Date());
+                questionnaire.setShowed(true);
                 System.out.println(questionnaire.getQuestionnaireID());
                 questionnaireService.createQuestionnaire(questionnaire);
 
@@ -74,9 +75,13 @@ public class QuestionnaireController {
         System.out.println(qid);
         try {
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
-            System.out.println(questionnaire);
-            map.put("Questionnaire", questionnaire);
-            response = Response.createBySuccess("成功获取问卷信息", map);
+            if(questionnaire.isShowed()==false){
+                response = Response.createByErrorMessage("没有对应编号问卷");
+            }else {
+                System.out.println(questionnaire);
+                map.put("Questionnaire", questionnaire);
+                response = Response.createBySuccess("成功获取问卷信息", map);
+            }
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
@@ -119,6 +124,24 @@ public class QuestionnaireController {
         return response;
     }
 
+    @PostMapping("/api/deleteQuestionnaireToBin")
+    public Response deleteQuestionnaireToBin(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int qid = Integer.parseInt((String) reMap.get("qid"));
+        try {
+            if (questionnaireService.deleteQuestionnaireToBin(qid,false) == false) {
+                response = Response.createByErrorMessage("没有对应编号问卷");
+            } else {
+
+                response = Response.createBySuccessMessage("成功删除ID为" + qid + "的问卷");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
     @PostMapping("/api/questionnaireLListByKeyWord")
     public Response questionnaireListByKeyWord(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
@@ -126,9 +149,34 @@ public class QuestionnaireController {
         String keyword = reMap.get("keyWord");
         try {
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByKeyWord(keyword);
-
+            for(int i=0;i<questionnaireArrayList.size();i++){
+                if(questionnaireArrayList.get(i).isShowed()==false){
+                    questionnaireArrayList.remove(i);
+                }
+            }
             map.put("questionnaireList", questionnaireArrayList);
             response = Response.createBySuccess("成功查询问卷列表", map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/questionnaireLListByUserName")
+    public Response questionnaireListByKeyUserName(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
+        Response response = null;
+        Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
+        String userName = reMap.get("userName");
+        try {
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByUserName(userName);
+            for(int i=0;i<questionnaireArrayList.size();i++){
+                if(questionnaireArrayList.get(i).isShowed()==false){
+                    questionnaireArrayList.remove(i);
+                }
+            }
+            map.put("questionnaireList", questionnaireArrayList);
+            response = Response.createBySuccess("成功查询个人问卷列表", map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
@@ -142,7 +190,31 @@ public class QuestionnaireController {
         Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
         try {
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByRecycled();
+            for(int i=0;i<questionnaireArrayList.size();i++){
+                if(questionnaireArrayList.get(i).isShowed()==false){
+                    questionnaireArrayList.remove(i);
+                }
+            }
+            map.put("questionnaireList", questionnaireArrayList);
+            response = Response.createBySuccess("排序成功", map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
 
+    @GetMapping("/api/sortQuestionnaireByCreationTime")
+    public Response sortQuestionnaireByCreationTime(HttpServletRequest request) {
+        Response response = null;
+        Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
+        try {
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByCreationTime();
+            for(int i=0;i<questionnaireArrayList.size();i++){
+                if(questionnaireArrayList.get(i).isShowed()==false){
+                    questionnaireArrayList.remove(i);
+                }
+            }
             map.put("questionnaireList", questionnaireArrayList);
             response = Response.createBySuccess("排序成功", map);
         } catch (Exception e) {
