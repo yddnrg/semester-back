@@ -6,6 +6,7 @@ import com.example.demo.Service.UserService;
 import com.example.demo.Util.UserUtil;
 import com.example.demo.Vo.Response;
 import com.example.demo.Vo.UserVo;
+import org.apache.catalina.session.StandardSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -93,6 +94,20 @@ public class UserController {
             } else {
                 response = Response.createByErrorMessage("用户不存在，请先注册");
             }
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @GetMapping("api/logout")
+    public Response logout(HttpServletRequest request) {
+        Response response = null;
+        try {
+            HttpSession session = request.getSession();
+            session.removeAttribute("uid");
+            response = Response.createBySuccessMessage("注销登录成功");
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
