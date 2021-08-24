@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class QuestionServiceImpl implements QuestionService {
@@ -119,6 +120,36 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public Question selectQuestionByProjectKeyAndFormItemId(String projectKey, int formItemId) {
-        return questionDao.selectQuestionByProjectKeyAndItemId(projectKey,formItemId);
+        return questionDao.selectQuestionByProjectKeyAndItemId(projectKey, formItemId);
+    }
+
+    @Override
+    public void copyQuestionnaireItem(int oldQid, int newQid) {
+        List<Question> oldQuestionList = questionDao.selectQuestionByProjectKey(Integer.toString(oldQid));
+        for (Question question : oldQuestionList) {
+            Question newQuestion = new Question();
+            newQuestion.setStem(question.getStem());
+            newQuestion.setAnswer(question.getAnswer());
+            newQuestion.setDefaultValue(question.getDefaultValue());
+            newQuestion.setDisplayType(question.isDisplayType());
+            newQuestion.setExpand(question.getExpand());
+            newQuestion.setFillBlankAnswer(question.getFillBlankAnswer());
+            newQuestion.setFormItemId(question.getFormItemId());
+            newQuestion.setHighScore(question.getHighScore());
+            newQuestion.setLabel(question.getLabel());
+            newQuestion.setLowScore(question.getLowScore());
+            newQuestion.setOptionNumber(question.getOptionNumber());
+            newQuestion.setPlaceholder(question.getPlaceholder());
+            newQuestion.setProjectKey(Integer.toString(newQid));
+            newQuestion.setSpan(question.getSpan());
+            newQuestion.setQuestionOption(question.getQuestionOption());
+            newQuestion.setShowLabel(question.isShowLabel());
+            newQuestion.setRequired(question.isRequired());
+            newQuestion.setRegList(question.getRegList());
+            newQuestion.setQuestionSort(question.getQuestionSort());
+            newQuestion.setQuestionType(question.getQuestionType());
+
+            questionDao.createNewQuestion(newQuestion);
+        }
     }
 }

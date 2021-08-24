@@ -8,6 +8,7 @@ CREATE TABLE `semester`.`questionnaire` (
                                             `releaseTime` DATE NULL,
                                             `description` TEXT NULL,
                                             `recycled` INT NULL,
+                                            `isShowed` boolean not null,
                                             PRIMARY KEY (`questionnaireID`));
 
 alter table questionnaire change title title varchar(255) character set utf8;

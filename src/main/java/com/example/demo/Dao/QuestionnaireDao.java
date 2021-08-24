@@ -29,4 +29,10 @@ public interface QuestionnaireDao{
     public boolean copyQuestionnaire(int qid);
 
     public Integer getNowQuestionnaireId(String uid);
+
+    public ArrayList<Questionnaire> selectQuestionnaireByUserName(String userName);
+
+    public ArrayList<Questionnaire> sortQuestionnaireByCreationTime();
+
+    public boolean deleteQuestionnaireToBin(int qid, boolean isShowed);
 }

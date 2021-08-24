@@ -31,4 +31,6 @@ public interface QuestionService {
     public Integer getMaxFormItemId(String projectKey);
 
     public Question selectQuestionByProjectKeyAndFormItemId(String projectKey, int formItemId);
+
+    public void copyQuestionnaireItem(int oldQid,int newQid);
 }
