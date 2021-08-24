@@ -40,6 +40,10 @@
         update question set questionSort = #{questionSort} where projectKey= #{projectKey} and formItemId = #{formItemId}
     </update>
 
+    <update id="updateFormItemID">
+        update question set formItemID = #{formItemID} where questionID = #{questionID}
+    </update>
+
     <update id="updateQuestionInformation">
         update question set answer = #{answer}, fillBlankAnswer = #{fillBlankAnswer}, highScore = #{highScore},
         lowScore = #{lowScore}, optionNumber= #{optionNumber}, questionOption = #{questionOption},

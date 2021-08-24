@@ -77,6 +77,16 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
+    public void updateFormItemID(int questionID, int formItemID) {
+        try {
+            questionDao.updateFormItemID(questionID, formItemID);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    @Override
     public void updateQuestionInformation(String answer, String fillBlankAnswer,
                                           int highScore, int lowScore, int optionNumber, String questionOption, String questionType,
                                           String stem, int formItemId, String label, String defaultValue, boolean required,
