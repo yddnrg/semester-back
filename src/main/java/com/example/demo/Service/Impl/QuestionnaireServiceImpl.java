@@ -1,8 +1,10 @@
 package com.example.demo.Service.Impl;
 
+import com.example.demo.Dao.QuestionDao;
 import com.example.demo.Dao.QuestionnaireDao;
 import com.example.demo.Entity.Questionnaire;
 import com.example.demo.Entity.User;
+import com.example.demo.Service.QuestionService;
 import com.example.demo.Service.QuestionnaireService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,7 +16,10 @@ import java.util.Date;
 public class QuestionnaireServiceImpl implements QuestionnaireService {
     @Autowired
     private QuestionnaireDao questionnaireDao;
-
+    @Autowired
+    private QuestionService questionService;
+    @Autowired
+    private QuestionDao questionDao;
 
     @Override
     public void createQuestionnaire(Questionnaire questionnaire) {
@@ -74,6 +79,9 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
             return false;
         }
         questionnaireDao.copyQuestionnaire(qid);
+        for(int i=0;i<100;i++);
+
+        questionService.copyQuestionnaireItem(qid,getNowQuestionnaireId(questionnaire.getUserName()));
         return true;
     }
 
