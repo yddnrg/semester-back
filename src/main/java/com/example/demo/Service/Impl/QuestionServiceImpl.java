@@ -78,15 +78,15 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public void updateQuestionInformation(String answer, String fillBlankAnswer,
-                                          int highScore, int lowScore, int optionNumber, String questionOption, int questionType,
+                                          int highScore, int lowScore, int optionNumber, String questionOption, String questionType,
                                           String stem, int formItemId, String label, String defaultValue, boolean required,
                                           String placeholder, String regList, boolean showLabel, int span, boolean displayType,
-                                          String projectKey, int questionSort, String expand) {
+                                          String projectKey, String expand) {
         try {
             questionDao.updateQuestionInformation(answer, fillBlankAnswer, highScore, lowScore,
                     optionNumber, questionOption, questionType, stem, formItemId, label,
                     defaultValue, required, placeholder, regList, showLabel, span, displayType,
-                    projectKey, questionSort, expand);
+                    projectKey, expand);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -105,5 +105,10 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     public Integer getMaxFormItemId(String projectKey) {
         return questionDao.getMaxFormItemId(projectKey);
+    }
+
+    @Override
+    public Question selectQuestionByProjectKeyAndFormItemId(String projectKey, int formItemId) {
+        return questionDao.selectQuestionByProjectKeyAndItemId(projectKey,formItemId);
     }
 }

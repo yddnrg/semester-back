@@ -18,7 +18,19 @@ showLabel bit,
 span int,
 displayType bit,
 projectKey varchar(255) not null,
-expand json not null,
+expand varchar(255) not null,
 questionSort int not null
 );
 alter table Question AUTO_INCREMENT=1;
+
+alter table Question change questionType questionType varchar(255) character set utf8;
+alter table Question change stem stem varchar(255) character set utf8;
+alter table Question change questionOption questionOption varchar(255) character set utf8;
+alter table Question change answer answer varchar(255) character set utf8;
+alter table Question change fillBlankAnswer fillBlankAnswer varchar(255) character set utf8;
+alter table Question change label label varchar(255) character set utf8;
+alter table Question change defaultValue defaultValue varchar(255) character set utf8;
+alter table Question change placeholder placeholder varchar(255) character set utf8;
+alter table Question change regList regList varchar(255) character set utf8;
+alter table Question change projectKey projectKey varchar(255) character set utf8;
+alter table Question change expand expand varchar(255) character set utf8;

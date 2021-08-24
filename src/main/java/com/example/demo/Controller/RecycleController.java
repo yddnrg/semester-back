@@ -29,18 +29,19 @@ public class RecycleController {
     @PostMapping("/api/questionnaire/recycle")
     public Response recycleQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        String questionnaireID = (String) reMap.get("questionnaireID");
+        int questionnaireID = (int) reMap.get("questionnaireID");
         Map<String, Object> map = new HashMap<>();
-        int qnaireID = Integer.parseInt(questionnaireID);
+        System.out.println(questionnaireID);
         try{
-            Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qnaireID);
+            Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(questionnaireID);
+
             map.put("id",Integer.toString(questionnaire.getQuestionnaireID()));
             map.put("title",questionnaire.getTitle());
 
 //            map.put("questions",questionList);
             List<RecycleQuestion> questionList = new ArrayList<>();
             List<Recycle> recycleList = new ArrayList<>();
-            recycleList = recycleService.selectAnswerByQID(qnaireID);
+            recycleList = recycleService.selectAnswerByQID(questionnaireID);
             RecycleQuestion recycleQuestion = new RecycleQuestion();
             ArrayList<RecycleQuestionDetail> detailList = new ArrayList<>();
             ArrayList<Integer> data = new ArrayList<>();
