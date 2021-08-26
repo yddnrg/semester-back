@@ -199,6 +199,7 @@ public class UserController {
     public Response findChangeUserPassword(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
         String password = reMap.get("password");
+        String re_password = reMap.get("re_password");
         String email = reMap.get("email");
         String verificationCode = reMap.get("verificationCode");
 
@@ -210,7 +211,9 @@ public class UserController {
                     response = Response.createByErrorMessage("该邮箱未被注册");
                 } else if (!UserUtil.checkUserPassword(password)) {
                     response = Response.createByErrorMessage("新密码格式错误，密码必须包含大小写字母和数字的组合，可以使用特殊字符，长度在8-20之间");
-                } else {
+                } else if (!re_password.equals(password)) {
+                    response = Response.createByErrorMessage("新密码两次输入不一致，请重新输入");
+                }else {
                     if (userService.findPasswordByUserEmail(email, verificationCode, password, request.getSession())) {
                         response = Response.createBySuccessMessage("重置密码成功");
                     } else {
