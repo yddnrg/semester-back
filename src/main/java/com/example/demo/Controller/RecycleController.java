@@ -5,6 +5,7 @@ import com.example.demo.Entity.*;
 import com.example.demo.Service.QuestionService;
 import com.example.demo.Service.QuestionnaireService;
 import com.example.demo.Service.RecycleService;
+import com.example.demo.Service.UserService;
 import com.example.demo.Util.ExpandUtil;
 import com.example.demo.Vo.Response;
 import javafx.beans.binding.ObjectExpression;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.jws.soap.SOAPBinding;
 import javax.servlet.http.HttpServletRequest;
 import java.util.*;
 
@@ -27,11 +29,13 @@ public class RecycleController {
     private QuestionService questionService;
     @Autowired
     private RecycleService recycleService;
+    @Autowired
+    private UserService userService;
     @PostMapping("/api/questionnaire/recycle")
     public Response recycleQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        //int questionnaireID = (int) reMap.get("questionnaireID");//?
-        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        int questionnaireID = (int) reMap.get("questionnaireID");//?
+        //int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
         Map<String, Object> map = new HashMap<>();
         System.out.println(questionnaireID);
         try{
@@ -117,8 +121,10 @@ public class RecycleController {
     @PostMapping("/api/fillQuestionnaire")
     public Response fillQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+//        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        int questionnaireID = (int) reMap.get("questionnaireID");
         try {
+
             List<Recycle> recycleList = new ArrayList<>();
             recycleList=recycleService.selectQuestionByQuestionnaireID(questionnaireID);
             for(Recycle tem : recycleList) {
@@ -209,7 +215,42 @@ public class RecycleController {
             response = Response.createByError();
         }
         return response;
-
-
     }
+
+    @PostMapping("/api/questionnaire/answerlist")
+    public Response answerList(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response =null;
+        Map<String, Object> map = new HashMap<>();
+        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        ArrayList<ArrayList<Object>> informationList = new ArrayList<>();
+        ArrayList<Object> singleInformation = new ArrayList<>();
+        try{
+            int id = 0;
+            String userID = "";
+            Date time = new Date();
+            ArrayList<Recycle> recycleList = recycleService.selectAnswerByQID(questionnaireID);
+            for(Recycle tem : recycleList) {
+                if(!userID.equals(tem.getUserID())) {
+                    if(id!=0) {
+                        singleInformation.add(time);
+                        informationList.add(singleInformation);
+                        singleInformation = new ArrayList<>();
+                    }
+                    id+=1;
+                    singleInformation.add(id);
+                    singleInformation.add(userService.selectUserByUserID(tem.getUserID()).getUserName());
+                }
+                time = tem.getAnswerTime();
+            }
+            singleInformation.add(time);
+            informationList.add(singleInformation);
+            map.put("answerList",informationList);
+            response = Response.createBySuccess("answerList",map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
 }

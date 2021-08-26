@@ -34,3 +34,6 @@ required, placeholder, regList, showLabel, span, displayType, projectKey,`questi
 
 insert  into questionnaire values(
 323, 1, '323323232', 'forTest', 'good', '2002-9-9', '2008,9-8','nothing',0);
+
+--user
+insert into user values('200','用户0000001','1qaz2wsx','1932323231@buaa.edu.cn');
