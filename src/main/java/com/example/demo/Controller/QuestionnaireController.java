@@ -158,7 +158,7 @@ public class QuestionnaireController {
         return response;
     }
 
-    @PostMapping("/api/questionnaireLListByKeyWord")
+    @PostMapping("/api/questionnaireListByKeyWord")
     public Response questionnaireListByKeyWord(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
         Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
