@@ -7,6 +7,7 @@ import com.example.demo.Service.QuestionnaireService;
 import com.example.demo.Service.RecycleService;
 import com.example.demo.Util.ExpandUtil;
 import com.example.demo.Vo.Response;
+import javafx.beans.binding.ObjectExpression;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -166,49 +167,43 @@ public class RecycleController {
     @PostMapping("/api/questionnaire/trans_excel")
     public Response transExcel(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        Map<String, Object> map = new HashMap<>();
+        Map<String, ArrayList<Object>> map = new HashMap<>();
         Map<String, Object> returnMap = new HashMap<>();
         Map<String, String> jsonField = new HashMap<>();
+        ArrayList<Object> returnList = new ArrayList<>();
+        ArrayList<Object> header = new ArrayList<>();
         int questionnaireID = (int) reMap.get("questionnaireID");
         try {
-            List<Map<String, Object>> jsonData = new ArrayList<>();
-            List<Recycle> recycleList = new ArrayList<>();
-            recycleList = recycleService.selectAnswerByQID(questionnaireID);
-            ArrayList<String> questionSerial = new ArrayList<>();
+            header.add("id");
+            header.add("time");
+            List<Recycle> recycleList = recycleService.selectAnswerByQID(questionnaireID);
             int lastPosition = -1;          //jsonField
             for(Recycle tem : recycleList) {
                 if(tem.getQuestionPosition()!=lastPosition) {
-                    questionSerial.add(Integer.toString(tem.getQuestionPosition()));
-                    lastPosition = tem.getQuestionPosition();
+                    Question question = questionService.selectQuestionByQuestionID(tem.getQuestionID());
+                    header.add(question.getLabel());
                 }
             }
-            jsonField.put("序号","id");
-            jsonField.put("时间","time");
-            for(String tem : questionSerial) {
-                jsonField.put(tem, "q"+tem);
-            }
-            returnMap.put("jsonField", jsonField);
+            returnList.add(header);
+            ArrayList<Object> personalAnswerList = new ArrayList<>();
             ArrayList<Recycle> recycles = recycleService.selectAnswerExcel(questionnaireID);
-            Map<String, Object> personMap = new HashMap<>();
-            String currentID = "";
-            int currentIDCount = 0;
+            int id = 0;
+            String userID = "";
             for(Recycle tem : recycles) {
-                if(!tem.getUserID().equals(currentID)) {        //下一个人
-                    if(!currentID.equals("")) {
-                        jsonData.add(personMap);
+                if(!userID.equals(tem.getUserID())) {
+                    if(id!=0) {
+                        returnList.add(personalAnswerList);
+                        personalAnswerList = new ArrayList<>();
                     }
-                    currentIDCount +=1;
-                    personMap = new HashMap<>();
-                    personMap.put("id", currentIDCount);
-                    personMap.put("time", tem.getAnswerTime());                 //目前time保存的是第一题的作答时间
-                    currentID = tem.getUserID();
+                    id+=1;
+                    personalAnswerList.add(id);
+                    personalAnswerList.add(tem.getAnswerTime());
                 }
-                personMap.put("q"+Integer.toString(tem.getQuestionPosition()),tem.getText());
+                personalAnswerList.add(tem.getText());
             }
-            jsonData.add(personMap);
-            returnMap.put("jsonData",jsonData);
-            map.put("jsonExcel", returnMap);
-            response = Response.createBySuccess("jsonExcel", map);
+            returnList.add(personalAnswerList);
+            map.put("excelList",returnList);
+            response = Response.createBySuccess("excelList", map);
         }catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
