@@ -34,8 +34,8 @@ public class RecycleController {
     @PostMapping("/api/questionnaire/recycle")
     public Response recycleQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int questionnaireID = (int) reMap.get("questionnaireID");//?
-        //int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        //int questionnaireID = (int) reMap.get("questionnaireID");//?
+        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
         Map<String, Object> map = new HashMap<>();
         System.out.println(questionnaireID);
         try{
@@ -122,7 +122,8 @@ public class RecycleController {
     public Response fillQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
 //        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
-        int questionnaireID = (int) reMap.get("questionnaireID");
+        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+
         try {
 
             List<Recycle> recycleList = new ArrayList<>();
@@ -178,7 +179,7 @@ public class RecycleController {
         Map<String, String> jsonField = new HashMap<>();
         ArrayList<Object> returnList = new ArrayList<>();
         ArrayList<Object> header = new ArrayList<>();
-        int questionnaireID = (int) reMap.get("questionnaireID");
+        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
         try {
             header.add("id");
             header.add("time");
@@ -252,5 +253,4 @@ public class RecycleController {
         }
         return response;
     }
-
 }
