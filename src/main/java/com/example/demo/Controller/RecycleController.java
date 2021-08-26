@@ -17,6 +17,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.jws.soap.SOAPBinding;
 import javax.servlet.http.HttpServletRequest;
+import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @RestController
@@ -31,6 +34,7 @@ public class RecycleController {
     private RecycleService recycleService;
     @Autowired
     private UserService userService;
+    SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     @PostMapping("/api/questionnaire/recycle")
     public Response recycleQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
@@ -86,8 +90,9 @@ public class RecycleController {
                     }
                     currentPosition = tem.getQuestionPosition();
                 }
+
                 recycleQuestionDetail.setUserID(tem.getUserID());
-                recycleQuestionDetail.setAnswerTime(tem.getAnswerTime());
+                recycleQuestionDetail.setAnswerTime(df.format(tem.getAnswerTime()));
                 recycleQuestionDetail.setText(tem.getText());
                 detailList.add(recycleQuestionDetail);
                 answerNumber += 1;
@@ -118,7 +123,7 @@ public class RecycleController {
         return response;
     }
 
-    @PostMapping("/api/fillQuestionnaire")
+    @PostMapping("/api/fillQuestionnaire")                          //!!!!!!!!!!!!!!!!!!!!!!!!!
     public Response fillQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
 //        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
@@ -161,7 +166,7 @@ public class RecycleController {
             }
             map.put("qid",questionnaireID);
             map.put("id",userID);
-            map.put("time",time);                                       //目前是最后一题作答时间
+            map.put("time",df.format(time));                                       //目前是最后一题作答时间
             map.put("questions",questionList);
             response = Response.createBySuccess("personal",map);
         } catch (Exception e) {
@@ -206,7 +211,7 @@ public class RecycleController {
                     }
                     id+=1;
                     personalAnswerList.add(id);
-                    personalAnswerList.add(tem.getAnswerTime());
+                    personalAnswerList.add(df.format(tem.getAnswerTime()));
                     userID = tem.getUserID();
                 }
                 personalAnswerList.add(tem.getText());
@@ -244,11 +249,11 @@ public class RecycleController {
                     singleInformation.put("id",id);
                     singleInformation.put("userID",userID);
                     singleInformation.put("name",userService.selectUserByUserID(tem.getUserID()).getUserName());
-                    singleInformation.put("time",time);
+                    singleInformation.put("time",df.format(time));
                 }
                 time = tem.getAnswerTime();
             }
-            singleInformation.put("time",time);
+            singleInformation.put("time",df.format(time));
             informationList.add(singleInformation);
             map.put("answerList",informationList);
             response = Response.createBySuccess("answerList",map);
