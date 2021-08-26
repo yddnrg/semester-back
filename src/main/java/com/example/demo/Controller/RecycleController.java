@@ -71,7 +71,7 @@ public class RecycleController {
                     recycleQuestion.setType(question.getQuestionType());
                     boolean type = (question.getQuestionType().equals("RADIO"))
                             ||(question.getQuestionType().equals("CHECKBOX"))||(question.getQuestionType().equals("SELECT"));
-                    if(type) {
+                    if(type) {      //初始化Data
                         System.out.println(question.getExpand());
                         ArrayList<String> xData = ExpandUtil.getOptions(question.getExpand());
                         recycleQuestion.setXData(xData);

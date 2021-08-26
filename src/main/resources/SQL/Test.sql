@@ -1,5 +1,5 @@
 insert into questionnaire values(323,1,'a questionnaire test','user321321',
-'status','2020-9-23','2020-9-28','its a test', 5, false);
+1,'2020-9-23','2020-9-28','its a test', 5, false);
 -- 主键 问卷编号 试题编号, 试题位置, userid, , 时间, 选了啥
 
 --问卷回收需要recycle表和question表的数据
