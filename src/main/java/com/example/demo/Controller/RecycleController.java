@@ -232,7 +232,7 @@ public class RecycleController {
             int id = 0;
             String userID = "";
             Date time = new Date();
-            ArrayList<Recycle> recycleList = recycleService.selectAnswerByQID(questionnaireID);
+            ArrayList<Recycle> recycleList = recycleService.selectAnswerExcel(questionnaireID);
             for(Recycle tem : recycleList) {
                 if(!userID.equals(tem.getUserID())) {
                     if(id!=0) {
