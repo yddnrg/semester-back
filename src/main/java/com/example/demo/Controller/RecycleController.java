@@ -226,8 +226,8 @@ public class RecycleController {
         Response response =null;
         Map<String, Object> map = new HashMap<>();
         int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
-        ArrayList<ArrayList<Object>> informationList = new ArrayList<>();
-        ArrayList<Object> singleInformation = new ArrayList<>();
+        ArrayList<Map<String, Object>> informationList = new ArrayList<>();
+        Map<String, Object> singleInformation = new HashMap<>();
         try{
             int id = 0;
             String userID = "";
@@ -236,17 +236,19 @@ public class RecycleController {
             for(Recycle tem : recycleList) {
                 if(!userID.equals(tem.getUserID())) {
                     if(id!=0) {
-                        singleInformation.add(time);
                         informationList.add(singleInformation);
-                        singleInformation = new ArrayList<>();
+                        singleInformation = new HashMap<>();
                     }
+                    userID = tem.getUserID();
                     id+=1;
-                    singleInformation.add(id);
-                    singleInformation.add(userService.selectUserByUserID(tem.getUserID()).getUserName());
+                    singleInformation.put("id",id);
+                    singleInformation.put("userID",userID);
+                    singleInformation.put("name",userService.selectUserByUserID(tem.getUserID()).getUserName());
+                    singleInformation.put("time",time);
                 }
                 time = tem.getAnswerTime();
             }
-            singleInformation.add(time);
+            singleInformation.put("time",time);
             informationList.add(singleInformation);
             map.put("answerList",informationList);
             response = Response.createBySuccess("answerList",map);
