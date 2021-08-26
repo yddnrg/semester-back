@@ -28,7 +28,7 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public boolean deleteQuestion(String projectKey, int formItemId) {
+    public boolean deleteQuestion(int projectKey, int formItemId) {
         try {
             questionDao.deleteQuestion(projectKey, formItemId);
             return true;
@@ -39,7 +39,7 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public int countQuestionByProjectKey(String projectKey) {
+    public int countQuestionByProjectKey(int projectKey) {
         try {
             return questionDao.countQuestionByProjectKey(projectKey);
         } catch (Exception e) {
@@ -49,7 +49,7 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public int selectBiggestSortByProjectKey(String projectKey) {
+    public int selectBiggestSortByProjectKey(int projectKey) {
         try {
             return questionDao.selectBiggestSortByProjectKey(projectKey);
         } catch (Exception e) {
@@ -69,7 +69,7 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public void updateQuestionSort(String projectKey, int formItemId, int questionSort) {
+    public void updateQuestionSort(int projectKey, int formItemId, int questionSort) {
         try {
             questionDao.updateQuestionSort(projectKey, formItemId, questionSort);
         } catch (Exception e) {
@@ -92,7 +92,7 @@ public class QuestionServiceImpl implements QuestionService {
                                           int highScore, int lowScore, int optionNumber, String questionOption, String questionType,
                                           String stem, int formItemId, String label, String defaultValue, boolean required,
                                           String placeholder, String regList, boolean showLabel, int span, boolean displayType,
-                                          String projectKey, String expand) {
+                                          int projectKey, String expand) {
         try {
             questionDao.updateQuestionInformation(answer, fillBlankAnswer, highScore, lowScore,
                     optionNumber, questionOption, questionType, stem, formItemId, label,
@@ -104,7 +104,7 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public ArrayList<Question> selectQuestionByProjectKey(String projectKey) {
+    public ArrayList<Question> selectQuestionByProjectKey(int projectKey) {
         try {
             return questionDao.selectQuestionByProjectKey(projectKey);
         } catch (Exception e) {
@@ -114,18 +114,18 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public Integer getMaxFormItemId(String projectKey) {
+    public Integer getMaxFormItemId(int projectKey) {
         return questionDao.getMaxFormItemId(projectKey);
     }
 
     @Override
-    public Question selectQuestionByProjectKeyAndFormItemId(String projectKey, int formItemId) {
+    public Question selectQuestionByProjectKeyAndFormItemId(int projectKey, int formItemId) {
         return questionDao.selectQuestionByProjectKeyAndItemId(projectKey, formItemId);
     }
 
     @Override
-    public void copyQuestionnaireItem(int oldQid, int newQid) {
-        List<Question> oldQuestionList = questionDao.selectQuestionByProjectKey(Integer.toString(oldQid));
+    public void copyQuestionnaireItem(int oldQid, int newQid) {         //复制题目
+        List<Question> oldQuestionList = questionDao.selectQuestionByProjectKey(oldQid);
         for (Question question : oldQuestionList) {
             Question newQuestion = new Question();
             newQuestion.setStem(question.getStem());
@@ -140,7 +140,7 @@ public class QuestionServiceImpl implements QuestionService {
             newQuestion.setLowScore(question.getLowScore());
             newQuestion.setOptionNumber(question.getOptionNumber());
             newQuestion.setPlaceholder(question.getPlaceholder());
-            newQuestion.setProjectKey(Integer.toString(newQid));
+            newQuestion.setProjectKey(newQid);
             newQuestion.setSpan(question.getSpan());
             newQuestion.setQuestionOption(question.getQuestionOption());
             newQuestion.setShowLabel(question.isShowLabel());

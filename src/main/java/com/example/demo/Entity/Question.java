@@ -30,7 +30,7 @@ public class Question {
     private boolean showLabel;
     private int span;
     private boolean displayType;
-    private String projectKey;
+    private int projectKey;
     private int questionSort;
     private String expand;
 }

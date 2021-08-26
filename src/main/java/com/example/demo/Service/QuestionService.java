@@ -8,15 +8,15 @@ import java.util.ArrayList;
 public interface QuestionService {
     public Question createNewQuestion(Question question);
 
-    public boolean deleteQuestion(String projectKey, int formItemId);
+    public boolean deleteQuestion(int projectKey, int formItemId);
 
-    public int countQuestionByProjectKey(String projectKey);
+    public int countQuestionByProjectKey(int projectKey);
 
-    public int selectBiggestSortByProjectKey(String projectKey);
+    public int selectBiggestSortByProjectKey(int projectKey);
 
     public Question selectQuestionByQuestionID(int questionID);
 
-    public void updateQuestionSort(String projectKey, int formItemId, int questionSort);
+    public void updateQuestionSort(int projectKey, int formItemId, int questionSort);
 
     public void updateFormItemID(int questionID, int formItemID);
 
@@ -24,13 +24,13 @@ public interface QuestionService {
                                           int optionNumber, String questionOption, String questionType, String stem,
                                           int formItemId, String label, String defaultValue,
                                           boolean required, String placeholder, String regList, boolean showLabel,
-                                          int span, boolean displayType, String projectKey,String expand);
+                                          int span, boolean displayType, int projectKey,String expand);
 
-    public ArrayList<Question> selectQuestionByProjectKey(String projectKey);
+    public ArrayList<Question> selectQuestionByProjectKey(int projectKey);
 
-    public Integer getMaxFormItemId(String projectKey);
+    public Integer getMaxFormItemId(int projectKey);
 
-    public Question selectQuestionByProjectKeyAndFormItemId(String projectKey, int formItemId);
+    public Question selectQuestionByProjectKeyAndFormItemId(int projectKey, int formItemId);
 
     public void copyQuestionnaireItem(int oldQid,int newQid);
 }

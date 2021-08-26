@@ -13,17 +13,17 @@ public interface QuestionDao {
     @Options(useGeneratedKeys = false, keyProperty = "questionID", keyColumn = "questionID")
     public void createNewQuestion(Question question);
 
-    public void deleteQuestion(String projectKey, int formItemId);
+    public void deleteQuestion(int projectKey, int formItemId);
 
-    public int countQuestionByProjectKey(String projectKey);
+    public int countQuestionByProjectKey(int projectKey);
 
-    public int selectBiggestSortByProjectKey(String projectKey);
+    public int selectBiggestSortByProjectKey(int projectKey);
 
     public Question selectQuestionByQuestionID(int questionID);
 
-    public Question selectQuestionByProjectKeyAndItemId(@Param("projectKey") String projectKey, @Param("formItemId") int formItemId);
+    public Question selectQuestionByProjectKeyAndItemId(@Param("projectKey") int projectKey, @Param("formItemId") int formItemId);
 
-    public void updateQuestionSort(String projectKey, int formItemId, int questionSort);
+    public void updateQuestionSort(int projectKey, int formItemId, int questionSort);
 
     public void updateFormItemID(int questionID,int formItemID);
 
@@ -31,9 +31,9 @@ public interface QuestionDao {
                                           int optionNumber, String questionOption, String questionType, String stem,
                                           int formItemId, String label, String defaultValue,
                                           boolean required, String placeholder, String regList, boolean showLabel,
-                                          int span, boolean displayType, String projectKey, String expand);
+                                          int span, boolean displayType, int projectKey, String expand);
 
-    public ArrayList<Question> selectQuestionByProjectKey(String projectKey);
+    public ArrayList<Question> selectQuestionByProjectKey(int projectKey);
 
-    public Integer getMaxFormItemId(String projectKey);
+    public Integer getMaxFormItemId(int projectKey);
 }

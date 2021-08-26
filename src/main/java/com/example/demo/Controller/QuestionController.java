@@ -51,7 +51,7 @@ public class QuestionController {
         boolean showLabel = (boolean) reMap.get("showLabel");
         int span = (int) reMap.get("span");
         String displayType = (String) reMap.get("displayType");
-        String projectKey = (String) reMap.get("projectKey");
+        int projectKey = (int) reMap.get("projectKey");
         String expand = (String) reMap.get("expand");
 //        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
         try {
@@ -129,10 +129,10 @@ public class QuestionController {
     }
 
     @PostMapping("/api/questionnaire/delete_question")
-    public Response deleteQuestion(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
+    public Response deleteQuestion(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        String projectKey = reMap.get("projectKey");
-        int formItemId = Integer.parseInt(reMap.get("formItemId"));
+        int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
+        int formItemId = Integer.parseInt((String) reMap.get("formItemId"));
         System.out.println(projectKey);
         System.out.println(formItemId);
         try {
@@ -156,7 +156,7 @@ public class QuestionController {
     @PostMapping("/api/questionnaire/get_max_formItemId")
     public Response getMaxFormItemId(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
-        String projectKey = reMap.get("projectKey");
+        int  projectKey =Integer.parseInt( reMap.get("projectKey"));
         Integer formItemId = 0;
         Map<String, Integer> map = new HashMap<>();
         System.out.println(projectKey);
@@ -174,7 +174,7 @@ public class QuestionController {
     @PostMapping("/api/questionnaire/sort")
     public Response sortQuestion(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
-        String projectKey = reMap.get("projectKey");
+        int projectKey = Integer.parseInt(reMap.get("projectKey"));
         int formItemId = Integer.parseInt(reMap.get("formItemId"));
         int beforePosition = Integer.parseInt(reMap.get("beforePosition"));
         int afterPosition = Integer.parseInt(reMap.get("afterPosition"));
@@ -216,7 +216,7 @@ public class QuestionController {
         boolean showLabel = (boolean) reMap.get("showLabel");
         int span = (int) reMap.get("span");
         String displayType = (String) reMap.get("displayType");
-        String projectKey = (String) reMap.get("projectKey");
+        int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
 //        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
         String expand = (String) reMap.get("expand");
         try {
@@ -246,7 +246,7 @@ public class QuestionController {
     @PostMapping("/api/questionnaire/list_question")
     public Response showQuestionList(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        String projectKey = (String) reMap.get("projectKey");
+        int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
         Map<String, Object> map = new HashMap<>();
         try {
             List<Question> questionList = new ArrayList<>();

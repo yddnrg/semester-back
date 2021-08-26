@@ -17,7 +17,7 @@ regList varchar(255),
 showLabel bit,
 span int,
 displayType bit,
-projectKey varchar(255) not null,
+projectKey int not null,
 expand varchar(255) not null,
 questionSort int not null
 );
@@ -32,5 +32,4 @@ alter table Question change label label varchar(255) character set utf8;
 alter table Question change defaultValue defaultValue varchar(255) character set utf8;
 alter table Question change placeholder placeholder varchar(255) character set utf8;
 alter table Question change regList regList varchar(255) character set utf8;
-alter table Question change projectKey projectKey varchar(255) character set utf8;
 alter table Question change expand expand varchar(255) character set utf8;
