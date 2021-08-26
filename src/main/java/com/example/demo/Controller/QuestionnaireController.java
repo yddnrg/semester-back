@@ -1,7 +1,9 @@
 package com.example.demo.Controller;
 
+import com.example.demo.Entity.Question;
 import com.example.demo.Entity.Questionnaire;
 import com.example.demo.Entity.User;
+import com.example.demo.Service.QuestionService;
 import com.example.demo.Service.QuestionnaireService;
 import com.example.demo.Service.UserService;
 import com.example.demo.Vo.Response;
@@ -21,6 +23,9 @@ import java.util.Map;
 public class QuestionnaireController {
     @Autowired
     private QuestionnaireService questionnaireService;
+
+    @Autowired
+    private QuestionService questionService;
 
     @Autowired
     private UserService userService;
@@ -283,6 +288,24 @@ public class QuestionnaireController {
         try {
             questionnaireService.updateQuestionnaireStatus(qid,0);
             response = Response.createBySuccessMessage("成功停止问卷");
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/previewQuestionnaire")
+    public Response previewQuestionnaire(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
+        Response response = null;
+        Map<String, Object> map = new HashMap<>();
+        int qid = Integer.parseInt((String) reMap.get("qid"));
+        try {
+            Questionnaire questionnaire= questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
+            map.put("questionnaire", questionnaire);
+            ArrayList<Question> questionArrayList = questionService.selectQuestionByProjectKey(qid);
+            map.put("questionList",questionArrayList);
+            response = Response.createBySuccess("成功预览问卷", map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
