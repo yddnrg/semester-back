@@ -158,7 +158,7 @@ public class QuestionnaireController {
         return response;
     }
 
-    @PostMapping("/api/questionnaireLListByKeyWord")
+    @PostMapping("/api/questionnaireListByKeyWord")
     public Response questionnaireListByKeyWord(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
         Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
@@ -179,7 +179,7 @@ public class QuestionnaireController {
         return response;
     }
 
-    @PostMapping("/api/questionnaireLListByUserName")
+    @PostMapping("/api/questionnaireListByUserName")
     public Response questionnaireListByKeyUserName(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
         Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
@@ -250,6 +250,8 @@ public class QuestionnaireController {
             if (questionnaireService.copyQuestionnaire(qid) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
             } else {
+                String title=questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getTitle();
+                questionnaireService.updateQuestionnaireTitle(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()),title+"_副本");
                 response = Response.createBySuccessMessage("成功复制ID为" + qid + "的问卷");
             }
         } catch (Exception e) {
