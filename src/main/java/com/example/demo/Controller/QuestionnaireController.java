@@ -164,7 +164,8 @@ public class QuestionnaireController {
         Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
         String keyword = reMap.get("keyWord");
         try {
-            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByKeyWord(keyword);
+            String userID = (String) request.getSession().getAttribute("uid");
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByKeyWord(keyword,userID);
             for(int i=0;i<questionnaireArrayList.size();i++){
                 if(questionnaireArrayList.get(i).isShowed()==false){
                     questionnaireArrayList.remove(i);

@@ -23,7 +23,7 @@
     </delete>
 
     <select id="selectQuestionnaireByKeyWord" resultType="Questionnaire">
-        select * from questionnaire where title like '%${keyword}%' or description like '%${keyword}%'
+        select * from questionnaire where title like '%${keyword}%' or description like '%${keyword}%' and userName = #{userID}
     </select>
 
     <select id="getNowQuestionnaireId" resultType="Integer">

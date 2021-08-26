@@ -62,8 +62,8 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     }
 
     @Override
-    public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword) {
-        return questionnaireDao.selectQuestionnaireByKeyWord(keyword);
+    public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword,String userID) {
+        return questionnaireDao.selectQuestionnaireByKeyWord(keyword,userID);
     }
 
     @Override
