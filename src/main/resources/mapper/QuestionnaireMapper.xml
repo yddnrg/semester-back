@@ -23,7 +23,7 @@
     </delete>
 
     <select id="selectQuestionnaireByKeyWord" resultType="Questionnaire">
-        select * from questionnaire where title like '%${keyword}%' or description like '%${keyword}%'
+        select * from questionnaire where title like '%${keyword}%' or description like '%${keyword}%' and userName = #{userID} order by CreationTime desc
     </select>
 
     <select id="getNowQuestionnaireId" resultType="Integer">
@@ -39,11 +39,11 @@
     </insert>
 
     <select id="selectQuestionnaireByUserName" resultType="Questionnaire">
-        select * from questionnaire where userName = #{userName}
+        select * from questionnaire where userName = #{userName} order by CreationTime desc
     </select>
 
     <select id="sortQuestionnaireByCreationTime" resultType="Questionnaire">
-        select * from questionnaire where userName = #{userID} order by CreationTime
+        select * from questionnaire where userName = #{userID} order by CreationTime desc
     </select>
 
     <update id="deleteQuestionnaireToBin">
