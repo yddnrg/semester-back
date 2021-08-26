@@ -185,10 +185,12 @@ public class RecycleController {
             header.add("time");
             List<Recycle> recycleList = recycleService.selectAnswerByQID(questionnaireID);
             int lastPosition = -1;          //jsonField
+            Question question = new Question();                 //mark
             for(Recycle tem : recycleList) {
                 if(tem.getQuestionPosition()!=lastPosition) {
-                    Question question = questionService.selectQuestionByQuestionID(tem.getQuestionID());
+                    question = questionService.selectQuestionByQuestionID(tem.getQuestionID());     //mark
                     header.add(question.getLabel());
+                    lastPosition = tem.getQuestionPosition();
                 }
             }
             returnList.add(header);
@@ -205,6 +207,7 @@ public class RecycleController {
                     id+=1;
                     personalAnswerList.add(id);
                     personalAnswerList.add(tem.getAnswerTime());
+                    userID = tem.getUserID();
                 }
                 personalAnswerList.add(tem.getText());
             }
