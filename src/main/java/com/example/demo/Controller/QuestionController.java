@@ -106,11 +106,11 @@ public class QuestionController {
             }
             question.setExpand(expand);
             questionService.createNewQuestion(question);
-            ArrayList<Question> questionList = questionService.selectQuestionByProjectKey(projectKey);
-            System.out.println("---");
-            for (int i = 1; i <= questionList.size(); i++) {
-                questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
-            }
+//            ArrayList<Question> questionList = questionService.selectQuestionByProjectKey(projectKey);
+//            System.out.println("---");
+//            for (int i = 1; i <= questionList.size(); i++) {
+//                questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
+//            }
             map.put("question", question);
         } catch (Exception e) {
             e.printStackTrace();
@@ -133,11 +133,11 @@ public class QuestionController {
                 response = Response.createByErrorMessage("执行失败");
             } else {
                 response = Response.createBySuccessMessage("执行完成");
-                ArrayList<Question> questionList = questionService.selectQuestionByProjectKey(projectKey);
-                System.out.println("---");
-                for (int i = 1; i <= questionList.size(); i++) {
-                    questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
-                }
+//                ArrayList<Question> questionList = questionService.selectQuestionByProjectKey(projectKey);
+//                System.out.println("---");
+//                for (int i = 1; i <= questionList.size(); i++) {
+//                    questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
+//                }
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -177,11 +177,11 @@ public class QuestionController {
             questionService.updateQuestionSort(projectKey, formItemId, finalPosition);
             map.put("sort",finalPosition);
             response = Response.createBySuccess("序列修改成功",map);
-            ArrayList<Question> questionList = questionService.selectQuestionByProjectKey(projectKey);
-            System.out.println("---");
-            for (int i = 1; i <= questionList.size(); i++) {
-                questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
-            }
+//            ArrayList<Question> questionList = questionService.selectQuestionByProjectKey(projectKey);
+//            System.out.println("---");
+//            for (int i = 1; i <= questionList.size(); i++) {
+//                questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
+//            }
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
@@ -224,11 +224,11 @@ public class QuestionController {
                     Boolean.parseBoolean(displayType), projectKey, expand);
             System.out.println(questionService.selectQuestionByProjectKeyAndFormItemId(projectKey,formItemId));
             response = Response.createBySuccessMessage("题目修改成功");
-            ArrayList<Question> questionList = questionService.selectQuestionByProjectKey(projectKey);
-            System.out.println("---");
-            for (int i = 1; i <= questionList.size(); i++) {
-                questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
-            }
+//            ArrayList<Question> questionList = questionService.selectQuestionByProjectKey(projectKey);
+//            System.out.println("---");
+//            for (int i = 1; i <= questionList.size(); i++) {
+//                questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
+//            }
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

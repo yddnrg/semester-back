@@ -10,8 +10,8 @@ public class TestPlace {
         SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         System.out.println(df.format(new Date()));
 
-        String s = "123456789";
-        System.out.println(s.substring(1,9));
+        String s = "field102";
+        System.out.println(s.substring(5,8));
 
         String dateString = "2018-08-08 23:47:10";
         DateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
