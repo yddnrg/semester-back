@@ -51,7 +51,7 @@ public class QuestionController {
         boolean showLabel = (boolean) reMap.get("showLabel");
         int span = (int) reMap.get("span");
         String displayType = (String) reMap.get("displayType");
-        int projectKey = (int) reMap.get("projectKey");
+        int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
         String expand = (String) reMap.get("expand");
 //        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
         try {
