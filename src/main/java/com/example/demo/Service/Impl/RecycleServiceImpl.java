@@ -60,4 +60,13 @@ public class RecycleServiceImpl implements RecycleService {
             return null;
         }
     }
+
+    @Override
+    public void createRecycle(Recycle recycle) {
+        try {
+            recycleDao.createRecycle(recycle);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

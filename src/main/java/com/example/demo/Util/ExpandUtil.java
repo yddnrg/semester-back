@@ -35,7 +35,20 @@ public class ExpandUtil {
         return res;
     }
 
+    public static Map<String, Object> getAnswers(String processData) {
+        JSONObject jsonObject = JSONObject.parseObject(processData);
+        Map maps = (Map)JSON.parse(processData);
+        return maps;
+    }
+
     public static void main(String[] args) {
+        String processData = "{field101other: \"wfwafwa\", field102: \"选项一\", field102other: \"\", field101: \"其他\"}";
+
         ExpandUtil.getOptions("{\"options\": [{\"label\": \"选项一\", \"value\": 1}, {\"label\": \"选项二\", \"value\": 2}], \"prepand\": \"\", \"maxlength\": \"23\"}");
+        Map<String, Object> answerMap = ExpandUtil.getAnswers(processData);
+        for (Object map : answerMap.entrySet()){
+            System.out.println(((Map.Entry)map).getKey()+"     " + ((Map.Entry)map).getValue());
+            System.out.println(((Map.Entry)map).getKey().toString().length());
+        }
     }
 }

@@ -1,10 +1,10 @@
 insert into questionnaire values(323,1,'a questionnaire test','user321321',
 1,'2020-9-23','2020-9-28','its a test', 5, false);
--- 主键 问卷编号 试题编号, 试题位置, userid, , 时间, 选了啥
+-- 主键 问卷编号 试题编号, 试题位置, userid, , 时间, 选了啥, other（选择其他）
 
 --问卷回收需要recycle表和question表的数据
 insert into `recycle` values (
-1, 323, 3, 1 , 200, '2001-2-20' ,'选项一'
+1, 323, 3, 1 , 200, '2001-2-20' ,'选项一',''
 );
 
 insert into `recycle` values (
@@ -33,7 +33,7 @@ required, placeholder, regList, showLabel, span, displayType, projectKey,`questi
 [{\"label\": \"选项一\",\"value\": 1}, {\"label\": \"选项二\",\"value\": 2}]}');
 
 insert  into questionnaire values(
-323, 1, '323323232', 'forTest', 'good', '2002-9-9', '2008,9-8','nothing',0);
+324, 1, '323323232', 'forTest', 1, '2002-9-9', '2008,9-8','nothing',0, false);
 
 --user
 insert into user values('200','用户0000001','1qaz2wsx','1932323231@buaa.edu.cn');

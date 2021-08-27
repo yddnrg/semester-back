@@ -20,4 +20,10 @@
     <select id="selectAnswerExcel" resultType="Recycle">
         select * from recycle where questionnaireID = #{questionnaireID} order by userID, questionPosition
     </select>
+    
+    <insert id="createRecycle" parameterType="Recycle" useGeneratedKeys="false" keyProperty="recycleID">
+        insert into recycle (questionnaireID, questionID, questionPosition, userID, answerTime, text, other) values
+        (#{questionnaireID}, #{questionID}, #{questionPosition}, #{userID}, #{answerTime}, #{text}, #{other})
+    </insert>
+
 </mapper>

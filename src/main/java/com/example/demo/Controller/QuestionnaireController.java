@@ -6,6 +6,7 @@ import com.example.demo.Entity.User;
 import com.example.demo.Service.QuestionService;
 import com.example.demo.Service.QuestionnaireService;
 import com.example.demo.Service.UserService;
+import com.example.demo.Util.SecretKeyUtil;
 import com.example.demo.Vo.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -36,7 +37,7 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Questionnaire questionnaire = new Questionnaire();
-        int QuestionnaireType = (int)reMap.get("questionnaireType");
+        int QuestionnaireType = (int) reMap.get("questionnaireType");
         String Title = (String) reMap.get("title");
         String Description = (String) reMap.get("description");
         Map<String, Questionnaire> map = new HashMap<>();
@@ -53,6 +54,7 @@ public class QuestionnaireController {
                 questionnaire.setDescription(Description);
                 questionnaire.setCreationTime(new Date());
                 questionnaire.setShowed(true);
+                questionnaire.setSecretKey(SecretKeyUtil.getSecretKey());
                 System.out.println(questionnaire.getQuestionnaireID());
                 questionnaireService.createQuestionnaire(questionnaire);
 
@@ -71,8 +73,8 @@ public class QuestionnaireController {
     }
 
 
-    @PostMapping("/api/questionnaire_info")
-    public Response questionnaireInfo(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+    @PostMapping("/api/questionnaire_info/{secretKey}")
+    public Response questionnaireInfo(HttpServletRequest request, @RequestBody Map<String, Object> reMap,@PathVariable("secretKey") String secretKey) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Map<String, Questionnaire> map = new HashMap<String, Questionnaire>();
@@ -132,7 +134,7 @@ public class QuestionnaireController {
     @PostMapping("/api/deleteQuestionnaireToBin")
     public Response deleteQuestionnaireToBin(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             if (questionnaireService.deleteQuestionnaireToBin(qid,false) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
@@ -251,7 +253,7 @@ public class QuestionnaireController {
     @PostMapping("/api/copyQuestionnaire")
     public Response copyQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             if (questionnaireService.copyQuestionnaire(qid) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
@@ -270,7 +272,7 @@ public class QuestionnaireController {
     @PostMapping("/api/startQuestionnaire")
     public Response startQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             questionnaireService.updateQuestionnaireStatus(qid,1);
             response = Response.createBySuccessMessage("成功发布问卷");
@@ -284,7 +286,8 @@ public class QuestionnaireController {
     @PostMapping("/api/closeQuestionnaire")
     public Response closeQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+//        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             questionnaireService.updateQuestionnaireStatus(qid,0);
             response = Response.createBySuccessMessage("成功停止问卷");

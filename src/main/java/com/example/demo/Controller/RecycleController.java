@@ -8,14 +8,14 @@ import com.example.demo.Service.RecycleService;
 import com.example.demo.Service.UserService;
 import com.example.demo.Util.ExpandUtil;
 import com.example.demo.Vo.Response;
+import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-
-
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -96,7 +96,7 @@ public class RecycleController {
                 detailList.add(recycleQuestionDetail);
                 answerNumber += 1;
                 if(recycleQuestion.getXData()!=null) {
-                    String[] ss = tem.getText().split("\\s+");
+                    String[] ss = tem.getText().split(",");
                     for(String s : ss) {
                         for(int i=0;i<recycleQuestion.getXData().size();i++) {
                             if(s.equals(recycleQuestion.getXData().get(i))) {
@@ -122,21 +122,62 @@ public class RecycleController {
         return response;
     }
 
+    @SneakyThrows
     @PostMapping("/api/fillQuestionnaire")                          //!!!!!!!!!!!!!!!!!!!!!!!!!
     public Response fillQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
 //        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
-        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
-
+        String temtime = (String) reMap.get("completeTime");
+        Date time = df.parse(temtime);
+        int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
+        String processData = (String) reMap.get("processData");
         try {
-
-            List<Recycle> recycleList = new ArrayList<>();
-            recycleList=recycleService.selectQuestionByQuestionnaireID(questionnaireID);
-            for(Recycle tem : recycleList) {
-                String text = (String) reMap.get("text");
-                recycleService.updateTextByQID(tem.getQuestionID(),text);
+            HttpSession session = request.getSession();
+            Map<String, Object> answerMap = ExpandUtil.getAnswers(processData);
+            String userID = session.getAttribute("uid").toString();
+            Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(projectKey);
+            if(questionnaire.getQuestionnaireType()==1) {
+                ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(projectKey, userID);
+                if(record.size()!=0) {
+                    System.out.println(record.size());
+                    response = Response.createByErrorMessage("您已经填写过该问卷");
+                    return  response;
+                }
             }
-            response = Response.createBySuccessMessage("成功填写问卷");
+            for (Object map : answerMap.entrySet()){
+                Recycle recycle = new Recycle();
+                recycle.setAnswerTime(time);
+                recycle.setQuestionnaireID(projectKey);
+                recycle.setUserID(userID);
+                String other = "";
+                Map.Entry single =  (Map.Entry)map;
+                String s = single.getKey().toString();
+                if(s.charAt(s.length() - 1) == 'r') {
+                    continue;
+                }
+
+                System.out.println(single.getKey()+"     " + single.getValue());
+                if(single.getValue().equals("其他") &&            //若选择选了其他
+                        !(s.charAt(s.length() - 1)=='r')) {
+                    int length = single.getKey().toString().length();
+                    for(Object tem : answerMap.entrySet()) {
+                        Map.Entry singletem = (Map.Entry)tem;
+                        String singletemfield = singletem.getKey().toString();
+                        if((singletemfield.length()==length+5) && (singletemfield.indexOf(single.getKey().toString())==0)) {
+                            other = (String) singletem.getValue();
+                            break;
+                        }
+                    }
+                }
+                int questionPosition = Integer.parseInt(single.getKey().toString().substring(5,8))-100;
+                Question question = questionService.selectQuestionByProjectKeyAndFormItemId(projectKey,questionPosition);
+                recycle.setQuestionPosition(questionPosition);
+                recycle.setQuestionID(question.getQuestionID());
+                recycle.setText((String)single.getValue());
+                recycle.setOther(other);
+                recycleService.createRecycle(recycle);
+            }                       //mark
+            response = Response.createBySuccessMessage("感谢填写");
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
