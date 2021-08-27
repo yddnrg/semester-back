@@ -130,7 +130,6 @@ public class RecycleController {
         int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
 
         try {
-
             List<Recycle> recycleList = new ArrayList<>();
             recycleList=recycleService.selectQuestionByQuestionnaireID(questionnaireID);
             for(Recycle tem : recycleList) {
