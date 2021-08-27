@@ -36,7 +36,8 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Questionnaire questionnaire = new Questionnaire();
-        int QuestionnaireType = Integer.parseInt((String)reMap.get("questionnaireType"));
+//        int QuestionnaireType = Integer.parseInt((String)reMap.get("questionnaireType"));
+        int QuestionnaireType = (int)reMap.get("questionnaireType");
         String Title = (String) reMap.get("title");
         String Description = (String) reMap.get("description");
         Map<String, Questionnaire> map = new HashMap<>();
@@ -132,7 +133,7 @@ public class QuestionnaireController {
     @PostMapping("/api/deleteQuestionnaireToBin")
     public Response deleteQuestionnaireToBin(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             if (questionnaireService.deleteQuestionnaireToBin(qid,false) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
@@ -251,7 +252,7 @@ public class QuestionnaireController {
     @PostMapping("/api/copyQuestionnaire")
     public Response copyQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             if (questionnaireService.copyQuestionnaire(qid) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
@@ -270,7 +271,7 @@ public class QuestionnaireController {
     @PostMapping("/api/startQuestionnaire")
     public Response startQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             questionnaireService.updateQuestionnaireStatus(qid,1);
             response = Response.createBySuccessMessage("成功发布问卷");
@@ -284,7 +285,8 @@ public class QuestionnaireController {
     @PostMapping("/api/closeQuestionnaire")
     public Response closeQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+//        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             questionnaireService.updateQuestionnaireStatus(qid,0);
             response = Response.createBySuccessMessage("成功停止问卷");
