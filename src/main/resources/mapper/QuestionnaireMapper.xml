@@ -3,7 +3,7 @@
 <mapper namespace="com.example.demo.Dao.QuestionnaireDao">
 
 <insert id="createQuestionnaire" parameterType="Questionnaire" useGeneratedKeys="false" keyProperty="questionnaireID">
-    insert into questionnaire (questionnaireID,questionnaireType,title, userName, status, creationTime,description,isShowed)values(#{questionnaireID},#{questionnaireType},#{title},  #{userName}, #{status} ,#{creationTime},#{description},#{isShowed})
+    insert into questionnaire (questionnaireID,questionnaireType,title, userName, status, creationTime,description,isShowed,secretKey)values(#{questionnaireID},#{questionnaireType},#{title},  #{userName}, #{status} ,#{creationTime},#{description},#{isShowed},#{secretKey})
 </insert>
 
     <select id="selectQuestionnaireByQuestionnaireID" resultType="Questionnaire">
