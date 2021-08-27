@@ -25,4 +25,5 @@
         insert into recycle (questionnaireID, questionID, questionPosition, userID, answerTime, text, other) values
         (#{questionnaireID}, #{questionID}, #{questionPosition}, #{userID}, #{answerTime}, #{text}, #{other})
     </insert>
+
 </mapper>

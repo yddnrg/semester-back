@@ -134,11 +134,21 @@ public class RecycleController {
         try {
             HttpSession session = request.getSession();
             Map<String, Object> answerMap = ExpandUtil.getAnswers(processData);
+            String userID = session.getAttribute("uid").toString();
+            Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(projectKey);
+            if(questionnaire.getQuestionnaireType()==1) {
+                ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(projectKey, userID);
+                if(record.size()!=0) {
+                    System.out.println(record.size());
+                    response = Response.createByErrorMessage("您已经填写过该问卷");
+                    return  response;
+                }
+            }
             for (Object map : answerMap.entrySet()){
                 Recycle recycle = new Recycle();
                 recycle.setAnswerTime(time);
                 recycle.setQuestionnaireID(projectKey);
-                recycle.setUserID(session.getAttribute("uid").toString());
+                recycle.setUserID(userID);
                 String other = "";
                 Map.Entry single =  (Map.Entry)map;
                 String s = single.getKey().toString();
