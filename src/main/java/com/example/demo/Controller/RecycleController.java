@@ -81,7 +81,11 @@ public class RecycleController {
                             ||(question.getQuestionType().equals("CHECKBOX"))||(question.getQuestionType().equals("SELECT"));
                     if(type) {      //初始化Data
                         System.out.println(question.getExpand());
-                        ArrayList<String> xData = ExpandUtil.getOptions(question.getExpand());
+                        ArrayList<Map<String, Object>> temXData = ExpandUtil.getOptions(question.getExpand());
+                        ArrayList<String> xData = new ArrayList<>();
+                        for(Map<String, Object> temMap : temXData) {
+                            xData.add((String) temMap.get("label"));
+                        }
                         recycleQuestion.setXData(xData);
                         for(int i=0;i<xData.size();i++) {
                             data.add(0);
@@ -184,6 +188,8 @@ public class RecycleController {
         }
         return response;
     }
+
+
 
     @PostMapping("/api/questionnaire/personal_answer")
     public Response singlePersonAnswer(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
