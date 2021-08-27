@@ -173,11 +173,13 @@ public class RecycleController {
                         }
                     }
                 }
-                int questionPosition = Integer.parseInt(single.getKey().toString().substring(5,8))-100;
+                int questionPosition = Integer.parseInt(single.getKey().toString().substring(5,8));
+                System.out.println(questionPosition);
                 Question question = questionService.selectQuestionByProjectKeyAndFormItemId(projectKey,questionPosition);
                 recycle.setQuestionPosition(questionPosition);
                 recycle.setQuestionID(question.getQuestionID());
-                recycle.setText((String)single.getValue());
+                System.out.println(single.getValue());
+                recycle.setText(single.getValue().toString());
                 recycle.setOther(other);
                 recycleService.createRecycle(recycle);
             }                       //mark
