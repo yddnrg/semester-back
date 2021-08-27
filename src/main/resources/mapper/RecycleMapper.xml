@@ -26,4 +26,8 @@
         (#{questionnaireID}, #{questionID}, #{questionPosition}, #{userID}, #{answerTime}, #{text}, #{other})
     </insert>
 
+    <delete id="deleteRecord">
+        delete from recycle where questionnaireID = #{questionnaireID} and userID = #{userID}
+    </delete>
+
 </mapper>

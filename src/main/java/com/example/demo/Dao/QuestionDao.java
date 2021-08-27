@@ -27,6 +27,8 @@ public interface QuestionDao {
 
     public void updateFormItemID(int questionID,int formItemID);
 
+    public void updateExpand(int questionID, String expand);
+
     public void updateQuestionInformation(String answer, String fillBlankAnswer, int highScore, int lowScore,
                                           int optionNumber, String questionOption, String questionType, String stem,
                                           int formItemId, String label, String defaultValue,

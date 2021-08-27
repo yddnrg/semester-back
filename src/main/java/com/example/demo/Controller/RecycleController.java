@@ -174,11 +174,36 @@ public class RecycleController {
                     }
                 }
                 int questionPosition = Integer.parseInt(single.getKey().toString().substring(5,8));
-                System.out.println(questionPosition);
                 Question question = questionService.selectQuestionByProjectKeyAndFormItemId(projectKey,questionPosition);
+                ArrayList<Map<String, Object>> temXData = ExpandUtil.getOptions(question.getExpand());
+                if(questionnaire.getQuestionnaireType()==2) {
+                    if(!temXData.get(0).get("tot").toString().equals("0")) {
+                        int index = 0;
+                        int effective = 0;
+                        for(Map<String, Object> tem : temXData) {
+                            String[] ss = single.getValue().toString().split(",");
+                            for(String answer : ss) {
+                                if(tem.get("label").toString().equals(answer)) {
+                                    if((int)tem.get("rest")==0) {
+                                        continue;
+                                    } else {
+                                        String newExpand = ExpandUtil.updateRest(temXData, index);
+                                        questionService.updateExpand(question.getQuestionID(), newExpand);
+                                        effective = 1;
+                                    }
+                                    index +=1;
+                                }
+                            }
+                        }
+                        if(effective == 0) {
+                            recycleService.deleteRecord(projectKey, userID);
+                            response = Response.createByErrorMessage("抱歉，人数已满");
+                            return response;
+                        }
+                    }
+                }
                 recycle.setQuestionPosition(questionPosition);
                 recycle.setQuestionID(question.getQuestionID());
-                System.out.println(single.getValue());
                 recycle.setText(single.getValue().toString());
                 recycle.setOther(other);
                 recycleService.createRecycle(recycle);

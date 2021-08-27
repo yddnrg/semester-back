@@ -14,5 +14,3 @@ CREATE TABLE `semester`.`questionnaire` (
 alter table questionnaire change title title varchar(255) character set utf8;
 alter table questionnaire change userName userName varchar(255) character set utf8;
 alter table questionnaire change description description text character set utf8;
-
-

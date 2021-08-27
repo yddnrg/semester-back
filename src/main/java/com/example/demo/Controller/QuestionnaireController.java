@@ -1,8 +1,9 @@
 package com.example.demo.Controller;
-
+import com.example.demo.Entity.Key;
 import com.example.demo.Entity.Question;
 import com.example.demo.Entity.Questionnaire;
 import com.example.demo.Entity.User;
+import com.example.demo.Service.KeyService;
 import com.example.demo.Service.QuestionService;
 import com.example.demo.Service.QuestionnaireService;
 import com.example.demo.Service.UserService;
@@ -29,6 +30,9 @@ public class QuestionnaireController {
     private QuestionService questionService;
 
     @Autowired
+    private KeyService keyService;
+
+    @Autowired
     private UserService userService;
 
 
@@ -37,6 +41,7 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Questionnaire questionnaire = new Questionnaire();
+        Key key=new Key();
         int QuestionnaireType = (int) reMap.get("questionnaireType");
         String Title = (String) reMap.get("title");
         String Description = (String) reMap.get("description");
@@ -56,10 +61,14 @@ public class QuestionnaireController {
                 questionnaire.setShowed(true);
                 System.out.println(questionnaire.getQuestionnaireID());
                 questionnaireService.createQuestionnaire(questionnaire);
-
                 System.out.println("id");
                 qid=questionnaireService.getNowQuestionnaireId(uid);
                 questionnaire.setQuestionnaireID(qid);
+
+                key.setSecretKey("");
+                key.setQuestionnaireID(qid);
+                keyService.createKey(key);
+
                 map.put("Questionnaire", questionnaire);
                 response = Response.createBySuccess("成功创建问卷", map);
 
@@ -274,6 +283,8 @@ public class QuestionnaireController {
         int qid = (int) reMap.get("qid");
         try {
             questionnaireService.updateQuestionnaireStatus(qid,1);
+            String secretKey=SecretKeyUtil.getSecretKey();
+            keyService.updateSecretKey(qid,secretKey);
             response = Response.createBySuccessMessage("成功发布问卷");
         } catch (Exception e) {
             e.printStackTrace();
@@ -308,6 +319,41 @@ public class QuestionnaireController {
             ArrayList<Question> questionArrayList = questionService.selectQuestionByProjectKey(qid);
             map.put("questionList",questionArrayList);
             response = Response.createBySuccess("成功预览问卷", map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/getSecretKeyAndStatusByQuestionnaireID")
+    public Response getSecretKeyByQuestionnaireID(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int qid = (int) reMap.get("qid");
+        Map<String, Object> map = new HashMap<>();
+        try {
+           String secretKey=keyService.selectKeyByQuestionnaireID(qid);
+           map.put("secretKey",secretKey);
+           int status=questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getStatus();
+           map.put("status",status);
+           response=Response.createBySuccess("获取密钥和状态成功",map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/updateSecretKeyByQuestionnaireID")
+    public Response updateSecretKeyByQuestionnaireID(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int qid = (int) reMap.get("qid");
+        Map<String, Object> map = new HashMap<>();
+        try {
+            String secretKey=SecretKeyUtil.getSecretKey();
+            keyService.updateSecretKey(qid,secretKey);
+            map.put("secretKey",secretKey);
+            response=Response.createBySuccess("重置密钥成功",map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

@@ -29,7 +29,7 @@ insert into `recycle` values (
 --目前测试只要保证recycle表中试题编号对应试题的所属问卷编号与recycle表中的问卷编号对应就行
 insert into question (questionType, stem, optionNumber, questionOption, answer, formItemId, label, defaultValue,
 required, placeholder, regList, showLabel, span, displayType, projectKey,`questionSort`, expand) values ('RADIO',
-'11111','4','23231 321312 233','222231',14,'label','2s',0,'222dd3d32','!~@@@@@?',0,12,0,323,65536,'{\"prepand\":\"\",\"maxlength\":\"23\",\"options\":
+'11111','4','23231 321312 233','222231',101,'label','2s',0,'222dd3d32','!~@@@@@?',0,12,0,323,65536,'{\"prepand\":\"\",\"maxlength\":\"23\",\"options\":
 [{\"label\": \"选项一\",\"value\": 1}, {\"label\": \"选项二\",\"value\": 2}]}');
 
 insert  into questionnaire values(
