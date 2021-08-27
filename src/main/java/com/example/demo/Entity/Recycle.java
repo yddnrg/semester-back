@@ -19,4 +19,5 @@ public class Recycle {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private Date answerTime;
     private String text;
+    private String other;
 }
