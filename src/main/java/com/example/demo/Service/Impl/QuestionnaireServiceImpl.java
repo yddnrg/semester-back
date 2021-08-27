@@ -117,5 +117,4 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
         questionnaireDao.updateQuestionnaireStatus(qid,status);
         return true;
     }
-
 }

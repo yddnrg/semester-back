@@ -23,5 +23,4 @@ public class Questionnaire {
     private String description;
     private int recycled;
     private boolean isShowed;
-    private String secretKey;
 }
