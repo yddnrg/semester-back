@@ -54,7 +54,6 @@ public class QuestionnaireController {
                 questionnaire.setDescription(Description);
                 questionnaire.setCreationTime(new Date());
                 questionnaire.setShowed(true);
-                questionnaire.setSecretKey(SecretKeyUtil.getSecretKey());
                 System.out.println(questionnaire.getQuestionnaireID());
                 questionnaireService.createQuestionnaire(questionnaire);
 
@@ -73,8 +72,8 @@ public class QuestionnaireController {
     }
 
 
-    @PostMapping("/api/questionnaire_info/{secretKey}")
-    public Response questionnaireInfo(HttpServletRequest request, @RequestBody Map<String, Object> reMap,@PathVariable("secretKey") String secretKey) {
+    @PostMapping("/api/questionnaire_info")
+    public Response questionnaireInfo(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Map<String, Questionnaire> map = new HashMap<String, Questionnaire>();

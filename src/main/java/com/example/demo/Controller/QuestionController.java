@@ -31,7 +31,6 @@ public class QuestionController {
     public Response createNewQuestion(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;                                       //* not null
         Question question = new Question();
-        System.out.println("0");
         Map<String, Question> map = new HashMap<>();
         String questionType = (String) reMap.get("type");       //*类型
         System.out.println(reMap);
@@ -55,7 +54,6 @@ public class QuestionController {
         String expand = (String) reMap.get("expand");
 //        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
         try {
-            System.out.println("1");
 //            if (QuestionUtil.check(questionType, stem) == false) {
 //                System.out.println("2");
 //                response = Response.createByErrorMessage("未设置必要的信息,如题目类型或者题干");
@@ -88,7 +86,6 @@ public class QuestionController {
 //                System.out.println("8");
 //                question.setFillBlankAnswer(fillBlankAnswer);
 //            }
-            System.out.println("9");
             question.setQuestionType(questionType);
             question.setStem(stem);
             question.setFormItemId(formItemId);
@@ -101,16 +98,12 @@ public class QuestionController {
             question.setSpan(span);
             question.setDisplayType(Boolean.parseBoolean(displayType));
             question.setProjectKey(projectKey);
-            System.out.println("10");
             if (questionService.countQuestionByProjectKey(projectKey) == 0) {
-                System.out.println("11");
                 question.setQuestionSort(sortUtil.getInitialSortPosition());
             } else {
-                System.out.println("12");
                 int biggestSort = questionService.selectBiggestSortByProjectKey(projectKey);
                 question.setQuestionSort(sortUtil.calcSortPosition(biggestSort, 0));
             }
-            System.out.println("13");
             question.setExpand(expand);
             questionService.createNewQuestion(question);
             ArrayList<Question> questionList = questionService.selectQuestionByProjectKey(projectKey);
@@ -157,7 +150,7 @@ public class QuestionController {
     public Response getMaxFormItemId(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
         Response response = null;
         int  projectKey =Integer.parseInt( reMap.get("projectKey"));
-        Integer formItemId = 0;
+        Integer formItemId = 100;
         Map<String, Integer> map = new HashMap<>();
         System.out.println(projectKey);
         try {
