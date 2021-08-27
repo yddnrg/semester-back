@@ -33,7 +33,7 @@ required, placeholder, regList, showLabel, span, displayType, projectKey,`questi
 [{\"label\": \"选项一\",\"value\": 1}, {\"label\": \"选项二\",\"value\": 2}]}');
 
 insert  into questionnaire values(
-323, 1, '323323232', 'forTest', 'good', '2002-9-9', '2008,9-8','nothing',0);
+324, 1, '323323232', 'forTest', 1, '2002-9-9', '2008,9-8','nothing',0, false);
 
 --user
 insert into user values('200','用户0000001','1qaz2wsx','1932323231@buaa.edu.cn');

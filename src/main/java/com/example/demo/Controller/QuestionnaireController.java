@@ -36,7 +36,7 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Questionnaire questionnaire = new Questionnaire();
-        int QuestionnaireType = Integer.parseInt((String)reMap.get("questionnaireType"));
+        int QuestionnaireType = (int) reMap.get("questionnaireType");
         String Title = (String) reMap.get("title");
         String Description = (String) reMap.get("description");
         Map<String, Questionnaire> map = new HashMap<>();
