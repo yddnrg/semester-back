@@ -86,6 +86,15 @@ public class QuestionServiceImpl implements QuestionService {
         }
     }
 
+    @Override
+    public void updateExpand(int questionID, String expand) {
+        try {
+            questionDao.updateExpand(questionID,expand);
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 
     @Override
     public void updateQuestionInformation(String answer, String fillBlankAnswer,

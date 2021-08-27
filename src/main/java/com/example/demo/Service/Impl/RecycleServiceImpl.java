@@ -69,4 +69,13 @@ public class RecycleServiceImpl implements RecycleService {
             e.printStackTrace();
         }
     }
+
+    @Override
+    public void deleteRecord(int questionnaireID, String userID) {
+        try {
+            recycleDao.deleteRecord(questionnaireID, userID);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

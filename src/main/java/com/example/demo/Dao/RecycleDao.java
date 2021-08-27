@@ -20,4 +20,5 @@ public interface RecycleDao {
 
     public void createRecycle(Recycle recycle);
 
+    public void deleteRecord(int questionnaireID, String userID);
 }
