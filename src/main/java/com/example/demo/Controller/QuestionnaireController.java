@@ -134,7 +134,7 @@ public class QuestionnaireController {
     @PostMapping("/api/deleteQuestionnaire")
     public Response deleteQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             if (questionnaireService.deleteQuestionnaire(qid) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
@@ -301,8 +301,12 @@ public class QuestionnaireController {
             else {
                 questionnaireService.updateQuestionnaireStatus(qid, 1);
                 String secretKey = SecretKeyUtil.getSecretKey();
-                keyService.updateSecretKey(qid, secretKey);
-                response = Response.createBySuccessMessage("成功发布问卷");
+                while (keyService.checkKey(secretKey)!=null) {
+                    secretKey=SecretKeyUtil.getSecretKey();
+                }
+                    keyService.updateSecretKey(qid, secretKey);
+                    response = Response.createBySuccessMessage("成功发布问卷");
+
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -322,6 +326,8 @@ public class QuestionnaireController {
             }
             else {
                 questionnaireService.updateQuestionnaireStatus(qid, 0);
+                String secretKey = "";
+                keyService.updateSecretKey(qid, secretKey);
                 response = Response.createBySuccessMessage("成功停止问卷");
             }
         } catch (Exception e) {
@@ -374,6 +380,9 @@ public class QuestionnaireController {
         Map<String, Object> map = new HashMap<>();
         try {
             String secretKey = SecretKeyUtil.getSecretKey();
+            while (keyService.checkKey(secretKey)!=null) {
+                secretKey=SecretKeyUtil.getSecretKey();
+            }
             keyService.updateSecretKey(qid, secretKey);
             map.put("secretKey", secretKey);
             response = Response.createBySuccess("重置密钥成功", map);

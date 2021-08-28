@@ -78,4 +78,23 @@ public class RecycleServiceImpl implements RecycleService {
             e.printStackTrace();
         }
     }
+
+    @Override
+    public Recycle doRecord(int questionnaireID, String userID, int questionID) {
+        try {
+            return recycleDao.doRecord(questionnaireID,userID,questionID);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
+    public void updateTestRecord(String text, int questionnaireID, String userID, int questionID) {
+        try {
+            recycleDao.updateTestRecord(text, questionnaireID,userID,questionID);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

@@ -11,4 +11,6 @@ public interface KeyService {
     public void createKey(Key key);
 
     public int selectQuestionnaireIDByKey(String secretKey);
+
+    public String checkKey(String secretKey);
 }

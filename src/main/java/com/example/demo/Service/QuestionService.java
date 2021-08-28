@@ -1,6 +1,7 @@
 package com.example.demo.Service;
 
 import com.example.demo.Entity.Question;
+import com.example.demo.Entity.Recycle;
 import net.minidev.json.JSONObject;
 
 import java.util.ArrayList;
@@ -35,6 +36,5 @@ public interface QuestionService {
     public Question selectQuestionByProjectKeyAndFormItemId(int projectKey, int formItemId);
 
     public void copyQuestionnaireItem(int oldQid,int newQid);
-
 
 }
