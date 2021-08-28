@@ -38,7 +38,7 @@ public class SessionConfiguration implements WebMvcConfigurer {
         login_free_patterns.add("/api/apply_unlock");
         login_free_patterns.add("/api/visiter/**");
 
-        registry.addInterceptor(loginInterceptor).addPathPatterns("/api/**").excludePathPatterns(login_free_patterns);
+//        registry.addInterceptor(loginInterceptor).addPathPatterns("/api/**").excludePathPatterns(login_free_patterns);
 
     }
 

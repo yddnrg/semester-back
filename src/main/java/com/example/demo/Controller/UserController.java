@@ -84,7 +84,7 @@ public class UserController {
                         response = Response.createBySuccessMessage("用户已登录！");
                     } else {
                         session.setAttribute("uid", user.getUserID());
-                        response = Response.createBySuccessMessage("登陆成功");
+                        response = Response.createBySuccessMessage("登录成功");
                         if(session.getAttribute("uid")==null)
                             System.out.println("1");
                     }
