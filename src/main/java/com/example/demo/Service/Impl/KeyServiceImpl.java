@@ -29,6 +29,8 @@ public class KeyServiceImpl implements KeyService {
 
     @Override
     public int selectQuestionnaireIDByKey(String secretKey) {
+        System.out.println("secretKey");
+        System.out.println(secretKey);
         return keyDao.selectQuestionnaireIDByKey(secretKey);
     }
 }

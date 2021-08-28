@@ -92,7 +92,7 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Map<String, Object> map = new HashMap<String, Object>();
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         System.out.println(qid);
         try {
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
@@ -332,7 +332,7 @@ public class QuestionnaireController {
     }
 
     @PostMapping("/api/previewQuestionnaire")
-    public Response previewQuestionnaire(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
+    public Response previewQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
         Map<String, Object> map = new HashMap<>();
         int qid = Integer.parseInt((String) reMap.get("qid"));
