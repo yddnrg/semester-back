@@ -50,6 +50,8 @@ public class QuestionController {
         String regList = (String) reMap.get("reList");
         boolean showLabel = (boolean) reMap.get("showLabel");
         int span = (int) reMap.get("span");
+        int score = 0;
+        score = (int) reMap.get("score");
         String displayType = (String) reMap.get("displayType");
         int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
         String expand = (String) reMap.get("expand");
@@ -101,6 +103,14 @@ public class QuestionController {
             question.setSpan(span);
             question.setDisplayType(Boolean.parseBoolean(displayType));
             question.setProjectKey(projectKey);
+            question.setScore(score);
+            if(answer!=null && answer.length()!=0) {
+                System.out.println(answer);
+                question.setAnswer(answer);
+            } else {
+                question.setAnswer("");
+            }
+
             System.out.println("10");
             if (questionService.countQuestionByProjectKey(projectKey) == 0) {
                 System.out.println("11");
@@ -219,6 +229,7 @@ public class QuestionController {
         int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
 //        Map<String, Object> tem = (Map<String, Object>) reMap.get("expand");
         String expand = (String) reMap.get("expand");
+        int score = (int) reMap.get("score");
         try {
             if (optionNumber == null) optionNumber = "0";
             if (highScore == null) highScore = "0";
@@ -228,7 +239,7 @@ public class QuestionController {
                     questionType, stem, formItemId, label,
                     defaultValue, required, placeholder, regList,
                     showLabel, span,
-                    Boolean.parseBoolean(displayType), projectKey, expand);
+                    Boolean.parseBoolean(displayType), projectKey, expand, score);
             System.out.println(questionService.selectQuestionByProjectKeyAndFormItemId(projectKey,formItemId));
             response = Response.createBySuccessMessage("题目修改成功");
 //            ArrayList<Question> questionList = questionService.selectQuestionByProjectKey(projectKey);

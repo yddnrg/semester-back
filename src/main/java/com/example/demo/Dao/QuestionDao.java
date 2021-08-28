@@ -33,7 +33,7 @@ public interface QuestionDao {
                                           int optionNumber, String questionOption, String questionType, String stem,
                                           int formItemId, String label, String defaultValue,
                                           boolean required, String placeholder, String regList, boolean showLabel,
-                                          int span, boolean displayType, int projectKey, String expand);
+                                          int span, boolean displayType, int projectKey, String expand, int score);
 
     public ArrayList<Question> selectQuestionByProjectKey(int projectKey);
 

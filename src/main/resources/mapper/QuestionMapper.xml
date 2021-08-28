@@ -5,11 +5,11 @@
         insert into question (answer, fillBlankAnswer, highScore, lowScore,
         optionNumber, questionOption, questionType, stem, formItemId, label,
         defaultValue, required, placeholder, regList, showLabel, span, displayType,
-        projectKey, questionSort, expand)
+        projectKey, questionSort, expand, score)
         values(#{answer}, #{fillBlankAnswer}, #{highScore},#{lowScore},
         #{optionNumber}, #{questionOption}, #{questionType}, #{stem}, #{formItemId}, #{label},
         #{defaultValue}, #{required}, #{placeholder}, #{regList}, #{showLabel}, #{span},
-        #{displayType}, #{projectKey}, #{questionSort}, #{expand})
+        #{displayType}, #{projectKey}, #{questionSort}, #{expand}, #{score})
     </insert>
 
     <delete id="deleteQuestion">
@@ -54,7 +54,7 @@
         questionType = #{questionType}, stem = #{stem}, formItemId = #{formItemId}, label = #{label},
         defaultValue = #{defaultValue}, required = #{required}, placeholder = #{placeholder}, regList = #{regList},
         showLabel = #{showLabel}, span = #{span}, displayType = #{displayType},
-        projectKey = #{projectKey}, expand = #{expand}
+        projectKey = #{projectKey}, expand = #{expand}, score = #{score}
         where projectKey = #{projectKey} and formItemId = #{formItemId}
     </update>
 

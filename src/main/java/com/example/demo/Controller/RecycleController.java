@@ -137,13 +137,17 @@ public class RecycleController {
         int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
         String processData = (String) reMap.get("processData");
         try {
-//            HttpSession session = request.getSession();
-//            String userID = session.getAttribute("uid").toString();
+            String userID= null;
             Map<String, Object> answerMap = ExpandUtil.getAnswers(processData);
-            String userID = (String) reMap.get("userID");
-            if(userID==null || userID.equals("")) {
-                userID = "anonymous"+ SecretKeyUtil.getSecretKey();
+            HttpSession session = request.getSession();
+            if(session.getAttribute("uid")!=null && session.getAttribute("uid").toString().length()!=0) {
+                userID = session.getAttribute("uid").toString();
+            } else {
+                userID = "anonymous-"+ SecretKeyUtil.getSecretKey();
             }
+
+            Map<String, Object> returnMap = new HashMap<>();
+            returnMap.put("userID",userID);
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(projectKey);
             if(questionnaire.getQuestionnaireType()==1 || questionnaire.getQuestionnaireType()==2) {
                 ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(projectKey, userID);
@@ -217,15 +221,13 @@ public class RecycleController {
                 recycle.setOther(other);
                 recycleService.createRecycle(recycle);
             }                       //mark
-            response = Response.createBySuccessMessage("感谢填写");
+            response = Response.createBySuccess("userID",returnMap);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
         }
         return response;
     }
-
-
 
     @PostMapping("/api/questionnaire/personal_answer")
     public Response singlePersonAnswer(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
@@ -298,6 +300,7 @@ public class RecycleController {
                 }
                 personalAnswerList.add(tem.getText());
             }
+            if(!recycles.isEmpty())
             returnList.add(personalAnswerList);
             map.put("excelList",returnList);
             response = Response.createBySuccess("excelList", map);
@@ -330,7 +333,7 @@ public class RecycleController {
                     id+=1;
                     singleInformation.put("id",id);
                     singleInformation.put("userID",userID);
-                    if(userID.charAt(9)=='-'){
+                    if(userID.length()>10 && userID.charAt(9)=='-'){
                         singleInformation.put("name","anonymous");
                     }else {
                         singleInformation.put("name",userService.selectUserByUserID(tem.getUserID()).getUserName());
@@ -339,6 +342,7 @@ public class RecycleController {
                 }
                 time = tem.getAnswerTime();
             }
+            if(!recycleList.isEmpty())
             singleInformation.put("time",df.format(time));
             informationList.add(singleInformation);
             map.put("answerList",informationList);
@@ -364,6 +368,46 @@ public class RecycleController {
                 map.put("answerSituation",true);
             }
             response = Response.createBySuccess("situation",map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    //考试
+    @PostMapping("/api/test_result")
+    public Response testResultQuery(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        String userID = (String) reMap.get("userID");
+        Map<String, Object> map = new HashMap<>();
+        try {
+            int totalScore = 0;
+            int score = 0;
+            int correct = 0;
+            ArrayList<Question> questions = questionService.selectQuestionByProjectKey(questionnaireID);
+            for(Question tem : questions) {
+                totalScore += tem.getScore();
+            }
+            map.put("totalScore", totalScore);
+            List<PersonalAnswer> questionList = new ArrayList<>();
+            ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(questionnaireID,userID);
+            Date time = new Date();
+            for(Recycle tem : record) {
+                time = tem.getAnswerTime();
+                PersonalAnswer question = new PersonalAnswer();
+                question.setId(tem.getQuestionPosition());
+                question.setType(questionService.selectQuestionByQuestionID(tem.getQuestionID()).getQuestionType());
+                question.setTopic(questionService.selectQuestionByQuestionID(tem.getQuestionID()).getLabel());
+                question.setText(tem.getText());
+                questionList.add(question);
+            }
+            map.put("qid",questionnaireID);
+            map.put("id",userID);
+            map.put("time",df.format(time));                                       //目前是最后一题作答时间
+            map.put("questions",questionList);
+            response = Response.createBySuccess("personal",map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

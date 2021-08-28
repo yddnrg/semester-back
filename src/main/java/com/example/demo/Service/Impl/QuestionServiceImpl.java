@@ -101,12 +101,12 @@ public class QuestionServiceImpl implements QuestionService {
                                           int highScore, int lowScore, int optionNumber, String questionOption, String questionType,
                                           String stem, int formItemId, String label, String defaultValue, boolean required,
                                           String placeholder, String regList, boolean showLabel, int span, boolean displayType,
-                                          int projectKey, String expand) {
+                                          int projectKey, String expand, int score) {
         try {
             questionDao.updateQuestionInformation(answer, fillBlankAnswer, highScore, lowScore,
                     optionNumber, questionOption, questionType, stem, formItemId, label,
                     defaultValue, required, placeholder, regList, showLabel, span, displayType,
-                    projectKey, expand);
+                    projectKey, expand, score);
         } catch (Exception e) {
             e.printStackTrace();
         }

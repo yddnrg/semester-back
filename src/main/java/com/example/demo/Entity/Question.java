@@ -29,6 +29,7 @@ public class Question {
     private String regList;
     private boolean showLabel;
     private int span;
+    private int score;
     private boolean displayType;
     private int projectKey;
     private int questionSort;
