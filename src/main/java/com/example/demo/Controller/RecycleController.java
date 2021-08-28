@@ -340,4 +340,25 @@ public class RecycleController {
         }
         return response;
     }
+
+    @PostMapping("/api/answer_record")
+    public Response haveYouDoThisBeFore(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        Map<String, Object> map = new HashMap<>();
+        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        String userID = (String) reMap.get("userID");
+        try {
+            ArrayList<Recycle> recycle = recycleService.selectSinglePersonAnswer(questionnaireID, userID);
+            if(recycle.size()!=0) {
+                map.put("answerSituation",false);
+            } else {
+                map.put("answerSituation",true);
+            }
+            response = Response.createBySuccess("situation",map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
 }
