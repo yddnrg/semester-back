@@ -7,6 +7,7 @@ import com.example.demo.Service.QuestionnaireService;
 import com.example.demo.Service.RecycleService;
 import com.example.demo.Service.UserService;
 import com.example.demo.Util.ExpandUtil;
+import com.example.demo.Util.SecretKeyUtil;
 import com.example.demo.Vo.Response;
 import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -136,9 +137,13 @@ public class RecycleController {
         int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
         String processData = (String) reMap.get("processData");
         try {
-            HttpSession session = request.getSession();
+//            HttpSession session = request.getSession();
+//            String userID = session.getAttribute("uid").toString();
             Map<String, Object> answerMap = ExpandUtil.getAnswers(processData);
-            String userID = session.getAttribute("uid").toString();
+            String userID = (String) reMap.get("userID");
+            if(userID==null || userID.equals("")) {
+                userID = "anonymous"+ SecretKeyUtil.getSecretKey();
+            }
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(projectKey);
             if(questionnaire.getQuestionnaireType()==1 || questionnaire.getQuestionnaireType()==2) {
                 ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(projectKey, userID);
@@ -303,7 +308,7 @@ public class RecycleController {
         return response;
     }
 
-    @PostMapping("/api/questionnaire/answerlist")
+    @PostMapping("/api/questionnaire/answerlist")           //mark userName
     public Response answerList(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response =null;
         Map<String, Object> map = new HashMap<>();
@@ -325,7 +330,11 @@ public class RecycleController {
                     id+=1;
                     singleInformation.put("id",id);
                     singleInformation.put("userID",userID);
-                    singleInformation.put("name",userService.selectUserByUserID(tem.getUserID()).getUserName());
+                    if(userID.charAt(9)=='-'){
+                        singleInformation.put("name","anonymous");
+                    }else {
+                        singleInformation.put("name",userService.selectUserByUserID(tem.getUserID()).getUserName());
+                    }
                     singleInformation.put("time",df.format(time));
                 }
                 time = tem.getAnswerTime();
