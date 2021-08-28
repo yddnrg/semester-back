@@ -154,7 +154,7 @@ public class RecycleController {
                 ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(projectKey, userID);
                 if(record.size()!=0) {
                     System.out.println(record.size());
-                    response = Response.createByErrorMessage("您已经填写过该问卷");
+                    response = Response.createByErrorMessage("您已经填写过该问卷");          //mark
                     return  response;
                 }
             }
@@ -185,34 +185,38 @@ public class RecycleController {
                 }
                 int questionPosition = Integer.parseInt(single.getKey().toString().substring(5,8));
                 Question question = questionService.selectQuestionByProjectKeyAndFormItemId(projectKey,questionPosition);
-                ArrayList<Map<String, Object>> temXData = ExpandUtil.getOptions(question.getExpand()); //问题的选项
-                if(questionnaire.getQuestionnaireType()==2) {
-                    if(!temXData.get(0).get("tot").toString().equals("0")) {
-                        int index = 0;
-                        int effective = 0;
+                boolean type = (question.getQuestionType().equals("RADIO"))
+                        ||(question.getQuestionType().equals("CHECKBOX"))||(question.getQuestionType().equals("SELECT"));
+                if(type) {
+                    ArrayList<Map<String, Object>> temXData = ExpandUtil.getOptions(question.getExpand()); //问题的选项
+                    if(questionnaire.getQuestionnaireType()==2) {
+                        if(!temXData.get(0).get("tot").toString().equals("0")) {
+                            int index = 0;
+                            int effective = 0;
 //                        for(Map<String, Object> tem : temXData) {           //问题的各个选项
 //                            System.out.println(tem.get("label"));
 //                        }
-                        for(Map<String, Object> tem : temXData) {
-                            String[] ss = single.getValue().toString().split(",");
-                            for(String answer : ss) {
-                                if(tem.get("label").toString().equals(answer)) {
-                                    if((int)tem.get("rest")!=0) {
-                                        System.out.println("mark"+tem.get("label")+"   "+tem.get("rest")+"     "+index);
-                                        String newExpand = ExpandUtil.updateRest(temXData, index);
-                                        questionService.updateExpand(question.getQuestionID(), newExpand);
-                                        effective = 1;
-                                    }
+                            for(Map<String, Object> tem : temXData) {
+                                String[] ss = single.getValue().toString().split(",");
+                                for(String answer : ss) {
+                                    if(tem.get("label").toString().equals(answer)) {
+                                        if((int)tem.get("rest")!=0) {
+                                            System.out.println("mark"+tem.get("label")+"   "+tem.get("rest")+"     "+index);
+                                            String newExpand = ExpandUtil.updateRest(temXData, index);
+                                            questionService.updateExpand(question.getQuestionID(), newExpand);
+                                            effective = 1;
+                                        }
 
-                                }System.out.println("tem-label:"+tem.get("label").toString()+"answer:"+answer+"    "+index);
+                                    }System.out.println("tem-label:"+tem.get("label").toString()+"answer:"+answer+"    "+index);
+                                }
+
+                                index += 1;
                             }
-
-                            index += 1;
-                        }
-                        if(effective == 0) {
-                            recycleService.deleteRecord(projectKey, userID);
-                            response = Response.createByErrorMessage("抱歉，人数已满");
-                            return response;
+                            if(effective == 0) {
+                                recycleService.deleteRecord(projectKey, userID);
+                                response = Response.createByErrorMessage("抱歉，人数已满");
+                                return response;
+                            }
                         }
                     }
                 }
@@ -220,7 +224,13 @@ public class RecycleController {
                 recycle.setQuestionID(question.getQuestionID());
                 recycle.setText(single.getValue().toString());
                 recycle.setOther(other);
-                recycleService.createRecycle(recycle);
+                if(questionnaire.getQuestionnaireType()==3 &&
+                        recycleService.doRecord(projectKey, userID, question.getQuestionID())!=null) {
+                    recycleService.updateTestRecord(single.getValue().toString(),projectKey,userID, question.getQuestionID());
+                } else {
+                    recycleService.createRecycle(recycle);
+                }
+
             }                       //mark
             response = Response.createBySuccess("userID",returnMap);
         } catch (Exception e) {

@@ -30,4 +30,13 @@
         delete from recycle where questionnaireID = #{questionnaireID} and userID = #{userID}
     </delete>
 
+    <select id="doRecord" resultType="Recycle">
+        select * from recycle where questionnaireID = #{questionnaireID} and userID = #{userID} and questionID = #{questionID}
+    </select>
+
+    <update id="updateTestRecord">
+        update recycle set text = #{text} where
+        questionnaireID = #{questionnaireID} and userID = #{userID} and questionID = #{questionID}
+    </update>
+
 </mapper>

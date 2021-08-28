@@ -18,4 +18,9 @@ public interface RecycleService {
     public void createRecycle(Recycle recycle);
 
     public void deleteRecord(int questionnaireID, String userID);
+
+    public Recycle doRecord(int questionnaireID, String userID, int questionID);
+
+    public void updateTestRecord(String text, int questionnaireID, String userID, int questionID);
+
 }

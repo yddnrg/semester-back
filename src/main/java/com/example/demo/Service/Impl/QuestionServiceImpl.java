@@ -2,6 +2,7 @@ package com.example.demo.Service.Impl;
 
 import com.example.demo.Dao.QuestionDao;
 import com.example.demo.Entity.Question;
+import com.example.demo.Entity.Recycle;
 import com.example.demo.Service.QuestionService;
 import net.minidev.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -161,4 +162,5 @@ public class QuestionServiceImpl implements QuestionService {
             questionDao.createNewQuestion(newQuestion);
         }
     }
+
 }
