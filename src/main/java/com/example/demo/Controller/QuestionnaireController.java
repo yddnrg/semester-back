@@ -181,12 +181,13 @@ public class QuestionnaireController {
         try {
             String userID = (String) request.getSession().getAttribute("uid");
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByKeyWord(keyword,userID);
+            ArrayList<Questionnaire> list=new ArrayList<>();
             for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==false){
-                    questionnaireArrayList.remove(i);
+                if(questionnaireArrayList.get(i).isShowed()==true){
+                    list.add(questionnaireArrayList.get(i));
                 }
             }
-            map.put("questionnaireList", questionnaireArrayList);
+            map.put("questionnaireList", list);
             response = Response.createBySuccess("成功查询问卷列表", map);
         } catch (Exception e) {
             e.printStackTrace();
@@ -202,12 +203,13 @@ public class QuestionnaireController {
         String userName = reMap.get("userName");
         try {
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByUserName(userName);
+            ArrayList<Questionnaire> list=new ArrayList<>();
             for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==false){
-                    questionnaireArrayList.remove(i);
+                if(questionnaireArrayList.get(i).isShowed()==true){
+                    list.add(questionnaireArrayList.get(i));
                 }
             }
-            map.put("questionnaireList", questionnaireArrayList);
+            map.put("questionnaireList", list);
             response = Response.createBySuccess("成功查询个人问卷列表", map);
         } catch (Exception e) {
             e.printStackTrace();
@@ -223,12 +225,13 @@ public class QuestionnaireController {
         try {
             String userID = (String) request.getSession().getAttribute("uid");
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByRecycled(userID);
+            ArrayList<Questionnaire> list=new ArrayList<>();
             for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==false){
-                    questionnaireArrayList.remove(i);
+                if(questionnaireArrayList.get(i).isShowed()==true){
+                    list.add(questionnaireArrayList.get(i));
                 }
             }
-            map.put("questionnaireList", questionnaireArrayList);
+            map.put("questionnaireList", list);
             response = Response.createBySuccess("排序成功", map);
         } catch (Exception e) {
             e.printStackTrace();
@@ -244,12 +247,13 @@ public class QuestionnaireController {
         try {
             String userID = (String) request.getSession().getAttribute("uid");
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByCreationTime(userID);
+            ArrayList<Questionnaire> list=new ArrayList<>();
             for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==false){
-                    questionnaireArrayList.remove(i);
+                if(questionnaireArrayList.get(i).isShowed()==true){
+                   list.add(questionnaireArrayList.get(i));
                 }
             }
-            map.put("questionnaireList", questionnaireArrayList);
+            map.put("questionnaireList", list);
             response = Response.createBySuccess("排序成功", map);
         } catch (Exception e) {
             e.printStackTrace();
@@ -282,10 +286,15 @@ public class QuestionnaireController {
         Response response = null;
         int qid = (int) reMap.get("qid");
         try {
-            questionnaireService.updateQuestionnaireStatus(qid,1);
-            String secretKey=SecretKeyUtil.getSecretKey();
-            keyService.updateSecretKey(qid,secretKey);
-            response = Response.createBySuccessMessage("成功发布问卷");
+            if(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getStatus()==1){
+                response = Response.createByErrorMessage("问卷已发布");
+            }
+            else {
+                questionnaireService.updateQuestionnaireStatus(qid, 1);
+                String secretKey = SecretKeyUtil.getSecretKey();
+                keyService.updateSecretKey(qid, secretKey);
+                response = Response.createBySuccessMessage("成功发布问卷");
+            }
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
@@ -299,8 +308,13 @@ public class QuestionnaireController {
 //        int qid = Integer.parseInt((String) reMap.get("qid"));
         int qid = (int) reMap.get("qid");
         try {
-            questionnaireService.updateQuestionnaireStatus(qid,0);
-            response = Response.createBySuccessMessage("成功停止问卷");
+            if(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getStatus()==0){
+                response = Response.createByErrorMessage("问卷已停止");
+            }
+            else {
+                questionnaireService.updateQuestionnaireStatus(qid, 0);
+                response = Response.createBySuccessMessage("成功停止问卷");
+            }
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
@@ -354,6 +368,28 @@ public class QuestionnaireController {
             keyService.updateSecretKey(qid,secretKey);
             map.put("secretKey",secretKey);
             response=Response.createBySuccess("重置密钥成功",map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @GetMapping("/api/questionnaireListInBin")
+    public Response questionnaireListInBin(HttpServletRequest request) {
+        Response response = null;
+        Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
+        String userName = (String) request.getSession().getAttribute("uid");
+        try {
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByUserName(userName);
+            ArrayList<Questionnaire> list=new ArrayList<>();
+            for(int i=0;i<questionnaireArrayList.size();i++){
+                if(questionnaireArrayList.get(i).isShowed()==false){
+                    list.add(questionnaireArrayList.get(i));
+                }
+            }
+            map.put("questionnaireList", list);
+            response = Response.createBySuccess("成功查询个人回收站问卷列表", map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
