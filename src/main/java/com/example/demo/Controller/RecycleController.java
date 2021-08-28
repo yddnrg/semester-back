@@ -140,7 +140,7 @@ public class RecycleController {
             Map<String, Object> answerMap = ExpandUtil.getAnswers(processData);
             String userID = session.getAttribute("uid").toString();
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(projectKey);
-            if(questionnaire.getQuestionnaireType()==1) {
+            if(questionnaire.getQuestionnaireType()==1 || questionnaire.getQuestionnaireType()==2) {
                 ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(projectKey, userID);
                 if(record.size()!=0) {
                     System.out.println(record.size());
@@ -148,7 +148,7 @@ public class RecycleController {
                     return  response;
                 }
             }
-            for (Object map : answerMap.entrySet()){
+            for (Object map : answerMap.entrySet()){                                 //所有题目的作答情况
                 Recycle recycle = new Recycle();
                 recycle.setAnswerTime(time);
                 recycle.setQuestionnaireID(projectKey);
@@ -175,25 +175,29 @@ public class RecycleController {
                 }
                 int questionPosition = Integer.parseInt(single.getKey().toString().substring(5,8));
                 Question question = questionService.selectQuestionByProjectKeyAndFormItemId(projectKey,questionPosition);
-                ArrayList<Map<String, Object>> temXData = ExpandUtil.getOptions(question.getExpand());
+                ArrayList<Map<String, Object>> temXData = ExpandUtil.getOptions(question.getExpand()); //问题的选项
                 if(questionnaire.getQuestionnaireType()==2) {
                     if(!temXData.get(0).get("tot").toString().equals("0")) {
                         int index = 0;
                         int effective = 0;
+//                        for(Map<String, Object> tem : temXData) {           //问题的各个选项
+//                            System.out.println(tem.get("label"));
+//                        }
                         for(Map<String, Object> tem : temXData) {
                             String[] ss = single.getValue().toString().split(",");
                             for(String answer : ss) {
                                 if(tem.get("label").toString().equals(answer)) {
-                                    if((int)tem.get("rest")==0) {
-                                        continue;
-                                    } else {
+                                    if((int)tem.get("rest")!=0) {
+                                        System.out.println("mark"+tem.get("label")+"   "+tem.get("rest")+"     "+index);
                                         String newExpand = ExpandUtil.updateRest(temXData, index);
                                         questionService.updateExpand(question.getQuestionID(), newExpand);
                                         effective = 1;
                                     }
-                                    index +=1;
-                                }
+
+                                }System.out.println("tem-label:"+tem.get("label").toString()+"answer:"+answer+"    "+index);
                             }
+
+                            index += 1;
                         }
                         if(effective == 0) {
                             recycleService.deleteRecord(projectKey, userID);
@@ -330,6 +334,27 @@ public class RecycleController {
             informationList.add(singleInformation);
             map.put("answerList",informationList);
             response = Response.createBySuccess("answerList",map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/answer_record")
+    public Response haveYouDoThisBeFore(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        Map<String, Object> map = new HashMap<>();
+        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        String userID = (String) reMap.get("userID");
+        try {
+            ArrayList<Recycle> recycle = recycleService.selectSinglePersonAnswer(questionnaireID, userID);
+            if(recycle.size()!=0) {
+                map.put("answerSituation",false);
+            } else {
+                map.put("answerSituation",true);
+            }
+            response = Response.createBySuccess("situation",map);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
