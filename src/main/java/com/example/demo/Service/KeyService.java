@@ -9,4 +9,6 @@ public interface KeyService {
     public boolean updateSecretKey(int qid, String secretKey);
 
     public void createKey(Key key);
+
+    public int selectQuestionnaireIDByKey(String secretKey);
 }
