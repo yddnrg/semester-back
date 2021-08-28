@@ -134,7 +134,7 @@ public class QuestionnaireController {
     @PostMapping("/api/deleteQuestionnaire")
     public Response deleteQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         try {
             if (questionnaireService.deleteQuestionnaire(qid) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
