@@ -55,6 +55,7 @@ public class QuestionnaireController {
                 questionnaire.setTitle(Title);
                 questionnaire.setUserName(uid);
                 questionnaire.setStatus(0);
+                questionnaire.setOnlyOnce(false);
                 questionnaire.setDescription(Description);
                 questionnaire.setCreationTime(new Date());
                 questionnaire.setShowed(true);
@@ -120,10 +121,27 @@ public class QuestionnaireController {
         try {
             String Title = (String) reMap.get("title");
             String Description = (String) reMap.get("description");
+
             System.out.println();
             questionnaireService.updateQuestionnaireTitle(qid, Title);
             questionnaireService.updateQuestionnaireDescription(qid, Description);
+
             response = Response.createBySuccessMessage("成功修改信息");
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("api/change_onlyOnce")
+    public Response updateOnlyOnce(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int qid = Integer.parseInt((String) reMap.get("qid"));
+        boolean onlyOnce = (boolean) reMap.get("onlyOnce");
+        try{
+            questionnaireService.updateQuestionnaireOnlyOnce(qid, onlyOnce);
+            response = Response.createBySuccessMessage("成功修改问卷最大填写次数");
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

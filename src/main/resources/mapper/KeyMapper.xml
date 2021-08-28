@@ -10,7 +10,7 @@
 </update>
 
 <insert id="createKey" parameterType="Key">
-insert into skey values(#{questionnaireID},#{secretKey})
+insert into skey (questionnaireID, secretKey) values(#{questionnaireID},#{secretKey})
 </insert>
     <select id="selectQuestionnaireIDByKey" resultType="Integer">
         select questionnaireID from skey where secretKey = #{secretKey}
