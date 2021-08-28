@@ -140,7 +140,7 @@ public class RecycleController {
             Map<String, Object> answerMap = ExpandUtil.getAnswers(processData);
             String userID = session.getAttribute("uid").toString();
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(projectKey);
-            if(questionnaire.getQuestionnaireType()==1) {
+            if(questionnaire.getQuestionnaireType()==1 || questionnaire.getQuestionnaireType()==2) {
                 ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(projectKey, userID);
                 if(record.size()!=0) {
                     System.out.println(record.size());
