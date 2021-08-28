@@ -293,7 +293,7 @@ public class QuestionnaireController {
     @PostMapping("/api/startQuestionnaire")
     public Response startQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = (int) reMap.get("qid");
+        int qid = (int) reMap.get("qid");;
         try {
             if(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getStatus()==1){
                 response = Response.createByErrorMessage("问卷已发布");
@@ -352,7 +352,7 @@ public class QuestionnaireController {
     @PostMapping("/api/getSecretKeyAndStatusByQuestionnaireID")
     public Response getSecretKeyByQuestionnaireID(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = (int) reMap.get("qid");
+        int qid = Integer.parseInt((String) reMap.get("qid"));
         Map<String, Object> map = new HashMap<>();
         try {
             String secretKey = keyService.selectKeyByQuestionnaireID(qid);
@@ -370,7 +370,7 @@ public class QuestionnaireController {
     @PostMapping("/api/updateSecretKeyByQuestionnaireID")
     public Response updateSecretKeyByQuestionnaireID(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = (int) reMap.get("qid");
+        int qid = Integer.parseInt((String) reMap.get("qid"));
         Map<String, Object> map = new HashMap<>();
         try {
             String secretKey = SecretKeyUtil.getSecretKey();
@@ -443,7 +443,7 @@ public class QuestionnaireController {
     @PostMapping("/api/recoverQuestionnaire")
     public Response recoverQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = (int) reMap.get("qid");
+        int qid = Integer.parseInt((String) reMap.get("qid"));
         try {
             if (questionnaireService.deleteQuestionnaireToBin(qid,true) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
