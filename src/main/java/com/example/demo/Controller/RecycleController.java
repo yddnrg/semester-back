@@ -7,6 +7,7 @@ import com.example.demo.Service.QuestionnaireService;
 import com.example.demo.Service.RecycleService;
 import com.example.demo.Service.UserService;
 import com.example.demo.Util.ExpandUtil;
+import com.example.demo.Util.JudgeUtil;
 import com.example.demo.Util.SecretKeyUtil;
 import com.example.demo.Vo.Response;
 import lombok.SneakyThrows;
@@ -391,22 +392,37 @@ public class RecycleController {
                 totalScore += tem.getScore();
             }
             map.put("totalScore", totalScore);
-            List<PersonalAnswer> questionList = new ArrayList<>();
+            List<PersonalTestAnswer> questionList = new ArrayList<>();
             ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(questionnaireID,userID);
             Date time = new Date();
             for(Recycle tem : record) {
                 time = tem.getAnswerTime();
-                PersonalAnswer question = new PersonalAnswer();
+                PersonalTestAnswer question = new PersonalTestAnswer();
+                String questionType = questionService.selectQuestionByQuestionID(tem.getQuestionID()).getQuestionType();
+                String topic = questionService.selectQuestionByQuestionID(tem.getQuestionID()).getLabel();
+                String answer = questionService.selectQuestionByQuestionID(tem.getQuestionID()).getAnswer();
+                int questionScore = questionService.selectQuestionByQuestionID(tem.getQuestionID()).getScore();
+                boolean required = questionService.selectQuestionByQuestionID(tem.getQuestionID()).isRequired();
                 question.setId(tem.getQuestionPosition());
-                question.setType(questionService.selectQuestionByQuestionID(tem.getQuestionID()).getQuestionType());
-                question.setTopic(questionService.selectQuestionByQuestionID(tem.getQuestionID()).getLabel());
+                question.setType(questionType);
+                question.setTopic(topic);
                 question.setText(tem.getText());
+                question.setAnswer(answer);
+                question.setScore(questionScore);
+                question.setRequired(required);
+                if(JudgeUtil.judge(questionType, answer, tem.getText())) {
+                    System.out.println(question.getId());
+                    score += questionScore;
+                    correct +=1;
+                }
                 questionList.add(question);
             }
             map.put("qid",questionnaireID);
             map.put("id",userID);
             map.put("time",df.format(time));                                       //目前是最后一题作答时间
             map.put("questions",questionList);
+            map.put("score", score);
+            map.put("correct", correct);
             response = Response.createBySuccess("personal",map);
         } catch (Exception e) {
             e.printStackTrace();

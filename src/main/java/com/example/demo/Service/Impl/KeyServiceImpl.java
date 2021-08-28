@@ -26,4 +26,9 @@ public class KeyServiceImpl implements KeyService {
     public void createKey(Key key) {
         keyDao.createKey(key);
     }
+
+    @Override
+    public int selectQuestionnaireIDByKey(String secretKey) {
+        return keyDao.selectQuestionnaireIDByKey(secretKey);
+    }
 }

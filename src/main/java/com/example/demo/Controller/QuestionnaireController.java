@@ -457,4 +457,20 @@ public class QuestionnaireController {
         }
         return response;
     }
+
+    @PostMapping("/api/decode")
+    public Response decode(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        String secretKey=(String)reMap.get("secretKey");
+        Map<String, Integer> map = new HashMap<>();
+        try {
+            int qid= keyService.selectQuestionnaireIDByKey(secretKey);
+            map.put("qid", qid);
+            response = Response.createBySuccess("解密成功", map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
 }
