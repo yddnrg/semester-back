@@ -378,7 +378,7 @@ public class RecycleController {
     public Response haveYouDoThisBeFore(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
         Map<String, Object> map = new HashMap<>();
-        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        int questionnaireID = (int) reMap.get("questionnaireID");
         String userID = (String) reMap.get("userID");
         try {
             ArrayList<Recycle> recycle = recycleService.selectSinglePersonAnswer(questionnaireID, userID);

@@ -4,7 +4,7 @@ questionnaireID int not null,
 questionID int not null,
 questionPosition int not null,
 userID varchar(225) not null,
-answerTime DATE,
+answerTime DATETIME,
 other varchar(255),
 text varchar(255)
 );
