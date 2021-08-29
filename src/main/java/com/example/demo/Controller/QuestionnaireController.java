@@ -51,33 +51,39 @@ public class QuestionnaireController {
                 response = Response.createByErrorMessage("未设置标题");
             } else {
                 String uid = (String) request.getSession().getAttribute("uid");
-                questionnaire.setQuestionnaireType(QuestionnaireType);
-                questionnaire.setTitle(Title);
-                questionnaire.setUserName(uid);
-                questionnaire.setStatus(0);
-                questionnaire.setOnlyOnce(false);
-                questionnaire.setDescription(Description);
-                questionnaire.setCreationTime(new Date());
-                questionnaire.setShowed(true);
-                System.out.println(questionnaire.getQuestionnaireID());
-                questionnaireService.createQuestionnaire(questionnaire);
-                System.out.println("id");
-                qid = questionnaireService.getNowQuestionnaireId(uid);
-                questionnaire.setQuestionnaireID(qid);
+                if(QuestionnaireType==0) {
+                    questionnaire.setQuestionnaireType(QuestionnaireType);
+                    questionnaire.setTitle(Title);
+                    questionnaire.setUserName(uid);
+                    questionnaire.setStatus(0);
+                    questionnaire.setOnlyOnce(false);
+                    questionnaire.setDescription(Description);
+                    questionnaire.setCreationTime(new Date());
+                    questionnaire.setShowed(true);
+                    System.out.println(questionnaire.getQuestionnaireID());
+                    questionnaireService.createQuestionnaire(questionnaire);
+                    System.out.println("id");
+                    qid = questionnaireService.getNowQuestionnaireId(uid);
+                    questionnaire.setQuestionnaireID(qid);
 
-                Key key = new Key();
-                key.setSecretKey("");
-                key.setQuestionnaireID(qid);
-                keyService.createKey(key);
+                    Key key = new Key();
+                    key.setSecretKey("");
+                    key.setQuestionnaireID(qid);
+                    keyService.createKey(key);
 
-                QuestionnaireSettings questionnaireSettings = new QuestionnaireSettings();
-                questionnaireSettings.setQuestionnaireID(qid);
-                questionnaireSettings.setMaxNum(0);
-                questionnaireSettings.setEndDate(null);
-                questionnaireSettings.setStartDate(null);
-                settingsService.createSettings(questionnaireSettings);
+                    QuestionnaireSettings questionnaireSettings = new QuestionnaireSettings();
+                    questionnaireSettings.setQuestionnaireID(qid);
+                    questionnaireSettings.setMaxNum(0);
+                    questionnaireSettings.setEndDate(null);
+                    questionnaireSettings.setStartDate(null);
+                    settingsService.createSettings(questionnaireSettings);
 
-                map.put("Questionnaire", questionnaire);
+                    map.put("Questionnaire", questionnaire);
+                }else {
+                    qid=questionnaireService.getNowQuestionnaireId(uid);
+                   questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
+                    map.put("Questionnaire", questionnaire);
+                }
                 response = Response.createBySuccess("成功创建问卷", map);
 
             }
