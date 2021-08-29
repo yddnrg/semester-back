@@ -33,6 +33,9 @@ public class QuestionnaireController {
     @Autowired
     private SettingsService settingsService;
 
+    @Autowired
+    private RecycleService recycleService;
+
     SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
     @PostMapping("/api/createQuestionnaire")
@@ -270,14 +273,27 @@ public class QuestionnaireController {
     @GetMapping("/api/sortQuestionnaireByCreationTime")
     public Response sortQuestionnaireByCreationTime(HttpServletRequest request) {
         Response response = null;
-        Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
+        Map<String, ArrayList<ReturnQuestionnaire>> map = new HashMap<>();
         try {
             String userID = (String) request.getSession().getAttribute("uid");
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByCreationTime(userID);
-            ArrayList<Questionnaire> list=new ArrayList<>();
+            ArrayList<ReturnQuestionnaire> list=new ArrayList<>();
             for(int i=0;i<questionnaireArrayList.size();i++){
                 if(questionnaireArrayList.get(i).isShowed()==true){
-                   list.add(questionnaireArrayList.get(i));
+                    Questionnaire questionnaire = questionnaireArrayList.get((i));
+                    ReturnQuestionnaire returnQuestionnaire = new ReturnQuestionnaire();
+                    returnQuestionnaire.setQuestionnaireID(questionnaire.getQuestionnaireID());
+                    returnQuestionnaire.setQuestionnaireType(questionnaire.getQuestionnaireType());
+                    returnQuestionnaire.setCreationTime(questionnaire.getCreationTime());
+                    returnQuestionnaire.setDescription(questionnaire.getDescription());
+                    returnQuestionnaire.setRecycled(questionnaire.getRecycled());
+                    returnQuestionnaire.setReleaseTime(questionnaire.getReleaseTime());
+                    returnQuestionnaire.setUserName(questionnaire.getUserName());
+                    returnQuestionnaire.setStatus(questionnaire.getStatus());
+                    returnQuestionnaire.setShowed(questionnaire.isShowed());
+                    returnQuestionnaire.setTitle(questionnaire.getTitle());
+                    returnQuestionnaire.setNumber(recycleService.peopleNumber(questionnaire.getQuestionnaireID()));
+                    list.add(returnQuestionnaire);
                 }
             }
             map.put("questionnaireList", list);
