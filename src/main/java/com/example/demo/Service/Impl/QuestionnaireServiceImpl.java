@@ -62,8 +62,8 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     }
 
     @Override
-    public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword,String userID) {
-        return questionnaireDao.selectQuestionnaireByKeyWord(keyword,userID);
+    public ArrayList<Questionnaire> selectQuestionnaireByKeyWord(String keyword, String userID) {
+        return questionnaireDao.selectQuestionnaireByKeyWord(keyword, userID);
     }
 
     @Override
@@ -72,16 +72,27 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
     }
 
     @Override
-    public boolean copyQuestionnaire(int qid) {
-        Questionnaire questionnaire;
-        questionnaire = questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
-        if (questionnaire == null) {
+    public boolean copyQuestionnaire(int qid, String uid) {
+        Questionnaire oldQuestionnaire;
+        oldQuestionnaire = questionnaireDao.selectQuestionnaireByQuestionnaireID(qid);
+        if (oldQuestionnaire == null) {
             return false;
         }
-        questionnaireDao.copyQuestionnaire(qid);
-        for(int i=0;i<100;i++);
+        Questionnaire questionnaire = new Questionnaire();
+        questionnaire.setQuestionnaireType(oldQuestionnaire.getQuestionnaireType());
+        questionnaire.setTitle(oldQuestionnaire.getTitle());
+        questionnaire.setUserName(uid);
+        questionnaire.setStatus(0);
+        questionnaire.setOnlyOnce(oldQuestionnaire.isOnlyOnce());
+        questionnaire.setDescription(oldQuestionnaire.getDescription());
+        questionnaire.setCreationTime(new Date());
+        questionnaire.setShowed(true);
 
-        questionService.copyQuestionnaireItem(qid,getNowQuestionnaireId(questionnaire.getUserName()));
+        questionnaireDao.createQuestionnaire(questionnaire);
+        for (int i = 0; i < 100; i++) ;
+
+        System.out.println(getNowQuestionnaireId(uid));
+        questionService.copyQuestionnaireItem(qid, getNowQuestionnaireId(uid));
         return true;
     }
 
@@ -102,31 +113,31 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
         if (questionnaire == null) {
             return false;
         }
-        questionnaireDao.deleteQuestionnaireToBin(qid,isShowed);
+        questionnaireDao.deleteQuestionnaireToBin(qid, isShowed);
         return true;
     }
 
     @Override
     public boolean emptyBin(String userID, boolean isShowed) {
-        questionnaireDao.emptyBin(userID,isShowed);
+        questionnaireDao.emptyBin(userID, isShowed);
         return true;
     }
 
     @Override
     public boolean updateQuestionnaireStatus(int qid, int status) {
-        questionnaireDao.updateQuestionnaireStatus(qid,status);
+        questionnaireDao.updateQuestionnaireStatus(qid, status);
         return true;
     }
 
     @Override
     public boolean updateQuestionnaireOnlyOnce(int qid, boolean onlyOnce) {
-        questionnaireDao.updateQuestionnaireOnlyOnce(qid,onlyOnce);
+        questionnaireDao.updateQuestionnaireOnlyOnce(qid, onlyOnce);
         return true;
     }
 
     @Override
     public boolean updateQuestionnaireCreationTime(int qid, Date creationTime) {
-        questionnaireDao.updateQuestionnaireCreationTime(qid,creationTime);
+        questionnaireDao.updateQuestionnaireCreationTime(qid, creationTime);
         return true;
     }
 }
