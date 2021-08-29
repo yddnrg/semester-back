@@ -329,11 +329,6 @@ public class QuestionnaireController {
             }
             else {
                 questionnaireService.updateQuestionnaireStatus(qid, 1);
-                String secretKey = SecretKeyUtil.getSecretKey();
-                while (keyService.checkKey(secretKey)!=null) {
-                    secretKey=SecretKeyUtil.getSecretKey();
-                }
-                    keyService.updateSecretKey(qid, secretKey);
                     response = Response.createBySuccessMessage("成功发布问卷");
 
             }
@@ -355,8 +350,6 @@ public class QuestionnaireController {
             }
             else {
                 questionnaireService.updateQuestionnaireStatus(qid, 0);
-                String secretKey = "";
-                keyService.updateSecretKey(qid, secretKey);
                 response = Response.createBySuccessMessage("成功停止问卷");
             }
         } catch (Exception e) {
