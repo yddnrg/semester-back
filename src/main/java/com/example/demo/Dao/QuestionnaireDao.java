@@ -6,6 +6,8 @@ import org.apache.ibatis.annotations.Options;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.ArrayList;
+import java.util.Date;
+
 
 @Mapper
 public interface QuestionnaireDao{
@@ -41,4 +43,6 @@ public interface QuestionnaireDao{
     public boolean updateQuestionnaireStatus(int qid, int status);
 
     public boolean updateQuestionaireOnlyOnce(int qid, boolean onclyOnce);
+
+    public boolean updateQuestionnaireCreationTime(int qid, Date creationTime);
 }
