@@ -81,6 +81,7 @@ public class QuestionnaireController {
                     map.put("Questionnaire", questionnaire);
                 }else {
                     qid=questionnaireService.getNowQuestionnaireId(uid);
+                    questionnaireService.copyQuestionnaire(qid);
                    questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
                     map.put("Questionnaire", questionnaire);
                 }
