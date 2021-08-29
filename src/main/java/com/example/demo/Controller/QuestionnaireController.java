@@ -83,10 +83,25 @@ public class QuestionnaireController {
 
                     map.put("Questionnaire", questionnaire);
                 }else {
-                    qid=questionnaireService.getNowQuestionnaireId(uid);
-                    questionnaireService.copyQuestionnaire(qid);
-                   questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
-                    map.put("Questionnaire", questionnaire);
+                    questionnaireService.copyQuestionnaire(QuestionnaireType);
+                    questionnaireService.updateQuestionnaireTitle(questionnaireService.getNowQuestionnaireId(uid),Title);
+                    questionnaireService.updateQuestionnaireDescription(questionnaireService.getNowQuestionnaireId(uid),Description);
+                    Date creationTime=new Date();
+                    questionnaireService.updateQuestionnaireCreationTime(questionnaireService.getNowQuestionnaireId(uid),creationTime);
+                    int status=0;
+                    questionnaireService.updateQuestionnaireStatus(questionnaireService.getNowQuestionnaireId(uid),status);
+                    questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(questionnaireService.getNowQuestionnaireId(uid));
+                    map.put("questionnaire", questionnaire);
+
+                    Key key = new Key();
+                    key.setSecretKey("");
+                    key.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(uid));
+                    keyService.createKey(key);
+
+                    QuestionnaireSettings questionnaireSettings;
+                    questionnaireSettings=settingsService.selectSettings(QuestionnaireType);
+                    questionnaireSettings.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(uid));
+                    settingsService.createSettings(questionnaireSettings);
                 }
                 response = Response.createBySuccess("成功创建问卷", map);
 
@@ -336,11 +351,9 @@ public class QuestionnaireController {
                 key.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
                 keyService.createKey(key);
 
-                QuestionnaireSettings questionnaireSettings = new QuestionnaireSettings();
+                QuestionnaireSettings questionnaireSettings;
+                questionnaireSettings=settingsService.selectSettings(qid);
                 questionnaireSettings.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
-                questionnaireSettings.setMaxNum(0);
-                questionnaireSettings.setEndDate(null);
-                questionnaireSettings.setStartDate(null);
                 settingsService.createSettings(questionnaireSettings);
                 response = Response.createBySuccess("成功复制ID为" + qid + "的问卷",map);
             }
