@@ -1,7 +1,7 @@
-insert into questionnaire values(1,1,'投票问卷名称','u',0,'2021-08-29 12:34:01',null,'投票问卷描述', null, 1, 0);
-insert into questionnaire values(2,2,'报名问卷名称','u',0,'2021-08-29 12:34:01',null,'报名问卷描述', null, 1, 0);
-insert into questionnaire values(3,3,'考试问卷名称','u',0,'2021-08-29 12:34:01',null,'考试问卷描述', null, 1, 0);
-insert into questionnaire values(4,4,'疫情问卷名称','u',0,'2021-08-29 12:34:01',null,'疫情问卷描述', null, 1, 0);
+insert into questionnaire values(1,1,'投票问卷名称','u',0,'2021-08-29 12:34:01',null,'投票问卷描述', null, 1, 0,0);
+insert into questionnaire values(2,2,'报名问卷名称','u',0,'2021-08-29 12:34:01',null,'报名问卷描述', null, 1, 0,0);
+insert into questionnaire values(3,3,'考试问卷名称','u',0,'2021-08-29 12:34:01',null,'考试问卷描述', null, 1, 0,0);
+insert into questionnaire values(4,4,'疫情问卷名称','u',0,'2021-08-29 12:34:01',null,'疫情问卷描述', null, 1, 0,0);
 
 insert into question values('RADIO',1,'stem',0,null,'',0,0,0,null,101,'方案投票',null,1,null,'[]',1,24,0,1,'{"optionType":"default","border":false,"options":[{"label":"方案一","value":1,"rest":0,"tot":0},{"label":"方案二","value":2,"rest":0,"tot":0},{"label":"方案三","value":3,"tot":0,"rest":0},{"label":"方案四","value":4,"tot":0,"rest":0}],"size":"medium"}',65536);
 

@@ -54,6 +54,7 @@ CREATE TABLE `semester`.`questionnaire` (
                                             `recycled` INT NULL,
                                             `isShowed` boolean not null,
                                             `onlyOnce` boolean not null,
+                                            `showNum` boolean not null,
                                             PRIMARY KEY (`questionnaireID`));
 
 alter table questionnaire change title title text character set utf8;
