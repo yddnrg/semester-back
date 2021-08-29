@@ -39,4 +39,9 @@
         questionnaireID = #{questionnaireID} and userID = #{userID} and questionID = #{questionID}
     </update>
 
+    <select id="peopleNumber">
+        select count(*) from (
+        select userID, count(questionnaireID) where questionnaireID = #{questionnaireID} group by userID)
+    </select>
+
 </mapper>

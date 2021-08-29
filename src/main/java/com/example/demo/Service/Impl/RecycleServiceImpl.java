@@ -97,4 +97,13 @@ public class RecycleServiceImpl implements RecycleService {
             e.printStackTrace();
         }
     }
+
+    @Override
+    public int peopleNumber(int questionnaireID) {
+        try {
+            return recycleDao.peopleNumber(questionnaireID);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } return -1;
+    }
 }

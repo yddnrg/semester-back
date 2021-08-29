@@ -47,6 +47,7 @@ public class RecycleController {
         Map<String, Object> map = new HashMap<>();
         System.out.println(questionnaireID);
         questionTypeUtil.setTransType(new HashMap<>());
+        int number = 0;
         try{
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(questionnaireID);
 
@@ -61,6 +62,9 @@ public class RecycleController {
                 response = Response.createByErrorMessage("目前还没有人答题~");
                 return  response;
             }
+            number = recycleService.peopleNumber(questionnaireID);
+            map.put("number", number);
+
             RecycleQuestion recycleQuestion = new RecycleQuestion();
             ArrayList<RecycleQuestionDetail> detailList = new ArrayList<>();
             ArrayList<Integer> data = new ArrayList<>();
