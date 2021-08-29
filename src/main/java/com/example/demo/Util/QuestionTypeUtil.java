@@ -13,6 +13,7 @@ public class QuestionTypeUtil {
         transType.put("RADIO", "单选");
         transType.put("CHECKBOX", "多选");
         transType.put("RATE","评分");
+        transType.put("INPUT_MAP","定位");
         this.transType = transType;
     }
 }
