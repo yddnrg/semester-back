@@ -135,21 +135,27 @@ public class RecycleController {
 //        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
         String temtime = (String) reMap.get("completeTime");
         Date time = df.parse(temtime);
-        int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
+        int projectKey = (int) reMap.get("projectKey");
         String processData = (String) reMap.get("processData");
         try {
             String userID= null;
             Map<String, Object> answerMap = ExpandUtil.getAnswers(processData);
+            Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(projectKey);
             HttpSession session = request.getSession();
-            if(session.getAttribute("uid")!=null && session.getAttribute("uid").toString().length()!=0) {
-                userID = session.getAttribute("uid").toString();
+            if(questionnaire.isOnlyOnce()) {
+                if(session.getAttribute("uid")!=null && session.getAttribute("uid").toString().length()!=0) {
+                    userID = session.getAttribute("uid").toString();
+                } else {
+                    userID = "anonymous-"+ SecretKeyUtil.getSecretKey();
+                }
             } else {
                 userID = "anonymous-"+ SecretKeyUtil.getSecretKey();
             }
 
+
             Map<String, Object> returnMap = new HashMap<>();
             returnMap.put("userID",userID);
-            Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(projectKey);
+
             if(questionnaire.getQuestionnaireType()==1 || questionnaire.getQuestionnaireType()==2) {
                 ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(projectKey, userID);
                 if(record.size()!=0) {

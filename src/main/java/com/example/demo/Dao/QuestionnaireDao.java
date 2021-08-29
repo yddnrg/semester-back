@@ -39,4 +39,6 @@ public interface QuestionnaireDao{
     public boolean emptyBin(String userID, boolean isShowed);
 
     public boolean updateQuestionnaireStatus(int qid, int status);
+
+    public boolean updateQuestionnaireOnlyOnce(int qid, boolean onlyOnce);
 }
