@@ -36,7 +36,7 @@
     </select>
 
     <insert id="copyQuestionnaire" parameterType="Questionnaire" useGeneratedKeys="false" keyProperty="questionnaireID">
-        insert into questionnaire (questionnaireType,title, userName, status, creationTime,description,isShowed) select questionnaireType,title, userName, status, creationTime,description,isShowed from questionnaire where questionnaireID = #{qid}
+        insert into questionnaire (questionnaireType,title, userName, status, creationTime,description,isShowed,onlyOnce) select questionnaireType,title, userName, status, creationTime,description,isShowed,onlyOnce from questionnaire where questionnaireID = #{qid}
     </insert>
 
     <select id="selectQuestionnaireByUserName" resultType="Questionnaire">
