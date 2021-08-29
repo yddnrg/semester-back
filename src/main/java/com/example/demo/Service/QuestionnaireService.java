@@ -39,4 +39,6 @@ public interface QuestionnaireService {
      public boolean updateQuestionnaireOnlyOnce(int qid, boolean onlyOnce);
 
      public boolean updateQuestionnaireCreationTime(int qid, Date creationTime);
+
+     public boolean updateQuestionnaireShowNum(int qid, boolean showNum);
 }

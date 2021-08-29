@@ -63,6 +63,7 @@ public class QuestionnaireController {
                     questionnaire.setDescription(Description);
                     questionnaire.setCreationTime(new Date());
                     questionnaire.setShowed(true);
+                    questionnaire.setShowNum(false);
                     System.out.println(questionnaire.getQuestionnaireID());
                     questionnaireService.createQuestionnaire(questionnaire);
                     System.out.println("id");
@@ -544,6 +545,21 @@ public class QuestionnaireController {
             int qid = keyService.selectQuestionnaireIDByKey(secretKey);
             map.put("qid", qid);
             response = Response.createBySuccess("解密成功", map);
+        } catch (Exception e) {
+            e.printStackTrace();
+            response = Response.createByError();
+        }
+        return response;
+    }
+
+    @PostMapping("/api/updateQuestionnaireShowNum")
+    public Response updateQuestionnaireShowNum(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
+        Response response = null;
+        int qid = (int) reMap.get("qid");
+        boolean showNum=(boolean) reMap.get("showNum");
+        try {
+            questionnaireService.updateQuestionnaireShowNum(qid,showNum);
+            response = Response.createBySuccessMessage("修改成功");
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

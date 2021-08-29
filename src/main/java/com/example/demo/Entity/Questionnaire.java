@@ -24,4 +24,5 @@ public class Questionnaire {
     private int recycled;
     private boolean isShowed;
     private boolean onlyOnce;
+    private boolean showNum;
 }

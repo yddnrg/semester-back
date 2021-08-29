@@ -140,4 +140,10 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
         questionnaireDao.updateQuestionnaireCreationTime(qid, creationTime);
         return true;
     }
+
+    @Override
+    public boolean updateQuestionnaireShowNum(int qid, boolean showNum) {
+        questionnaireDao.updateQuestionnaireShowNum(qid,showNum);
+        return true;
+    }
 }

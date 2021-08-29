@@ -3,8 +3,8 @@
 <mapper namespace="com.example.demo.Dao.QuestionnaireDao">
 
 <insert id="createQuestionnaire" parameterType="Questionnaire" useGeneratedKeys="false" keyProperty="questionnaireID">
-    insert into questionnaire (questionnaireID,questionnaireType,title, userName, status, creationTime,description,isShowed, onlyOnce)
-    values(#{questionnaireID},#{questionnaireType},#{title},  #{userName}, #{status} ,#{creationTime},#{description},#{isShowed}, #{onlyOnce})
+    insert into questionnaire (questionnaireID,questionnaireType,title, userName, status, creationTime,description,isShowed, onlyOnce,showNum)
+    values(#{questionnaireID},#{questionnaireType},#{title},  #{userName}, #{status} ,#{creationTime},#{description},#{isShowed}, #{onlyOnce},#{showNum})
 </insert>
 
     <select id="selectQuestionnaireByQuestionnaireID" resultType="Questionnaire">
@@ -36,7 +36,7 @@
     </select>
 
     <insert id="copyQuestionnaire" parameterType="Questionnaire" useGeneratedKeys="false" keyProperty="questionnaireID">
-        insert into questionnaire (questionnaireType,title, userName,status,creationTime,description,isShowed,onlyOnce) select questionnaireType,title, userName,status,creationTime,description,isShowed,onlyOnce from questionnaire where questionnaireID = #{qid}
+        insert into questionnaire (questionnaireType,title, userName,status,creationTime,description,isShowed,onlyOnce,showNum) select questionnaireType,title, userName,status,creationTime,description,isShowed,onlyOnce,showNum from questionnaire where questionnaireID = #{qid}
     </insert>
 
     <select id="selectQuestionnaireByUserName" resultType="Questionnaire">
@@ -65,5 +65,9 @@
 
     <update id="updateQuestionnaireCreationTime">
         update questionnaire set creationTime = #{creationTime} where questionnaireID = #{qid}
+    </update>
+
+    <update id="updateQuestionnaireShowNum">
+        update questionnaire set showNum = #{showNum} where questionnaireID = #{qid}
     </update>
 </mapper>
