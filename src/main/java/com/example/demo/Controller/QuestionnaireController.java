@@ -4,6 +4,7 @@ import com.example.demo.Entity.*;
 import com.example.demo.Service.*;
 import com.example.demo.Util.SecretKeyUtil;
 import com.example.demo.Vo.Response;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,6 +34,9 @@ public class QuestionnaireController {
     @Autowired
     private SettingsService settingsService;
 
+    @Autowired
+    private RecycleService recycleService;
+
     SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
     @PostMapping("/api/createQuestionnaire")
@@ -50,33 +54,55 @@ public class QuestionnaireController {
                 response = Response.createByErrorMessage("未设置标题");
             } else {
                 String uid = (String) request.getSession().getAttribute("uid");
-                questionnaire.setQuestionnaireType(QuestionnaireType);
-                questionnaire.setTitle(Title);
-                questionnaire.setUserName(uid);
-                questionnaire.setStatus(0);
-                questionnaire.setOnlyOnce(false);
-                questionnaire.setDescription(Description);
-                questionnaire.setCreationTime(new Date());
-                questionnaire.setShowed(true);
-                System.out.println(questionnaire.getQuestionnaireID());
-                questionnaireService.createQuestionnaire(questionnaire);
-                System.out.println("id");
-                qid = questionnaireService.getNowQuestionnaireId(uid);
-                questionnaire.setQuestionnaireID(qid);
+                if (QuestionnaireType == 0) {
+                    questionnaire.setQuestionnaireType(QuestionnaireType);
+                    questionnaire.setTitle(Title);
+                    questionnaire.setUserName(uid);
+                    questionnaire.setStatus(0);
+                    questionnaire.setOnlyOnce(false);
+                    questionnaire.setDescription(Description);
+                    questionnaire.setCreationTime(new Date());
+                    questionnaire.setShowed(true);
+                    System.out.println(questionnaire.getQuestionnaireID());
+                    questionnaireService.createQuestionnaire(questionnaire);
+                    System.out.println("id");
+                    qid = questionnaireService.getNowQuestionnaireId(uid);
+                    questionnaire.setQuestionnaireID(qid);
 
-                Key key = new Key();
-                key.setSecretKey("");
-                key.setQuestionnaireID(qid);
-                keyService.createKey(key);
+                    Key key = new Key();
+                    key.setSecretKey("");
+                    key.setQuestionnaireID(qid);
+                    keyService.createKey(key);
 
-                QuestionnaireSettings questionnaireSettings = new QuestionnaireSettings();
-                questionnaireSettings.setQuestionnaireID(qid);
-                questionnaireSettings.setMaxNum(0);
-                questionnaireSettings.setEndDate(null);
-                questionnaireSettings.setStartDate(null);
-                settingsService.createSettings(questionnaireSettings);
+                    QuestionnaireSettings questionnaireSettings = new QuestionnaireSettings();
+                    questionnaireSettings.setQuestionnaireID(qid);
+                    questionnaireSettings.setMaxNum(0);
+                    questionnaireSettings.setEndDate(null);
+                    questionnaireSettings.setStartDate(null);
+                    settingsService.createSettings(questionnaireSettings);
 
-                map.put("Questionnaire", questionnaire);
+                    map.put("Questionnaire", questionnaire);
+                } else {
+                    questionnaireService.copyQuestionnaire(QuestionnaireType);
+                    questionnaireService.updateQuestionnaireTitle(questionnaireService.getNowQuestionnaireId(uid), Title);
+                    questionnaireService.updateQuestionnaireDescription(questionnaireService.getNowQuestionnaireId(uid), Description);
+                    Date creationTime = new Date();
+                    questionnaireService.updateQuestionnaireCreationTime(questionnaireService.getNowQuestionnaireId(uid), creationTime);
+                    int status = 0;
+                    questionnaireService.updateQuestionnaireStatus(questionnaireService.getNowQuestionnaireId(uid), status);
+                    questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(questionnaireService.getNowQuestionnaireId(uid));
+                    map.put("questionnaire", questionnaire);
+
+                    Key key = new Key();
+                    key.setSecretKey("");
+                    key.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(uid));
+                    keyService.createKey(key);
+
+                    QuestionnaireSettings questionnaireSettings;
+                    questionnaireSettings = settingsService.selectSettings(QuestionnaireType);
+                    questionnaireSettings.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(uid));
+                    settingsService.createSettings(questionnaireSettings);
+                }
                 response = Response.createBySuccess("成功创建问卷", map);
 
             }
@@ -270,14 +296,27 @@ public class QuestionnaireController {
     @GetMapping("/api/sortQuestionnaireByCreationTime")
     public Response sortQuestionnaireByCreationTime(HttpServletRequest request) {
         Response response = null;
-        Map<String, ArrayList<Questionnaire>> map = new HashMap<>();
+        Map<String, ArrayList<ReturnQuestionnaire>> map = new HashMap<>();
         try {
             String userID = (String) request.getSession().getAttribute("uid");
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByCreationTime(userID);
-            ArrayList<Questionnaire> list = new ArrayList<>();
+            ArrayList<ReturnQuestionnaire> list = new ArrayList<>();
             for (int i = 0; i < questionnaireArrayList.size(); i++) {
                 if (questionnaireArrayList.get(i).isShowed() == true) {
-                    list.add(questionnaireArrayList.get(i));
+                    Questionnaire questionnaire = questionnaireArrayList.get((i));
+                    ReturnQuestionnaire returnQuestionnaire = new ReturnQuestionnaire();
+                    returnQuestionnaire.setQuestionnaireID(questionnaire.getQuestionnaireID());
+                    returnQuestionnaire.setQuestionnaireType(questionnaire.getQuestionnaireType());
+                    returnQuestionnaire.setCreationTime(questionnaire.getCreationTime());
+                    returnQuestionnaire.setDescription(questionnaire.getDescription());
+                    returnQuestionnaire.setRecycled(questionnaire.getRecycled());
+                    returnQuestionnaire.setReleaseTime(questionnaire.getReleaseTime());
+                    returnQuestionnaire.setUserName(questionnaire.getUserName());
+                    returnQuestionnaire.setStatus(questionnaire.getStatus());
+                    returnQuestionnaire.setShowed(questionnaire.isShowed());
+                    returnQuestionnaire.setTitle(questionnaire.getTitle());
+                    returnQuestionnaire.setNumber(recycleService.peopleNumber(questionnaire.getQuestionnaireID()));
+                    list.add(returnQuestionnaire);
                 }
             }
             map.put("questionnaireList", list);
@@ -293,24 +332,30 @@ public class QuestionnaireController {
     public Response copyQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
         int qid = (int) reMap.get("qid");
+        Map<String, Object> map = new HashMap<>();
         try {
             if (questionnaireService.copyQuestionnaire(qid) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
             } else {
                 String title = questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getTitle();
                 questionnaireService.updateQuestionnaireTitle(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()), title + "_副本");
+                Date creationTime = new Date();
+                questionnaireService.updateQuestionnaireCreationTime(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()), creationTime);
+                int status = 0;
+                questionnaireService.updateQuestionnaireStatus(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()), status);
+                Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
+                map.put("questionnaire", questionnaire);
+
                 Key key = new Key();
                 key.setSecretKey("");
                 key.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
                 keyService.createKey(key);
 
-                QuestionnaireSettings questionnaireSettings = new QuestionnaireSettings();
+                QuestionnaireSettings questionnaireSettings;
+                questionnaireSettings = settingsService.selectSettings(qid);
                 questionnaireSettings.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
-                questionnaireSettings.setMaxNum(0);
-                questionnaireSettings.setEndDate(null);
-                questionnaireSettings.setStartDate(null);
                 settingsService.createSettings(questionnaireSettings);
-                response = Response.createBySuccessMessage("成功复制ID为" + qid + "的问卷");
+                response = Response.createBySuccess("成功复制ID为" + qid + "的问卷", map);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -329,6 +374,7 @@ public class QuestionnaireController {
                 response = Response.createByErrorMessage("问卷已发布");
             } else {
                 questionnaireService.updateQuestionnaireStatus(qid, 1);
+
                 response = Response.createBySuccessMessage("成功发布问卷");
 
             }

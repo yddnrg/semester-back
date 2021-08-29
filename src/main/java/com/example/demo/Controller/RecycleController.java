@@ -8,6 +8,7 @@ import com.example.demo.Service.RecycleService;
 import com.example.demo.Service.UserService;
 import com.example.demo.Util.ExpandUtil;
 import com.example.demo.Util.JudgeUtil;
+import com.example.demo.Util.QuestionTypeUtil;
 import com.example.demo.Util.SecretKeyUtil;
 import com.example.demo.Vo.Response;
 import lombok.SneakyThrows;
@@ -36,6 +37,8 @@ public class RecycleController {
     @Autowired
     private UserService userService;
     SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+    QuestionTypeUtil questionTypeUtil = new QuestionTypeUtil();
     @PostMapping("/api/questionnaire/recycle")
     public Response recycleQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
@@ -43,6 +46,8 @@ public class RecycleController {
         int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
         Map<String, Object> map = new HashMap<>();
         System.out.println(questionnaireID);
+        questionTypeUtil.setTransType(new HashMap<>());
+        int number = 0;
         try{
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(questionnaireID);
 
@@ -53,12 +58,21 @@ public class RecycleController {
             List<RecycleQuestion> questionList = new ArrayList<>();
             List<Recycle> recycleList = new ArrayList<>();
             recycleList = recycleService.selectAnswerByQID(questionnaireID);
+            if(recycleList.isEmpty()) {
+                response = Response.createByErrorMessage("目前还没有人答题~");
+                return  response;
+            }
+            number = recycleService.peopleNumber(questionnaireID);
+            System.out.println("人数:"+number);
+            map.put("number", number);
+
             RecycleQuestion recycleQuestion = new RecycleQuestion();
             ArrayList<RecycleQuestionDetail> detailList = new ArrayList<>();
             ArrayList<Integer> data = new ArrayList<>();
             RecycleQuestionDetail recycleQuestionDetail;
             int currentPosition = -1;
             int answerNumber = 0;
+            int questionPosition = 0;
             for(Recycle tem : recycleList) {
                 recycleQuestionDetail = new RecycleQuestionDetail();
                 if(tem.getQuestionPosition()!=currentPosition) {
@@ -76,9 +90,10 @@ public class RecycleController {
                     detailList = new ArrayList<>();
                     data = new ArrayList<>();
                     answerNumber = 0;
-                    recycleQuestion.setId(tem.getQuestionID());
+                    questionPosition+=1;
+                    recycleQuestion.setId(questionPosition);
                     recycleQuestion.setTopic(question.getLabel());
-                    recycleQuestion.setType(question.getQuestionType());
+                    recycleQuestion.setType(questionTypeUtil.transType.get(question.getQuestionType()));
                     boolean type = (question.getQuestionType().equals("RADIO"))
                             ||(question.getQuestionType().equals("CHECKBOX"))||(question.getQuestionType().equals("SELECT"));
                     if(type) {      //初始化Data
@@ -253,16 +268,20 @@ public class RecycleController {
         int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
         Map<String, Object> map = new HashMap<>();
         String userID = (String) reMap.get("userID");
+        questionTypeUtil.setTransType(new HashMap<>());
         try {
             List<PersonalAnswer> questionList = new ArrayList<>();
             ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(questionnaireID,userID);
             Date time = new Date();
+            int questionPosition = 0;
             for(Recycle tem : record) {
                 time = tem.getAnswerTime();
                 PersonalAnswer question = new PersonalAnswer();
-                question.setId(tem.getQuestionPosition());
-                question.setType(questionService.selectQuestionByQuestionID(tem.getQuestionID()).getQuestionType());
-                question.setTopic(questionService.selectQuestionByQuestionID(tem.getQuestionID()).getLabel());
+                questionPosition+=1;
+                question.setId(questionPosition);
+                Question questionres = questionService.selectQuestionByQuestionID(tem.getQuestionID());
+                question.setType(questionTypeUtil.transType.get(questionres.getQuestionType()));
+                question.setTopic(questionres.getLabel());
                 question.setText(tem.getText());
                 questionList.add(question);
             }
@@ -341,6 +360,7 @@ public class RecycleController {
             String userID = "";
             Date time = new Date();
             ArrayList<Recycle> recycleList = recycleService.selectAnswerExcel(questionnaireID);
+
             for(Recycle tem : recycleList) {
                 if(!userID.equals(tem.getUserID())) {
                     if(id!=0) {
@@ -402,6 +422,8 @@ public class RecycleController {
         int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
         String userID = (String) reMap.get("userID");
         Map<String, Object> map = new HashMap<>();
+        QuestionTypeUtil questionTypeUtil = new QuestionTypeUtil();
+        questionTypeUtil.setTransType(new HashMap<>());
         try {
             int totalScore = 0;
             int score = 0;
@@ -417,11 +439,12 @@ public class RecycleController {
             for(Recycle tem : record) {
                 time = tem.getAnswerTime();
                 PersonalTestAnswer question = new PersonalTestAnswer();
-                String questionType = questionService.selectQuestionByQuestionID(tem.getQuestionID()).getQuestionType();
-                String topic = questionService.selectQuestionByQuestionID(tem.getQuestionID()).getLabel();
-                String answer = questionService.selectQuestionByQuestionID(tem.getQuestionID()).getAnswer();
-                int questionScore = questionService.selectQuestionByQuestionID(tem.getQuestionID()).getScore();
-                boolean required = questionService.selectQuestionByQuestionID(tem.getQuestionID()).isRequired();
+                Question temQuestion = questionService.selectQuestionByQuestionID(tem.getQuestionID());
+                String questionType = questionTypeUtil.transType.get(temQuestion.getQuestionType());
+                String topic = temQuestion.getLabel();
+                String answer = temQuestion.getAnswer();
+                int questionScore = temQuestion.getScore();
+                boolean required = temQuestion.isRequired();
                 question.setId(tem.getQuestionPosition());
                 question.setType(questionType);
                 question.setTopic(topic);

@@ -4,6 +4,7 @@ import com.example.demo.Entity.Questionnaire;
 import com.example.demo.Entity.User;
 
 import java.util.ArrayList;
+import java.util.Date;
 
 public interface QuestionnaireService {
 
@@ -36,4 +37,6 @@ public interface QuestionnaireService {
      public boolean updateQuestionnaireStatus(int qid, int status);
 
      public boolean updateQuestionnaireOnlyOnce(int qid, boolean onlyOnce);
+
+     public boolean updateQuestionnaireCreationTime(int qid, Date creationTime);
 }
