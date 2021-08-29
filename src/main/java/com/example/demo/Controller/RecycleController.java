@@ -371,12 +371,24 @@ public class RecycleController {
                     id+=1;
                     singleInformation.put("id",id);
                     singleInformation.put("userID",userID);
+                    ArrayList<Recycle> recycles = recycleService.selectSinglePersonAnswer(questionnaireID, userID);
+                    ArrayList<PersonalAnswer> detailList = new ArrayList<>();
+                    for(Recycle recycle : recycles) {
+                        PersonalAnswer personalAnswer = new PersonalAnswer();
+                        Question question = questionService.selectQuestionByQuestionID(recycle.getQuestionID());
+                        personalAnswer.setText(recycle.getText());
+                        personalAnswer.setTopic(question.getLabel());
+                        personalAnswer.setType(question.getQuestionType());
+                        personalAnswer.setId(recycle.getQuestionID());
+                        detailList.add(personalAnswer);
+                    }
                     if(userID.length()>10 && userID.charAt(9)=='-'){
                         singleInformation.put("name","anonymous");
                     }else {
                         singleInformation.put("name",userService.selectUserByUserID(tem.getUserID()).getUserName());
                     }
                     singleInformation.put("time",df.format(tem.getAnswerTime()));
+                    singleInformation.put("detailList",detailList);
                 }
                 time = tem.getAnswerTime();
             }
