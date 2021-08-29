@@ -162,5 +162,4 @@ public class QuestionServiceImpl implements QuestionService {
             questionDao.createNewQuestion(newQuestion);
         }
     }
-
 }

@@ -123,4 +123,10 @@ public class QuestionnaireServiceImpl implements QuestionnaireService {
         questionnaireDao.updateQuestionaireOnlyOnce(qid,onlyOnce);
         return true;
     }
+
+    @Override
+    public boolean updateQuestionnaireCreationTime(int qid, Date creationTime) {
+        questionnaireDao.updateQuestionnaireCreationTime(qid,creationTime);
+        return true;
+    }
 }

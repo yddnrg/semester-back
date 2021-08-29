@@ -4,6 +4,7 @@ import com.example.demo.Entity.*;
 import com.example.demo.Service.*;
 import com.example.demo.Util.SecretKeyUtil;
 import com.example.demo.Vo.Response;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -293,12 +294,20 @@ public class QuestionnaireController {
     public Response copyQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
         int qid = (int) reMap.get("qid");
+        Map<String, Object> map = new HashMap<>();
         try {
             if (questionnaireService.copyQuestionnaire(qid) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
             } else {
                 String title = questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getTitle();
                 questionnaireService.updateQuestionnaireTitle(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()), title + "_副本");
+                Date creationTime=new Date();
+                questionnaireService.updateQuestionnaireCreationTime(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()),creationTime);
+                int status=0;
+                questionnaireService.updateQuestionnaireStatus(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()),status);
+                Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
+                map.put("questionnaire", questionnaire);
+
                 Key key = new Key();
                 key.setSecretKey("");
                 key.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
@@ -310,7 +319,7 @@ public class QuestionnaireController {
                 questionnaireSettings.setEndDate(null);
                 questionnaireSettings.setStartDate(null);
                 settingsService.createSettings(questionnaireSettings);
-                response = Response.createBySuccessMessage("成功复制ID为" + qid + "的问卷");
+                response = Response.createBySuccess("成功复制ID为" + qid + "的问卷",map);
             }
         } catch (Exception e) {
             e.printStackTrace();
