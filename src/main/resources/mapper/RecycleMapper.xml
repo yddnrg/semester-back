@@ -39,9 +39,9 @@
         questionnaireID = #{questionnaireID} and userID = #{userID} and questionID = #{questionID}
     </update>
 
-    <select id="peopleNumber">
+    <select id="peopleNumber" resultType="Integer">
         select count(*) from (
-        select userID, count(questionnaireID) where questionnaireID = #{questionnaireID} group by userID)
+        select count(*) as non from recycle where questionnaireID = #{questionnaireID} group by userID) as tab
     </select>
 
 </mapper>

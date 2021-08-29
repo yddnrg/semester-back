@@ -63,6 +63,7 @@ public class RecycleController {
                 return  response;
             }
             number = recycleService.peopleNumber(questionnaireID);
+            System.out.println("人数:"+number);
             map.put("number", number);
 
             RecycleQuestion recycleQuestion = new RecycleQuestion();
@@ -71,6 +72,7 @@ public class RecycleController {
             RecycleQuestionDetail recycleQuestionDetail;
             int currentPosition = -1;
             int answerNumber = 0;
+            int questionPosition = 0;
             for(Recycle tem : recycleList) {
                 recycleQuestionDetail = new RecycleQuestionDetail();
                 if(tem.getQuestionPosition()!=currentPosition) {
@@ -88,7 +90,8 @@ public class RecycleController {
                     detailList = new ArrayList<>();
                     data = new ArrayList<>();
                     answerNumber = 0;
-                    recycleQuestion.setId(tem.getQuestionID());
+                    questionPosition+=1;
+                    recycleQuestion.setId(questionPosition);
                     recycleQuestion.setTopic(question.getLabel());
                     recycleQuestion.setType(questionTypeUtil.transType.get(question.getQuestionType()));
                     boolean type = (question.getQuestionType().equals("RADIO"))
@@ -270,10 +273,12 @@ public class RecycleController {
             List<PersonalAnswer> questionList = new ArrayList<>();
             ArrayList<Recycle> record = recycleService.selectSinglePersonAnswer(questionnaireID,userID);
             Date time = new Date();
+            int questionPosition = 0;
             for(Recycle tem : record) {
                 time = tem.getAnswerTime();
                 PersonalAnswer question = new PersonalAnswer();
-                question.setId(tem.getQuestionPosition());
+                questionPosition+=1;
+                question.setId(questionPosition);
                 Question questionres = questionService.selectQuestionByQuestionID(tem.getQuestionID());
                 question.setType(questionTypeUtil.transType.get(questionres.getQuestionType()));
                 question.setTopic(questionres.getLabel());
@@ -355,6 +360,7 @@ public class RecycleController {
             String userID = "";
             Date time = new Date();
             ArrayList<Recycle> recycleList = recycleService.selectAnswerExcel(questionnaireID);
+
             for(Recycle tem : recycleList) {
                 if(!userID.equals(tem.getUserID())) {
                     if(id!=0) {
