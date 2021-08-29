@@ -25,4 +25,6 @@ public interface RecycleService {
 
     public int peopleNumber(int questionnaireID);
 
+    public void delete(int questionnaireID);
+
 }

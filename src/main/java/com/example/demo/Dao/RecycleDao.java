@@ -27,4 +27,6 @@ public interface RecycleDao {
     public void updateTestRecord(String text, int questionnaireID, String userID, int questionID);
 
     public int peopleNumber(int questionnaireID);
+
+    public void delete(int questionnaireID);
 }

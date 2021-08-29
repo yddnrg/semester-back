@@ -2,8 +2,10 @@ package com.example.demo.Controller;
 
 import com.alibaba.fastjson.JSON;
 import com.example.demo.Dao.QuestionDao;
+import com.example.demo.Dao.RecycleDao;
 import com.example.demo.Entity.Question;
 import com.example.demo.Service.QuestionService;
+import com.example.demo.Service.RecycleService;
 import com.example.demo.Util.QuestionUtil;
 import com.example.demo.Util.SortUtil;
 import com.example.demo.Vo.Response;
@@ -24,6 +26,9 @@ import java.util.Map;
 public class QuestionController {
     @Autowired
     QuestionService questionService;
+
+    @Autowired
+    RecycleService recycleService;
 
     SortUtil sortUtil = new SortUtil();
 
@@ -123,6 +128,7 @@ public class QuestionController {
 //                questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
 //            }
             map.put("question", question);
+            recycleService.delete(projectKey);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
@@ -150,6 +156,7 @@ public class QuestionController {
 //                    questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
 //                }
             }
+            recycleService.delete(projectKey);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();
@@ -241,6 +248,7 @@ public class QuestionController {
 //            for (int i = 1; i <= questionList.size(); i++) {
 //                questionService.updateFormItemID(questionList.get(i-1).getQuestionID(), i);
 //            }
+            recycleService.delete(projectKey);
         } catch (Exception e) {
             e.printStackTrace();
             response = Response.createByError();

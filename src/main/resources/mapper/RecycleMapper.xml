@@ -44,4 +44,8 @@
         select count(*) as non from recycle where questionnaireID = #{questionnaireID} group by userID) as tab
     </select>
 
+    <delete id="delete">
+        delete from recycle where questionnaireID = #{questionnaireID}
+    </delete>
+
 </mapper>
