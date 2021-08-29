@@ -42,7 +42,7 @@ public interface QuestionnaireDao{
 
     public boolean updateQuestionnaireStatus(int qid, int status);
 
-    public boolean updateQuestionaireOnlyOnce(int qid, boolean onclyOnce);
+    public boolean updateQuestionnaireOnlyOnce(int qid, boolean onlyOnce);
 
     public boolean updateQuestionnaireCreationTime(int qid, Date creationTime);
 }

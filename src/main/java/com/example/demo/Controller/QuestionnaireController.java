@@ -54,7 +54,7 @@ public class QuestionnaireController {
                 response = Response.createByErrorMessage("未设置标题");
             } else {
                 String uid = (String) request.getSession().getAttribute("uid");
-                if(QuestionnaireType==0) {
+                if (QuestionnaireType == 0) {
                     questionnaire.setQuestionnaireType(QuestionnaireType);
                     questionnaire.setTitle(Title);
                     questionnaire.setUserName(uid);
@@ -82,11 +82,27 @@ public class QuestionnaireController {
                     settingsService.createSettings(questionnaireSettings);
 
                     map.put("Questionnaire", questionnaire);
-                }else {
-                    qid=questionnaireService.getNowQuestionnaireId(uid);
-                    questionnaireService.copyQuestionnaire(qid);
-                   questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
+                } else {
+                    questionnaireService.copyQuestionnaire(QuestionnaireType,uid);
+                    qid = questionnaireService.getNowQuestionnaireId(uid);
+                    Date creationTime = new Date();
+                    questionnaireService.updateQuestionnaireCreationTime(qid, creationTime);
+                    int status = 0;
+                    questionnaireService.updateQuestionnaireStatus(qid, status);
+                    questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
                     map.put("Questionnaire", questionnaire);
+
+                    Key key = new Key();
+                    key.setSecretKey("");
+                    System.out.println(qid);
+                    key.setQuestionnaireID(qid);
+
+                    keyService.createKey(key);
+
+                    QuestionnaireSettings questionnaireSettings;
+                    questionnaireSettings = settingsService.selectSettings(QuestionnaireType);
+                    questionnaireSettings.setQuestionnaireID(qid);
+                    settingsService.createSettings(questionnaireSettings);
                 }
                 response = Response.createBySuccess("成功创建问卷", map);
 
@@ -104,7 +120,7 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Map<String, Object> map = new HashMap<String, Object>();
-        int qid = Integer.parseInt((String) reMap.get("qid"));
+        int qid = (int) reMap.get("qid");
         System.out.println(qid);
         try {
             Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(qid);
@@ -150,7 +166,7 @@ public class QuestionnaireController {
         Response response = null;
         int qid = Integer.parseInt((String) reMap.get("qid"));
         boolean onlyOnce = (boolean) reMap.get("onlyOnce");
-        try{
+        try {
             questionnaireService.updateQuestionnaireOnlyOnce(qid, onlyOnce);
             response = Response.createBySuccessMessage("成功修改问卷最大填写次数");
         } catch (Exception e) {
@@ -218,10 +234,10 @@ public class QuestionnaireController {
         String keyword = reMap.get("keyWord");
         try {
             String userID = (String) request.getSession().getAttribute("uid");
-            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByKeyWord(keyword,userID);
-            ArrayList<Questionnaire> list=new ArrayList<>();
-            for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==true){
+            ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByKeyWord(keyword, userID);
+            ArrayList<Questionnaire> list = new ArrayList<>();
+            for (int i = 0; i < questionnaireArrayList.size(); i++) {
+                if (questionnaireArrayList.get(i).isShowed() == true) {
                     list.add(questionnaireArrayList.get(i));
                 }
             }
@@ -241,9 +257,9 @@ public class QuestionnaireController {
         String userName = reMap.get("userName");
         try {
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByUserName(userName);
-            ArrayList<Questionnaire> list=new ArrayList<>();
-            for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==true){
+            ArrayList<Questionnaire> list = new ArrayList<>();
+            for (int i = 0; i < questionnaireArrayList.size(); i++) {
+                if (questionnaireArrayList.get(i).isShowed() == true) {
                     list.add(questionnaireArrayList.get(i));
                 }
             }
@@ -263,9 +279,9 @@ public class QuestionnaireController {
         try {
             String userID = (String) request.getSession().getAttribute("uid");
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByRecycled(userID);
-            ArrayList<Questionnaire> list=new ArrayList<>();
-            for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==true){
+            ArrayList<Questionnaire> list = new ArrayList<>();
+            for (int i = 0; i < questionnaireArrayList.size(); i++) {
+                if (questionnaireArrayList.get(i).isShowed() == true) {
                     list.add(questionnaireArrayList.get(i));
                 }
             }
@@ -285,9 +301,9 @@ public class QuestionnaireController {
         try {
             String userID = (String) request.getSession().getAttribute("uid");
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.sortQuestionnaireByCreationTime(userID);
-            ArrayList<ReturnQuestionnaire> list=new ArrayList<>();
-            for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==true){
+            ArrayList<ReturnQuestionnaire> list = new ArrayList<>();
+            for (int i = 0; i < questionnaireArrayList.size(); i++) {
+                if (questionnaireArrayList.get(i).isShowed() == true) {
                     Questionnaire questionnaire = questionnaireArrayList.get((i));
                     ReturnQuestionnaire returnQuestionnaire = new ReturnQuestionnaire();
                     returnQuestionnaire.setQuestionnaireID(questionnaire.getQuestionnaireID());
@@ -319,15 +335,15 @@ public class QuestionnaireController {
         int qid = (int) reMap.get("qid");
         Map<String, Object> map = new HashMap<>();
         try {
-            if (questionnaireService.copyQuestionnaire(qid) == false) {
+            if (questionnaireService.copyQuestionnaire(qid,(String) request.getSession().getAttribute("uid")) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
             } else {
                 String title = questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getTitle();
                 questionnaireService.updateQuestionnaireTitle(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()), title + "_副本");
-                Date creationTime=new Date();
-                questionnaireService.updateQuestionnaireCreationTime(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()),creationTime);
-                int status=0;
-                questionnaireService.updateQuestionnaireStatus(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()),status);
+                Date creationTime = new Date();
+                questionnaireService.updateQuestionnaireCreationTime(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()), creationTime);
+                int status = 0;
+                questionnaireService.updateQuestionnaireStatus(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()), status);
                 Questionnaire questionnaire = questionnaireService.selectQuestionnaireByQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
                 map.put("questionnaire", questionnaire);
 
@@ -336,13 +352,11 @@ public class QuestionnaireController {
                 key.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
                 keyService.createKey(key);
 
-                QuestionnaireSettings questionnaireSettings = new QuestionnaireSettings();
+                QuestionnaireSettings questionnaireSettings;
+                questionnaireSettings = settingsService.selectSettings(qid);
                 questionnaireSettings.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
-                questionnaireSettings.setMaxNum(0);
-                questionnaireSettings.setEndDate(null);
-                questionnaireSettings.setStartDate(null);
                 settingsService.createSettings(questionnaireSettings);
-                response = Response.createBySuccess("成功复制ID为" + qid + "的问卷",map);
+                response = Response.createBySuccess("成功复制ID为" + qid + "的问卷", map);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -355,13 +369,14 @@ public class QuestionnaireController {
     public Response startQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
         int qid = (int) reMap.get("qid");
+        ;
         try {
-            if(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getStatus()==1){
+            if (questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getStatus() == 1) {
                 response = Response.createByErrorMessage("问卷已发布");
-            }
-            else {
+            } else {
                 questionnaireService.updateQuestionnaireStatus(qid, 1);
-                    response = Response.createBySuccessMessage("成功发布问卷");
+
+                response = Response.createBySuccessMessage("成功发布问卷");
 
             }
         } catch (Exception e) {
@@ -377,10 +392,9 @@ public class QuestionnaireController {
 //        int qid = Integer.parseInt((String) reMap.get("qid"));
         int qid = (int) reMap.get("qid");
         try {
-            if(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getStatus()==0){
+            if (questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getStatus() == 0) {
                 response = Response.createByErrorMessage("问卷已停止");
-            }
-            else {
+            } else {
                 questionnaireService.updateQuestionnaireStatus(qid, 0);
                 response = Response.createBySuccessMessage("成功停止问卷");
             }
@@ -392,7 +406,7 @@ public class QuestionnaireController {
     }
 
     @PostMapping("/api/previewQuestionnaire")
-    public Response previewQuestionnaire(HttpServletRequest request, @RequestBody Map<String, String> reMap) {
+    public Response previewQuestionnaire(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
         Map<String, Object> map = new HashMap<>();
         int qid = Integer.parseInt((String) reMap.get("qid"));
@@ -412,7 +426,7 @@ public class QuestionnaireController {
     @PostMapping("/api/getSecretKeyAndStatusByQuestionnaireID")
     public Response getSecretKeyByQuestionnaireID(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = (int) reMap.get("qid");
+        int qid = Integer.parseInt((String) reMap.get("qid"));
         Map<String, Object> map = new HashMap<>();
         try {
             String secretKey = keyService.selectKeyByQuestionnaireID(qid);
@@ -430,12 +444,12 @@ public class QuestionnaireController {
     @PostMapping("/api/updateSecretKeyByQuestionnaireID")
     public Response updateSecretKeyByQuestionnaireID(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = (int) reMap.get("qid");
+        int qid = Integer.parseInt((String) reMap.get("qid"));
         Map<String, Object> map = new HashMap<>();
         try {
             String secretKey = SecretKeyUtil.getSecretKey();
-            while (keyService.checkKey(secretKey)!=null) {
-                secretKey=SecretKeyUtil.getSecretKey();
+            while (keyService.checkKey(secretKey) != null) {
+                secretKey = SecretKeyUtil.getSecretKey();
             }
             keyService.updateSecretKey(qid, secretKey);
             map.put("secretKey", secretKey);
@@ -488,9 +502,9 @@ public class QuestionnaireController {
         String userName = (String) request.getSession().getAttribute("uid");
         try {
             ArrayList<Questionnaire> questionnaireArrayList = questionnaireService.selectQuestionnaireByUserName(userName);
-            ArrayList<Questionnaire> list=new ArrayList<>();
-            for(int i=0;i<questionnaireArrayList.size();i++){
-                if(questionnaireArrayList.get(i).isShowed()==false){
+            ArrayList<Questionnaire> list = new ArrayList<>();
+            for (int i = 0; i < questionnaireArrayList.size(); i++) {
+                if (questionnaireArrayList.get(i).isShowed() == false) {
                     list.add(questionnaireArrayList.get(i));
                 }
             }
@@ -508,7 +522,7 @@ public class QuestionnaireController {
         Response response = null;
         int qid = (int) reMap.get("qid");
         try {
-            if (questionnaireService.deleteQuestionnaireToBin(qid,true) == false) {
+            if (questionnaireService.deleteQuestionnaireToBin(qid, true) == false) {
                 response = Response.createByErrorMessage("没有对应编号问卷");
             } else {
 
@@ -524,10 +538,10 @@ public class QuestionnaireController {
     @PostMapping("/api/decode")
     public Response decode(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        String secretKey=(String)reMap.get("secretKey");
+        String secretKey = (String) reMap.get("secretKey");
         Map<String, Integer> map = new HashMap<>();
         try {
-            int qid= keyService.selectQuestionnaireIDByKey(secretKey);
+            int qid = keyService.selectQuestionnaireIDByKey(secretKey);
             map.put("qid", qid);
             response = Response.createBySuccess("解密成功", map);
         } catch (Exception e) {

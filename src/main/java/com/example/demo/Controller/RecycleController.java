@@ -150,7 +150,7 @@ public class RecycleController {
 //        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
         String temtime = (String) reMap.get("completeTime");
         Date time = df.parse(temtime);
-        int projectKey = Integer.parseInt((String) reMap.get("projectKey"));
+        int projectKey = (int) reMap.get("projectKey");
         String processData = (String) reMap.get("processData");
         try {
             String userID= null;
@@ -398,7 +398,7 @@ public class RecycleController {
     public Response haveYouDoThisBeFore(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
         Map<String, Object> map = new HashMap<>();
-        int questionnaireID = Integer.parseInt((String) reMap.get("questionnaireID"));
+        int questionnaireID = (int) reMap.get("questionnaireID");
         String userID = (String) reMap.get("userID");
         try {
             ArrayList<Recycle> recycle = recycleService.selectSinglePersonAnswer(questionnaireID, userID);

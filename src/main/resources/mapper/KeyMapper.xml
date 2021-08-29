@@ -5,13 +5,14 @@
     <select id="selectKeyByQuestionnaireID" resultType="String">
         select secretKey from skey where questionnaireID = #{qid}
     </select>
-<update id="updateSecretKey">
-    update skey set secretKey = #{secretKey} where questionnaireID = #{qid}
-</update>
+    <update id="updateSecretKey">
+        update skey set secretKey = #{secretKey} where questionnaireID = #{qid}
+    </update>
 
-<insert id="createKey" parameterType="Key">
-insert into skey (questionnaireID, secretKey) values(#{questionnaireID},#{secretKey})
-</insert>
+    <insert id="createKey" parameterType="Key">
+        insert into skey (questionnaireID, secretKey) values(#{questionnaireID},#{secretKey})
+    </insert>
+
     <select id="selectQuestionnaireIDByKey" resultType="Integer">
         select questionnaireID from skey where secretKey = #{secretKey}
     </select>
