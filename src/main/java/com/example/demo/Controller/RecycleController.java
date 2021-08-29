@@ -359,9 +359,11 @@ public class RecycleController {
                 }
                 time = tem.getAnswerTime();
             }
-            if(!recycleList.isEmpty())
-            singleInformation.put("time",df.format(time));
-            informationList.add(singleInformation);
+            if(!recycleList.isEmpty()) {
+                singleInformation.put("time",df.format(time));
+                informationList.add(singleInformation);
+            }
+
             map.put("answerList",informationList);
             response = Response.createBySuccess("answerList",map);
         } catch (Exception e) {
