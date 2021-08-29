@@ -40,7 +40,6 @@ public class QuestionnaireController {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Response response = null;
         Questionnaire questionnaire = new Questionnaire();
-        Key key = new Key();
         int QuestionnaireType = (int) reMap.get("questionnaireType");
         String Title = (String) reMap.get("title");
         String Description = (String) reMap.get("description");
@@ -65,6 +64,7 @@ public class QuestionnaireController {
                 qid = questionnaireService.getNowQuestionnaireId(uid);
                 questionnaire.setQuestionnaireID(qid);
 
+                Key key = new Key();
                 key.setSecretKey("");
                 key.setQuestionnaireID(qid);
                 keyService.createKey(key);
@@ -299,6 +299,17 @@ public class QuestionnaireController {
             } else {
                 String title = questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getTitle();
                 questionnaireService.updateQuestionnaireTitle(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()), title + "_副本");
+                Key key = new Key();
+                key.setSecretKey("");
+                key.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
+                keyService.createKey(key);
+
+                QuestionnaireSettings questionnaireSettings = new QuestionnaireSettings();
+                questionnaireSettings.setQuestionnaireID(questionnaireService.getNowQuestionnaireId(questionnaireService.selectQuestionnaireByQuestionnaireID(qid).getUserName()));
+                questionnaireSettings.setMaxNum(0);
+                questionnaireSettings.setEndDate(null);
+                questionnaireSettings.setStartDate(null);
+                settingsService.createSettings(questionnaireSettings);
                 response = Response.createBySuccessMessage("成功复制ID为" + qid + "的问卷");
             }
         } catch (Exception e) {

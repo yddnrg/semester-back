@@ -145,9 +145,10 @@ public class RecycleController {
             if(questionnaire.isOnlyOnce()) {
                 if(session.getAttribute("uid")!=null && session.getAttribute("uid").toString().length()!=0) {
                     userID = session.getAttribute("uid").toString();
-                } else {
-                    userID = "anonymous-"+ SecretKeyUtil.getSecretKey();
                 }
+//                else {
+//                    userID = "anonymous-"+ SecretKeyUtil.getSecretKey();
+//                }
             } else {
                 userID = "anonymous-"+ SecretKeyUtil.getSecretKey();
             }
@@ -355,13 +356,15 @@ public class RecycleController {
                     }else {
                         singleInformation.put("name",userService.selectUserByUserID(tem.getUserID()).getUserName());
                     }
-                    singleInformation.put("time",df.format(time));
+                    singleInformation.put("time",df.format(tem.getAnswerTime()));
                 }
                 time = tem.getAnswerTime();
             }
-            if(!recycleList.isEmpty())
-            singleInformation.put("time",df.format(time));
-            informationList.add(singleInformation);
+            if(!recycleList.isEmpty()) {
+                singleInformation.put("time",df.format(time));
+                informationList.add(singleInformation);
+            }
+
             map.put("answerList",informationList);
             response = Response.createBySuccess("answerList",map);
         } catch (Exception e) {
