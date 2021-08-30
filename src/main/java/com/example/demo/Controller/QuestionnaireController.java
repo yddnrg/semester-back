@@ -555,7 +555,7 @@ public class QuestionnaireController {
     @PostMapping("/api/updateQuestionnaireShowNum")
     public Response updateQuestionnaireShowNum(HttpServletRequest request, @RequestBody Map<String, Object> reMap) {
         Response response = null;
-        int qid = (int) reMap.get("qid");
+        int qid = Integer.parseInt((String) reMap.get("qid"));
         boolean showNum=(boolean) reMap.get("showNum");
         try {
             questionnaireService.updateQuestionnaireShowNum(qid,showNum);

@@ -33,13 +33,13 @@ alter table Question AUTO_INCREMENT=1;
 
 alter table Question change questionType questionType varchar(255) character set utf8;
 alter table Question change stem stem varchar(255) character set utf8;
-alter table Question change questionOption questionOption varchar(255) character set utf8;
-alter table Question change answer answer varchar(255) character set utf8;
-alter table Question change fillBlankAnswer fillBlankAnswer varchar(255) character set utf8;
-alter table Question change label label varchar(255) character set utf8;
-alter table Question change defaultValue defaultValue varchar(255) character set utf8;
-alter table Question change placeholder placeholder varchar(255) character set utf8;
-alter table Question change regList regList varchar(255) character set utf8;
+alter table Question change questionOption questionOption text character set utf8;
+alter table Question change answer answer text character set utf8;
+alter table Question change fillBlankAnswer fillBlankAnswer text character set utf8;
+alter table Question change label label text character set utf8;
+alter table Question change defaultValue defaultValue text character set utf8;
+alter table Question change placeholder placeholder text character set utf8;
+alter table Question change regList regList text character set utf8;
 alter table Question change expand expand text character set utf8;
 
 CREATE TABLE `semester`.`questionnaire` (
@@ -68,11 +68,13 @@ questionID int not null,
 questionPosition int not null,
 userID varchar(225) not null,
 answerTime DATETIME,
-other varchar(255),
-text varchar(255)
+other text,
+text text
 );
 
 alter table recycle change userID userID varchar(255) character set utf8;
+alter table recycle change other other text character set utf8;
+alter table recycle change text text text character set utf8;
 
 create table QuestionnaireSettings (
 questionnaireID int not null,
